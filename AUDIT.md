@@ -216,3 +216,19 @@ Foi implementada uma primeira versão operacional do coletor e do painel de atua
 **Limite desta entrega:** o painel apresenta publicações e metadados originais. Ele não declara que cada notícia é uma mudança legal vigente e não gera interpretação migratória por IA. A IA fundamentada, a classificação jurídica com evidência, a cobertura de mais países e a resolução dos dois bloqueios permanecem pendentes.
 
 O checklist vivo de entregas e pendências está em `PROJECT_STATUS.md`.
+
+
+## 13. Evolução visual após auditoria — 01/12/2026
+
+A branch de modernização agora inclui uma primeira camada de shell alinhada à apresentação conceitual:
+
+- Sidebar verde profundo com marca, agrupamento de módulos, ícones, estados ativos e CTA.
+- Cabeçalho desktop com busca global funcional, acesso às atualizações e perfil.
+- Navegação mobile compacta com Início, Rota, Países e menu expandido.
+- Perfil e controles familiares movidos para os módulos correspondentes, sem remover campos nem ações.
+- Dashboard com hero do plano e indicadores em grade responsiva.
+- Diretório de países com pesquisa de texto.
+- Comparador de países que clona os dossiês existentes para comparação lado a lado, preservando links oficiais e sem criar métricas ausentes.
+- A página de cidades já contém campos editáveis para comparação mensal de duas cidades; a tela de planejamento financeiro mantém os campos e cálculos existentes.
+
+**Fidelidade ainda incompleta:** o conteúdo e a estrutura interna das 18 telas não reproduzem integralmente os mockups. Faltam onboarding, diagnóstico/score estruturado, páginas completas de detalhes por país, comparador de países com critérios normalizados, simulador migratório separado, vagas verificadas, rota Gantt, documentos/validade com upload, benefícios, notificações personalizadas e configurações/privacidade. Também faltam testes E2E em navegador e verificação remota do Supabase/RLS/Storage. Não declarar o produto finalizado até esses itens serem implementados e validados.
