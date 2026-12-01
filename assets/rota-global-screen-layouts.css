@@ -506,3 +506,8 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 .rg-main-app .rg-dashboard-task-pending{background:#f1f2ee;color:#657168}
 @media(max-width:900px){.rg-main-app #painel>.rg-dashboard-next-actions{grid-column:1/-1}.rg-main-app .rg-dashboard-greeting{align-items:flex-start;flex-direction:column}.rg-main-app .rg-dashboard-chips{justify-content:flex-start}}
 @media(max-width:520px){.rg-main-app .rg-dashboard-chips{display:grid;grid-template-columns:1fr 1fr;width:100%}.rg-main-app .rg-dashboard-chips>span,.rg-main-app .rg-dashboard-chips>button{justify-content:center;text-align:center;font-size:10px;white-space:normal}}
+
+/* Three-country comparison */
+.rg-main-app #compararPaises #rgCountryCompareResults{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+@media(max-width:1050px){.rg-main-app #compararPaises #rgCountryCompareResults{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:650px){.rg-main-app #compararPaises #rgCountryCompareResults{grid-template-columns:1fr!important}}
