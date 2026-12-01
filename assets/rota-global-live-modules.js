@@ -85,6 +85,34 @@
   const root=placeStrip("centraltrabalho","rgWorkMetrics");
   setMetrics(root,[["▣","Oportunidades registradas",String(rows.length),"Registros salvos manualmente nesta conta"],["✓","Empresa verificada",String(statusCount("Empresa verificada")),"Status registrado pelo usuário"],["↗","Candidaturas enviadas",String(statusCount("Candidatura enviada")),"Registros salvos no acompanhamento"],["◷","Próximos acompanhamentos",String(rows.filter(x=>x.followup).length),"Registros com data de acompanhamento"]]);
  }
+
+ function validityRecords(){
+  try{const profile=typeof window.active==="function"?window.active():null;return Array.isArray(profile?.validities)?profile.validities:[];}catch(e){return [];}
+ }
+ function daysUntil(date){
+  const d=new Date(String(date||"")+"T00:00:00");if(Number.isNaN(d.getTime()))return null;
+  const now=new Date();now.setHours(0,0,0,0);return Math.ceil((d-now)/86400000);
+ }
+ function renderAlerts(){
+  const section=$("#updates");if(!section)return;
+  const records=validityRecords().map(x=>({...x,days:daysUntil(x.date)})).filter(x=>x.days!==null).sort((a,b)=>a.days-b.days);
+  const expired=records.filter(x=>x.days<0).length,critical=records.filter(x=>x.days>=0&&x.days<=30).length,attention=records.filter(x=>x.days>30&&x.days<=90).length;
+  const publicationCount=Number($("#rgUpdateCount")?.textContent)||0;
+  const sourceCount=$("#rgSourceCount")?.textContent||"—";
+  const root=placeStrip("updates","rgAlertMetrics");
+  setMetrics(root,[["◷","Prazos cadastrados",String(records.length),"Validades registradas no perfil atual"],["!","Vencidos ou próximos",String(expired+critical),expired+" vencidos · "+critical+" em até 30 dias"],["▤","Publicações oficiais",String(publicationCount),"Registros efetivamente recebidos no feed"],["◎","Fontes operacionais",sourceCount,"Estado informado pela coleta oficial"]]);
+  let box=$("#rgUpcomingDeadlines");if(!box){box=el("article","card rg-upcoming-deadlines");box.id="rgUpcomingDeadlines";section.insertBefore(box,section.querySelector(".card")||null);}
+  box.replaceChildren();const head=el("div","rg-upcoming-head");head.append(el("h2","","Próximos prazos cadastrados"));addAction(head,"Gerenciar validades",()=>window.openTab?.("validades"),true);box.append(head);
+  if(!records.length){box.append(el("p","muted","Nenhuma validade cadastrada neste perfil. Registre passaportes, permissões e certificados na área Validades para que apareçam aqui."));}
+  else records.slice(0,6).forEach(x=>{const row=el("div","rg-deadline-row");const date=el("div","rg-deadline-date");date.append(el("b","",new Date(x.date+"T00:00:00").toLocaleDateString("pt-BR")),el("small","",x.days<0?"Vencido":x.days===0?"Hoje":"Em "+x.days+" dia(s)"));const info=el("div","rg-deadline-info");info.append(el("strong","",x.name||"Documento sem nome"),el("small","",x.note||"Sem observações cadastradas"));const tag=el("span",x.days<0||x.days<=30?"rg-deadline-critical":x.days<=90?"rg-deadline-warning":"rg-deadline-ok",x.days<0?"Vencido":x.days<=30?"Crítico":x.days<=90?"Atenção":"No prazo");row.append(date,info,tag);box.append(row);});
+ }
+ function renderValiditiesMetrics(){
+  const section=$("#validades");if(!section)return;
+  const records=validityRecords().map(x=>({...x,days:daysUntil(x.date)})).filter(x=>x.days!==null);
+  const expired=records.filter(x=>x.days<0).length,critical=records.filter(x=>x.days>=0&&x.days<=30).length,attention=records.filter(x=>x.days>30&&x.days<=90).length,ok=records.length-expired-critical-attention;
+  const root=placeStrip("validades","rgValidityMetrics");
+  setMetrics(root,[["▧","Documentos com validade",String(records.length),"Registros no perfil atual"],["!","Vencidos",String(expired),"Exigem conferência imediata"],["◷","Até 30 dias",String(critical),"Prazos próximos"],["✓","Mais de 90 dias",String(ok),"Sem vencimento próximo na janela analisada"]]);
+ }
  function renderDiagnostic(){
   const section=$("#diagnostico");if(!section)return;
   const fields=[["Nome do projeto","personName"],["País de origem","originCountry"],["País de destino","targetCountry"],["Objetivo migratório","mainGoal"],["Área profissional","profession"],["Nível de idioma","languageLevel"],["Data-alvo","targetDate"],["Renda ou orçamento","income1"],["Meta financeira","goalAmount"]];
@@ -115,16 +143,16 @@
   if(people>0){const per=$("#rgSimulatorPerPerson");if(!per){const p=el("p","rg-simulator-per-person");p.id="rgSimulatorPerPerson";const host=$("#rgSimulatorTotal")?.parentElement;if(host)host.append(p);}$("#rgSimulatorPerPerson").textContent="Média matemática por pessoa informada: "+fmt(total/people,currency)+". Não representa uma taxa oficial.";}
   else $("#rgSimulatorPerPerson")?.remove();
  }
- function refreshAll(){renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderDiagnostic();renderSimulator();}
+ function refreshAll(){renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderAlerts();renderValiditiesMetrics();renderDiagnostic();renderSimulator();}
  document.addEventListener("input",e=>{if(e.target.matches("input,select,textarea"))refreshAll();});
  document.addEventListener("change",e=>{if(e.target.matches("input,select,textarea,[data-doc],[data-step]"))refreshAll();});
  const originalLoad=window.loadProfile;
  if(typeof originalLoad==="function"&&!originalLoad.__rgMetricsWrapped){const wrapped=function(...args){const out=originalLoad.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.loadProfile=wrapped;}
- const originalCalculate=window.calculate;
+ const originalJobs=window.initGlobalJobCenter;\n if(typeof originalJobs==="function"&&!originalJobs.__rgMetricsWrapped){const wrapped=function(...args){const out=originalJobs.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.initGlobalJobCenter=wrapped;}\n const originalGroups=window.refreshGroups;\n if(typeof originalGroups==="function"&&!originalGroups.__rgMetricsWrapped){const wrapped=function(...args){const out=originalGroups.apply(this,args);Promise.resolve(out).finally(refreshAll);return out;};wrapped.__rgMetricsWrapped=true;window.refreshGroups=wrapped;}\n const originalCalculate=window.calculate;
  if(typeof originalCalculate==="function"&&!originalCalculate.__rgMetricsWrapped){const wrapped=function(...args){const out=originalCalculate.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.calculate=wrapped;}
- const docsRoot=$("#docs"),stepsRoot=$("#steps"),validRoot=$("#validBody");
+ const docsRoot=$("#docs"),stepsRoot=$("#steps"),validRoot=$("#validBody"),updatesRoot=$("#rgOfficialUpdateList");
  if(typeof MutationObserver!=="undefined"){
-  [docsRoot,stepsRoot,validRoot].filter(Boolean).forEach(root=>new MutationObserver(()=>refreshAll()).observe(root,{childList:true,subtree:true,attributes:true}));
+  [docsRoot,stepsRoot,validRoot,updatesRoot].filter(Boolean).forEach(root=>new MutationObserver(()=>refreshAll()).observe(root,{childList:true,subtree:true,attributes:true}));
  }
  const init=()=>{refreshAll();};
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
