@@ -829,22 +829,49 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
   <link rel="stylesheet" href="./assets/rota-global-reference.css?v=2">
 </head>
 <body class="rg-main-app">
-<div id="authGate" class="auth-gate">
- <div class="auth-card">
-  <div class="auth-brand"><span class="auth-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 22.5 13.2 8l5.1 10.1L26 6" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="22.5" r="2.3" fill="white"/><circle cx="26" cy="6" r="2.3" fill="white"/><path d="M18.5 23.5h7" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>ROTA <span>GLOBAL</span></span></div>
-  <p class="auth-kicker">PLANEJAMENTO INTERNACIONAL MULTIUSUÁRIO</p>
-  <h1 id="authTitle">Entre na sua conta</h1>
-  <p class="auth-copy">Cada adulto acessa com seu próprio e-mail. Seus dados pessoais e financeiros ficam separados dos outros usuários.</p>
-  <form id="authForm" onsubmit="submitAuth(event)">
-   <label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="voce@email.com">
-   <label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo de 8 caracteres">
-   <button id="authSubmit" type="submit">Entrar</button>
-  </form>
-  <div class="auth-actions"><button class="link-button" type="button" onclick="setAuthMode('signup')">Criar minha conta</button><button class="link-button" type="button" onclick="setAuthMode('login')">Já tenho conta</button><button class="link-button" type="button" onclick="resetPassword()">Esqueci minha senha</button></div>
-  <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
-  <button id="resendConfirmation" class="link-button" type="button" style="display:none" onclick="resendConfirmation()">Reenviar e-mail de confirmação</button>
-  <small>Não compartilhe sua senha. Convide outros adultos pelo espaço familiar depois de entrar.</small>
- </div>
+<div id="authGate" class="auth-gate rg-auth-reference">
+ <section class="rg-auth-visual" aria-label="Rota Global">
+  <div class="rg-auth-brand">
+   <svg viewBox="0 0 64 64" role="img" aria-label="Rota Global"><circle cx="32" cy="32" r="25" fill="none" stroke="#d5df4a" stroke-width="3"/><ellipse cx="32" cy="32" rx="11" ry="25" fill="none" stroke="#d5df4a" stroke-width="2"/><path d="M8 32h48M14 18c10 7 26 7 36 0M14 46c10-7 26-7 36 0" fill="none" stroke="#d5df4a" stroke-width="2"/><path d="m12 48 40-32" stroke="#d5df4a" stroke-width="3" stroke-linecap="round"/></svg>
+   <span><strong>Rota Global</strong><small>Oportunidades sem fronteiras</small></span>
+  </div>
+  <div class="rg-auth-landscape" aria-hidden="true">
+   <svg viewBox="0 0 900 760" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="rgSky" x2="0" y2="1"><stop stop-color="#1b5267"/><stop offset=".55" stop-color="#77a8b0"/><stop offset="1" stop-color="#d6e0d1"/></linearGradient><linearGradient id="rgLake" x2="0" y2="1"><stop stop-color="#3e9b9c"/><stop offset="1" stop-color="#0a3e43"/></linearGradient><linearGradient id="rgMountain" x2="0" y2="1"><stop stop-color="#e6ece4"/><stop offset=".3" stop-color="#597c75"/><stop offset="1" stop-color="#173c34"/></linearGradient></defs>
+    <rect width="900" height="760" fill="url(#rgSky)"/>
+    <circle cx="690" cy="130" r="70" fill="#f5dfaa" opacity=".6"/>
+    <path d="M0 420 170 180 270 315 410 90 580 320 710 170 900 400v360H0Z" fill="url(#rgMountain)"/>
+    <path d="m115 260 55-80 48 67-31-15-19 20-19-7Zm230-75 65-95 77 128-43-24-32 27-28-20Zm300 67 65-82 64 92-40-22-24 20-24-15Z" fill="#f4f4e9" opacity=".9"/>
+    <path d="M0 430q190-45 360 0t540-5v335H0Z" fill="url(#rgLake)"/>
+    <path d="M0 500q170-35 350 0t550 0M0 575q170-30 350 0t550 0M0 655q170-25 350 0t550 0" stroke="#9bd0c4" stroke-width="4" opacity=".4" fill="none"/>
+    <path d="M0 415q90-70 170 0l-50 345H0Zm900-25q-110-65-190 20l45 350h145Z" fill="#153f31"/>
+    <g fill="#0c342a"><path d="m65 420 35-140 35 140Zm-25 80 35-170 35 170Zm670-70 35-155 35 155Zm60 60 35-190 35 190Z"/></g>
+   </svg>
+  </div>
+  <div class="rg-auth-message">
+   <h2>Planeje, organize e conquiste sua mudança internacional</h2>
+   <p>A plataforma completa para você e sua família planejarem a imigração de forma segura, realista e personalizada.</p>
+   <ul><li><span>✈</span>Rotas migratórias</li><li><span>▥</span>Planejamento financeiro</li><li><span>♧</span>Família e dependentes</li><li><span>▣</span>Trabalho e oportunidades</li><li><span>▤</span>Idiomas e capacitação</li><li><span>✓</span>Cronograma passo a passo</li></ul>
+  </div>
+ </section>
+ <section class="rg-auth-panel">
+  <div class="rg-auth-language">◎ <span>Idioma</span>⌄</div>
+  <div class="auth-card rg-auth-card">
+   <h1 id="authTitle">Acesse sua conta</h1>
+   <p class="auth-copy">Continue seu planejamento global.</p>
+   <form id="authForm" onsubmit="submitAuth(event)">
+    <label class="sr-only" for="authEmail">E-mail</label><div class="rg-auth-input"><span aria-hidden="true">✉</span><input id="authEmail" type="email" autocomplete="email" required placeholder="E-mail"></div>
+    <label class="sr-only" for="authPassword">Senha</label><div class="rg-auth-input"><span aria-hidden="true">♙</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Senha"><button type="button" class="rg-password-toggle" aria-label="Mostrar senha" onclick="const p=document.getElementById('authPassword');p.type=p.type==='password'?'text':'password';this.setAttribute('aria-label',p.type==='password'?'Mostrar senha':'Ocultar senha')">◉</button></div>
+    <div class="rg-auth-form-meta"><label><input type="checkbox" id="authRemember"> Lembrar de mim</label><button class="link-button" type="button" onclick="resetPassword()">Esqueci minha senha</button></div>
+    <button id="authSubmit" class="rg-auth-submit" type="submit">Entrar <span>→</span></button>
+   </form>
+   <div class="auth-actions"><span>Ainda não tem uma conta?</span><button class="link-button" type="button" onclick="setAuthMode('signup')">Cadastre-se gratuitamente</button></div>
+   <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+   <button id="resendConfirmation" class="link-button" type="button" style="display:none" onclick="resendConfirmation()">Reenviar e-mail de confirmação</button>
+   <small>Não compartilhe sua senha. Convide outros adultos pelo espaço familiar depois de entrar.</small>
+  </div>
+  <div class="rg-auth-trust"><div><b>♢</b><span>Seus dados<br>protegidos (LGPD)</span></div><div><b>☁</b><span>Acesso em qualquer<br>dispositivo</span></div><div><b>♧</b><span>Planejamento<br>individual ou familiar</span></div></div>
+ </section>
 </div>
 <header>
  <div class="wrap">
