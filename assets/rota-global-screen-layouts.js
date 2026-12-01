@@ -5,7 +5,7 @@
   simulador:[["Custos da mudança","simulador"],["Orçamento","financas"],["Minha rota","timeline"]],
   painel:[["Visão geral","painel"],["Meu plano","perfil"],["Minha rota","timeline"],["Documentos","documentos"]],
   paisDetalhe:[["Ficha do destino","paisDetalhe"],["Todos os países","paises"],["Comparar países","compararPaises"],["Atlas global","atlasglobal"]],
-  paises:["Todos os países","paises"],["Atlas global","atlasglobal"],["Comparar países","compararPaises"],["Comparar cidades","cidades"]],
+  paises:[["Todos os países","paises"],["Atlas global","atlasglobal"],["Comparar países","compararPaises"],["Comparar cidades","cidades"]],
   atlasglobal:[["Visão geral","atlasglobal"],["Explorar países","paises"],["Comparar países","compararPaises"]],
   compararPaises:[["Comparação","compararPaises"],["Explorar países","paises"],["Comparar cidades","cidades"]],
   cidades:[["Comparação de cidades","cidades"],["Comparar países","compararPaises"],["Planejamento financeiro","financas"]],
