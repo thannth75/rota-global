@@ -23,8 +23,12 @@
 - [~] Documentos e prazos: indicadores derivados do checklist e das validades cadastradas.
 - [~] Jornada e cronograma: datas por etapa salvas no perfil, prazos atrasados e próximos derivados dos valores inseridos.
 - [~] Finanças, comparador de cidades, família, idiomas, trabalho e alertas: indicadores calculados com dados do perfil e estados reais.
+- [~] Trabalho e oportunidades: funil de vagas salvas no perfil, status editável, evidências, links e retornos atrasados/próximos. Busca externa é apenas descoberta; nenhuma vaga é marcada como confirmada sem registro do usuário.
+- [~] Família e dependentes: cadastro de integrantes por perfil (nome, vínculo e idade), persistido localmente/remotamente no plano existente, sem declarar elegibilidade automática.
+- [~] Preferências de alertas: temas de documentos, rota, trabalho, benefícios e publicações oficiais salvos por perfil. São preferências locais do painel; push/SMS/e-mail não estão conectados.
+- [~] Apoio, bolsas e benefícios: catálogo filtrável com fontes primárias do Canadá, estados de chamadas e elegibilidade condicional. Outras jurisdições aparecem como pesquisa pendente.
 - [~] Tela de detalhes de país: ficha por destino alimentada pelos 7 dossiês existentes, seletor com o índice de 249 jurisdições e abas por tema. Seções sem dado estruturado aparecem como pendentes; país ativo acompanha o destino do perfil.
-- [ ] Telas 2–18: concluir a reprodução dos componentes visuais específicos e validação visual pixel a pixel; não declarar a aplicação idêntica.
+- [ ] Todas as 18 telas: concluir a reprodução de cada composição e componentes exclusivos e executar comparação visual pixel a pixel em desktop e mobile; não declarar a aplicação idêntica.
 - [x] Adicionar ícone vetorial, manifesto PWA e registro do service worker.
 - [x] Implementar cache offline do shell e estratégia network-first para o feed migratório.
 - [x] Criar a seção **Atualizações oficiais** com filtros por país e pesquisa.
@@ -48,7 +52,7 @@
 
 ## Fidelidade visual — estado real
 
-O shell principal, navegação contextual, painel diagnóstico, simulador de custos e dashboards derivados do perfil estão implementados. Cada tela ainda exige a reconstrução de seus componentes exclusivos e comparação visual com a referência antes de declarar fidelidade integral. A aplicação original continua sendo um HTML/JavaScript grande e suas seções internas ainda não reproduzem integralmente a composição dos 18 mockups. A implementação de cada tela (hero, KPIs, comparadores, cronograma, gráficos, estados e conteúdo dinâmico) deve ser feita por módulo, preservando os dados e as funções existentes. Não declarar identidade visual 100% concluída até validar visualmente cada tela em desktop e mobile.
+O shell principal, login estrutural, onboarding funcional, ficha de país, dashboards de dados, simulador, catálogo de benefícios e controles de perfil estão implementados em camadas incrementais. A reprodução de cada composição visual ainda não foi verificada pixel a pixel. Cada tela exige validação visual em desktop e mobile antes de declarar fidelidade integral. A aplicação original continua sendo um HTML/JavaScript grande e suas seções internas ainda não reproduzem integralmente a composição dos 18 mockups. A implementação de cada tela (hero, KPIs, comparadores, cronograma, gráficos, estados e conteúdo dinâmico) deve ser feita por módulo, preservando os dados e as funções existentes. Não declarar identidade visual 100% concluída até validar visualmente cada tela em desktop e mobile.
 
 ## Pendências prioritárias
 
@@ -57,7 +61,8 @@ O shell principal, navegação contextual, painel diagnóstico, simulador de cus
 - [ ] Adicionar fontes oficiais verificadas para Austrália, Irlanda, Nova Zelândia, Espanha, França, Alemanha e demais países do escopo.
 - [ ] Implementar classificação de publicação: proposta, anunciada, aprovada, em vigor, suspensa ou encerrada — sempre com evidência oficial e sem inferência automática não validada.
 - [ ] Implementar IA para síntese com referências obrigatórias, distinguindo resumo da fonte, interpretação e nível de confiança. Requer configuração segura de credencial de IA; não há resumo de IA nesta entrega.
-- [ ] Construir fichas estruturadas por país/rota, com requisitos, documentos, elegibilidade, custos, prazos e data da última validação oficial.
+- [ ] Expandir fichas estruturadas por país/rota além dos 7 dossiês iniciais, com requisitos, documentos, elegibilidade, custos, prazos e data da última validação oficial.
+- [ ] Ampliar o catálogo de bolsas/benefícios por país; as fichas ainda não pesquisadas permanecem marcadas como pendentes.
 - [ ] Executar testes E2E em navegador e dispositivos.
 - [ ] Validar autenticação, RLS, Storage e sincronização familiar no Supabase remoto.
 - [ ] Validar instalação PWA real em dispositivos.
