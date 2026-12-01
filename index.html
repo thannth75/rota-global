@@ -826,9 +826,9 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
 @media(max-width:620px){.rg-country-path-grid,.rg-weekly-flow,.rg-decision-grid{grid-template-columns:1fr}.rg-country-top h2{font-size:18px}}
 
 </style>
-  <link rel="stylesheet" href="./assets/rota-global-reference.css?v=1">
+  <link rel="stylesheet" href="./assets/rota-global-reference.css?v=2">
 </head>
-<body>
+<body class="rg-main-app">
 <div id="authGate" class="auth-gate">
  <div class="auth-card">
   <div class="auth-brand"><span class="auth-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 22.5 13.2 8l5.1 10.1L26 6" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="22.5" r="2.3" fill="white"/><circle cx="26" cy="6" r="2.3" fill="white"/><path d="M18.5 23.5h7" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>ROTA <span>GLOBAL</span></span></div>
@@ -850,7 +850,7 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
  <div class="wrap">
   <div class="rg-header-brand"><h1>Rota Global</h1><div class="sub">Oportunidades sem fronteiras</div></div>
   <div class="rg-global-search"><label class="sr-only" for="rgGlobalSearch">Buscar no Rota Global</label><input id="rgGlobalSearch" type="search" placeholder="Buscar países, vistos, custos, oportunidades..." autocomplete="off"><div id="rgSearchResults" class="rg-search-results" hidden></div></div>
-  <button type="button" class="rg-notification-button" aria-label="Abrir atualizações e alertas" onclick="openTab('updates')"><span aria-hidden="true">♧</span><i id="rgNotificationDot"></i></button>
+  <button type="button" class="rg-notification-button" aria-label="Abrir atualizações e alertas" onclick="openTab('updates')"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i id="rgNotificationDot"></i></button>
   <div class="account-actions"><span id="accountEmail"></span><button class="secondary" type="button" onclick="logoutUser()">Sair</button></div><div id="headerProfile" style="font-weight:800">Meu espaço</div>
  </div>
 </header>
