@@ -69,7 +69,7 @@
   body.append(card(labels[key]||"Informações do destino","Esta área só será preenchida quando houver dados comparáveis e fonte primária conferida.",pendingCard(key)));
  }
  function openCountry(code){
-  const dossier=dossierMap.get(code);if(!dossier)return;
+  const dossier=dossierMap.get(code)||(()=>{const item=typeof atlasCountries!=="undefined"?atlasCountries.find(x=>x[0]===code):null;return item?{title:item[1],status:"Pesquisa oficial pendente · nenhuma análise estruturada cadastrada",summary:"Esta jurisdição está indexada no Atlas Global, mas ainda não possui um dossiê com regras, rotas, custos e direitos familiares verificados. A ficha permanecerá pendente até a pesquisa em fontes governamentais primárias.",sections:{routes:[],family:[],attention:[]},links:[]}:null;})();if(!dossier)return;
   selectedCode=code;
   const select=$("#rgCountryDetailSelect"),name=$("#rgCountryDetailName"),summary=$("#rgCountryDetailSummary"),state=$("#rgCountryDetailState"),tabsRoot=$("#rgCountryDetailTabs"),body=$("#rgCountryDetailBody");
   if(select)select.value=code;
