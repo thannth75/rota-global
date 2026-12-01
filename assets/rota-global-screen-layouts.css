@@ -109,7 +109,7 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 @media(max-width:560px){.rg-main-app #configuracoes>.rg-settings-grid{grid-template-columns:1fr}}
 
 /* KPI cards and real-data modules */
-.rg-main-app .rg-live-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;grid-column:1/-1;margin:0 0 13px}
+.rg-main-app .rg-live-metrics{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;grid-column:1/-1;margin:0 0 13px}
 .rg-main-app .rg-live-metric{border:1px solid #e3e8dd;border-radius:16px;background:linear-gradient(145deg,#fff,#fbfcf7);padding:15px 16px;min-width:0;box-shadow:0 2px 7px #213a260c}
 .rg-main-app .rg-live-metric-head{display:flex;align-items:center;gap:9px;margin-bottom:8px}
 .rg-main-app .rg-live-metric-icon{display:grid;place-items:center;width:29px;height:29px;flex:0 0 29px;border-radius:9px;background:#eaf3df;color:#075a28;font-size:18px;font-weight:850}
