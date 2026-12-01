@@ -2628,6 +2628,17 @@ Kind regards,
   </div>
  </section>
 
+
+ <section id="updates">
+  <div class="card">
+   <div class="rg-focus-top"><div><span class="rg-eyebrow">FONTES GOVERNAMENTAIS · SEM INFORMAÇÃO INVENTADA</span><h2>Central de atualizações migratórias</h2><p class="muted">Publicações e comunicados originais de órgãos oficiais. Cada item mantém o link para a fonte primária. A coleta automática ocorre a cada seis horas; indisponibilidade de uma fonte fica sinalizada e não apaga os últimos dados válidos.</p></div><button type="button" onclick="loadOfficialImmigrationUpdates(true)">Atualizar painel</button></div>
+   <div class="grid cards" id="rgUpdateKpis"><div class="card"><div class="muted">Publicações disponíveis</div><div class="kpi" id="rgUpdateCount">—</div></div><div class="card"><div class="muted">Fontes operacionais</div><div class="kpi" id="rgSourceCount">—</div></div><div class="card"><div class="muted">Última coleta</div><div class="kpi" style="font-size:14px" id="rgCollectedAt">Aguardando</div></div></div>
+   <div class="row"><div class="c4"><label for="rgUpdateCountry">País</label><select id="rgUpdateCountry" onchange="renderOfficialImmigrationUpdates()"><option value="">Todos os países</option></select></div><div class="c4"><label for="rgUpdateSearch">Pesquisar publicação</label><input id="rgUpdateSearch" oninput="renderOfficialImmigrationUpdates()" placeholder="Ex.: visto, trabalho, residência"></div><div class="c4"><label>Atualização automática</label><div class="notice" style="margin:0">A cada 6 horas via GitHub Actions</div></div></div>
+   <div id="rgSourceStatus" class="grid cards" style="margin-top:14px"></div>
+  </div>
+  <div class="card"><h2>Publicações oficiais recentes</h2><p class="muted">A data só é exibida quando a fonte a fornece. Quando o órgão não publica uma data estruturada, o Rota Global não inventa uma.</p><div id="rgOfficialUpdateList"><div class="notice">Carregando fontes oficiais...</div></div></div>
+  <div class="warn"><b>Importante:</b> esta primeira entrega coleta notícias, comunicados e boletins oficiais de Estados Unidos, Canadá, Portugal e Reino Unido. Uma publicação não é automaticamente uma mudança de lei, regra vigente ou orientação aplicável ao seu caso. A classificação jurídica e a expansão para os demais países exigem validação específica antes de serem exibidas como regra.</div>
+ </section>
  <section id="backup">
 <div class="card">
  <h2>Diagnóstico do aplicativo</h2>
@@ -2648,7 +2659,45 @@ Kind regards,
  <div class="footer">Ferramenta de planejamento e organização. Regras migratórias, taxas, elegibilidade, listas de ocupações, emprego público e requisitos militares mudam. Antes de agir ou pagar, confirme a versão vigente no portal oficial do país. Não armazene senhas, números completos de documentos ou dados bancários sensíveis neste arquivo.</div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+/* Official immigration updates: source-first, no generated legal claims. */
+let rgOfficialUpdateData=null;
+function rgSafeText(value){return String(value??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]))}
+function rgFormatDate(value){if(!value)return "Data não informada pela fonte";const d=new Date(value);return Number.isNaN(d.getTime())?"Data não informada pela fonte":new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(d)+" UTC"}
+async function loadOfficialImmigrationUpdates(force=false){
+ const list=document.getElementById("rgOfficialUpdateList");if(!list)return;
+ if(force)list.innerHTML='<div class="notice">Consultando o arquivo atualizado de fontes oficiais...</div>';
+ try{
+  const response=await fetch("./data/immigration-updates.json"+(force?"?refresh="+Date.now():""),{cache:"no-store"});
+  if(!response.ok)throw new Error("Arquivo de atualizações indisponível (HTTP "+response.status+").");
+  const data=await response.json();
+  if(!data||data.schema_version!==1||!Array.isArray(data.items)||!Array.isArray(data.sources))throw new Error("Formato do arquivo de atualizações inválido.");
+  rgOfficialUpdateData=data;
+  const select=document.getElementById("rgUpdateCountry"),selected=select.value;
+  const countries=[...new Set(data.sources.map(s=>s.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  select.innerHTML='<option value="">Todos os países</option>'+countries.map(c=>'<option value="'+rgSafeText(c)+'">'+rgSafeText(c)+'</option>').join("");
+  select.value=selected;
+  document.getElementById("rgUpdateCount").textContent=data.items.length;
+  const good=data.sources.filter(s=>s.status==="ok").length;
+  document.getElementById("rgSourceCount").textContent=good+"/"+data.sources.length;
+  document.getElementById("rgCollectedAt").textContent=rgFormatDate(data.generated_at);
+  document.getElementById("rgSourceStatus").innerHTML=data.sources.map(s=>'<div class="resource"><b>'+rgSafeText(s.country)+' · '+rgSafeText(s.agency)+'</b><p><span class="badge '+(s.status==="ok"?"green":"amber")+'">'+(s.status==="ok"?"Operacional":"Falha na coleta")+'</span> · '+Number(s.items_count||0)+' itens</p><p>Verificado: '+rgFormatDate(s.checked_at)+'</p>'+(s.error?'<p class="warn">'+rgSafeText(s.error)+'</p>':'')+'<a href="'+rgSafeText(s.official_url)+'" target="_blank" rel="noopener noreferrer">Abrir portal oficial ↗</a></div>').join("");
+  renderOfficialImmigrationUpdates();
+ }catch(error){
+  list.innerHTML='<div class="warn">'+rgSafeText(error.message||"Falha ao carregar as atualizações.")+'</div>';
+ }
+}
+function renderOfficialImmigrationUpdates(){
+ const root=document.getElementById("rgOfficialUpdateList");if(!root||!rgOfficialUpdateData)return;
+ const country=document.getElementById("rgUpdateCountry").value;
+ const term=(document.getElementById("rgUpdateSearch").value||"").trim().toLocaleLowerCase("pt-BR");
+ const rows=rgOfficialUpdateData.items.filter(x=>(!country||x.country===country)&&(!term||(x.title+" "+x.summary+" "+x.agency).toLocaleLowerCase("pt-BR").includes(term)));
+ if(!rows.length){root.innerHTML='<div class="notice">Nenhuma publicação encontrada para este filtro. Isso não significa ausência de alterações nas regras migratórias.</div>';return}
+ root.innerHTML=rows.map(x=>'<article class="resource" style="margin:10px 0"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="badge green">'+rgSafeText(x.country)+'</span><span class="tag official">Fonte governamental</span></div><h3 style="margin:10px 0 6px">'+rgSafeText(x.title)+'</h3><p class="muted">'+rgSafeText(x.agency)+' · Publicação: '+rgFormatDate(x.published_at)+'</p>'+(x.summary?'<p>'+rgSafeText(x.summary)+'</p>':'')+'<a href="'+rgSafeText(x.url)+'" target="_blank" rel="noopener noreferrer">Ler publicação original ↗</a></article>').join("");
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>loadOfficialImmigrationUpdates());else loadOfficialImmigrationUpdates();
+
+</script>
 <script>
 const SUPABASE_URL="https://jgxbxihxelxigngkdfdb.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iIAwlqz8hfFgSk9M0ex6PQ_7B4lBCK9";
@@ -2662,11 +2711,11 @@ const userStorage={
 const tabs=[
  ["painel","Hoje"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Finanças"],["dividas","Dívidas"],["timeline","Roteiro"],["jornada","Progresso"],
  ["documentos","Documentos"],["paises","Países"],["atlasglobal","Atlas global"],["cidades","Cidades & vida familiar"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Inglês"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Central de trabalho global"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
- ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família"],["atendimento","Atendimento"],["sites","Links oficiais"],["backup","Backup"]
+ ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família"],["atendimento","Atendimento"],["sites","Links oficiais"],["updates","Atualizações oficiais"],["backup","Backup"]
 ];
 const nav=document.getElementById("nav");
-const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",backup:"Sistema"};
-const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Compare rotas e requisitos antes de tomar decisões.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento."};
+const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",backup:"Sistema"};
+const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Compare rotas e requisitos antes de tomar decisões.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
 let lastGroup="";tabs.forEach((t,i)=>{let g=navGroups[t[0]]||"Outros";if(g!==lastGroup){let h=document.createElement("div");h.className="nav-group";h.textContent=g;nav.appendChild(h);lastGroup=g}let b=document.createElement("button");b.textContent=t[1];b.dataset.tab=t[0];b.className=i===0?"active":"";b.onclick=()=>openTab(t[0],b);nav.appendChild(b)});
 function openTab(id,b){
  const section=document.getElementById(id); if(!section)return;
