@@ -1785,12 +1785,13 @@ Kind regards,
  <div class="card">
   <span class="rg-eyebrow">COMPARAÇÃO BASEADA NO CONTEÚDO CADASTRADO</span>
   <h2>Comparar países</h2>
-  <p class="muted">Selecione dois destinos para comparar os dossiês já existentes no Rota Global. A comparação mostra somente informações registradas e links originais; não cria notas, salários ou prazos que não estejam documentados.</p>
+  <p class="muted">Selecione três destinos para comparar os dossiês já existentes no Rota Global. A comparação mostra somente informações registradas e links originais; não cria notas, salários ou prazos que não estejam documentados.</p>
   <div class="row">
-   <div class="c6"><label for="rgCompareCountryA">Primeiro país</label><select id="rgCompareCountryA"></select></div>
-   <div class="c6"><label for="rgCompareCountryB">Segundo país</label><select id="rgCompareCountryB"></select></div>
+   <div class="c4"><label for="rgCompareCountryA">Primeiro país</label><select id="rgCompareCountryA"></select></div>
+   <div class="c4"><label for="rgCompareCountryB">Segundo país</label><select id="rgCompareCountryB"></select></div>
+   <div class="c4"><label for="rgCompareCountryC">Terceiro país</label><select id="rgCompareCountryC"></select></div>
   </div>
-  <div id="rgCountryCompareResults" class="grid cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px"></div>
+  <div id="rgCountryCompareResults" class="grid cards" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px"></div>
   <div class="notice">Os dossiês podem ter níveis diferentes de profundidade. Ausência de informação não significa que o país não ofereça aquela rota; significa que o dado ainda não foi validado e cadastrado nesta versão.</div>
  </div>
 </section>
@@ -3026,19 +3027,19 @@ function filterCountryDirectory(){
 }
 function initCountryComparator(){
  const source=[...document.querySelectorAll("#paises .country-card")];
- const a=document.getElementById("rgCompareCountryA"),b=document.getElementById("rgCompareCountryB"),out=document.getElementById("rgCountryCompareResults");
- if(!a||!b||!out)return;
+ const a=document.getElementById("rgCompareCountryA"),b=document.getElementById("rgCompareCountryB"),c=document.getElementById("rgCompareCountryC"),out=document.getElementById("rgCountryCompareResults");
+ if(!a||!b||!c||!out)return;
  const entries=source.map((card,index)=>({index,name:card.querySelector("h3")?.textContent.trim()||"País "+(index+1),card}));
- [a,b].forEach(select=>{select.replaceChildren();entries.forEach(entry=>{const option=document.createElement("option");option.value=String(entry.index);option.textContent=entry.name;select.appendChild(option);});});
- if(entries.length>1)b.value="1";
+ [a,b,c].forEach(select=>{select.replaceChildren();entries.forEach(entry=>{const option=document.createElement("option");option.value=String(entry.index);option.textContent=entry.name;select.appendChild(option);});});
+ if(entries.length>1)b.value="1";if(entries.length>2)c.value="2";
  function render(){
   out.replaceChildren();
-  if(entries.length<2){const msg=document.createElement("p");msg.className="notice";msg.textContent="Ainda não há dois dossiês de países cadastrados para comparação.";out.appendChild(msg);return;}
-  const selected=[a.value,b.value];
-  if(selected[0]===selected[1]){const msg=document.createElement("p");msg.className="warn";msg.textContent="Escolha dois países diferentes para comparar.";out.appendChild(msg);return;}
+  if(entries.length<3){const msg=document.createElement("p");msg.className="notice";msg.textContent="Ainda não há três dossiês de países cadastrados para uma comparação tripla.";out.appendChild(msg);return;}
+  const selected=[a.value,b.value,c.value];
+  if(new Set(selected).size!==3){const msg=document.createElement("p");msg.className="warn";msg.textContent="Escolha três países diferentes para comparar.";out.appendChild(msg);return;}
   selected.forEach(value=>{const entry=entries.find(x=>String(x.index)===value);if(entry)out.appendChild(entry.card.cloneNode(true));});
  }
- a.addEventListener("change",render);b.addEventListener("change",render);render();
+ [a,b,c].forEach(select=>select.addEventListener("change",render));render();
 }
 
 </script>
