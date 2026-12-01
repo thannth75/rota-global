@@ -192,3 +192,27 @@ Após a auditoria, foram adicionadas alterações não destrutivas nesta branch:
 - Verificações aprovadas: páginas HTML presentes, referências locais de assets, sintaxe dos scripts JavaScript inline via `node --check`, manifesto PWA e assets obrigatórios.
 
 Esse resultado valida a camada estática; não substitui testes em navegador, testes E2E, testes de autenticação, RLS, Storage ou validação de dados reais.
+
+
+## 12. Central de atualizações migratórias oficiais
+
+Foi implementada uma primeira versão operacional do coletor e do painel de atualizações:
+
+- `tools/collect-immigration-updates.py` coleta metadados e links originais de fontes governamentais.
+- `.github/workflows/immigration-updates.yml` agenda a coleta a cada seis horas e permite execução manual.
+- `data/immigration-updates.json` armazena os registros, data de coleta, estado de cada fonte e última coleta bem-sucedida.
+- `index.html` contém a aba "Atualizações oficiais", filtros por país, pesquisa, links primários e avisos de dados preservados.
+- `service-worker.js` usa estratégia network-first para o feed, evitando manter a lista antiga indefinidamente no cache.
+
+### Resultado observado em 01/12/2026
+
+- Canadá / IRCC: 30 publicações coletadas.
+- Reino Unido / UKVI: 20 publicações coletadas.
+- Portugal / AIMA: indisponível no coletor por falha de validação TLS do endpoint oficial.
+- Estados Unidos / Department of State: indisponível no coletor por resposta HTTP 403.
+- Coleta total: 50 publicações em duas fontes operacionais.
+- A coleta automatizada concluiu com sucesso e publicou o arquivo atualizado na branch de modernização.
+
+**Limite desta entrega:** o painel apresenta publicações e metadados originais. Ele não declara que cada notícia é uma mudança legal vigente e não gera interpretação migratória por IA. A IA fundamentada, a classificação jurídica com evidência, a cobertura de mais países e a resolução dos dois bloqueios permanecem pendentes.
+
+O checklist vivo de entregas e pendências está em `PROJECT_STATUS.md`.
