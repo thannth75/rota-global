@@ -2,7 +2,8 @@
 (()=> {
  const groups={
   diagnostico:[["Visão geral","diagnostico"],["Meu plano","perfil"],["Documentos","documentos"],["Minha rota","timeline"]],
-  simulador:[["Custos da mudança","simulador"],["Orçamento","financas"],["Minha rota","timeline"]],\n  painel:[["Visão geral","painel"],["Meu plano","perfil"],["Minha rota","timeline"],["Documentos","documentos"]],
+  simulador:[["Custos da mudança","simulador"],["Orçamento","financas"],["Minha rota","timeline"]],
+  painel:[["Visão geral","painel"],["Meu plano","perfil"],["Minha rota","timeline"],["Documentos","documentos"]],
   paises:[["Todos os países","paises"],["Atlas global","atlasglobal"],["Comparar países","compararPaises"],["Comparar cidades","cidades"]],
   atlasglobal:[["Visão geral","atlasglobal"],["Explorar países","paises"],["Comparar países","compararPaises"]],
   compararPaises:[["Comparação","compararPaises"],["Explorar países","paises"],["Comparar cidades","cidades"]],
