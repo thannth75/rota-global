@@ -90,6 +90,42 @@ for required in ("assets/rota-global-reference.css", "assets/rota-global-icon.sv
     if not (ROOT / required).exists():
         errors.append(f"Missing required PWA/theme asset: {required}")
 
+
+# Validate the reference design system and responsive app shell.
+theme_path = ROOT / "assets" / "rota-global-reference.css"
+try:
+    theme = theme_path.read_text(encoding="utf-8")
+    required_tokens = ("#64764A", "#24352D", "#F4F1E8", "#FFFFFF", "Inter", "Manrope")
+    for token in required_tokens:
+        if token not in theme:
+            errors.append(f"Reference theme is missing required token: {token}")
+    # Basic CSS block-balance check after removing comments and quoted strings.
+    css_clean = re.sub(r"/\\*.*?\\*/", "", theme, flags=re.S)
+    css_clean = re.sub(r'"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\'', "", css_clean)
+    depth = 0
+    for char in css_clean:
+        if char == "{": depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth < 0:
+                errors.append("Reference theme contains an unmatched closing brace")
+                break
+    if depth != 0:
+        errors.append("Reference theme contains unbalanced CSS braces")
+except Exception as exc:
+    errors.append(f"Could not validate reference theme: {exc}")
+
+for name, required in (
+    ("index.html", ('class="rg-main-app"', 'id="rgGlobalSearch"', 'id="nav"', 'id="updates"')),
+    ("familias.html", ('class="rg-family-app"', 'id="overview"', 'id="profiles"'))
+):
+    content = (ROOT / name).read_text(encoding="utf-8")
+    for token in required:
+        if token not in content:
+            errors.append(f"{name}: missing app-shell requirement {token}")
+    if "rota-global-reference.css?v=2" not in content:
+        errors.append(f"{name}: reference theme cache version is not current")
+
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     raise SystemExit(1)
