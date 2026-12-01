@@ -16,6 +16,7 @@
 - [x] Reorganizar o dashboard para apresentar o cartão de plano como hero e os indicadores em grade responsiva.
 - [x] Mover os controles de perfil para Meu plano e o painel de espaço familiar para Família e dependentes.
 - [~] Shell visual e navegação contextual: camada de layout responsiva por módulo, cartões e controles padronizados, subnavegação entre áreas principais. Ainda falta validação visual pixel a pixel em cada tela.
+- [~] Dashboard principal: saudação, família, destino, objetivo, profissão, data-alvo e próximas três etapas derivados do perfil e checklist ativos.
 - [~] Tela 1 — Login: estrutura de duas colunas, formulário e ações existentes preservados, layout responsivo. A paisagem atual é vetorial e ainda não reproduz a fotografia de referência.
 - [~] Onboarding de 12 etapas: etapas navegáveis, campos adicionais persistidos no perfil, sincronização com nome, nacionalidade, família, formação, profissão, idioma, finanças, destino e prazo já usados pelo sistema. A revisão final não estima elegibilidade migratória.
 - [~] Tela de diagnóstico: painel de completude do cadastro, documentos e etapas, com critérios transparentes e sem score migratório inventado.
