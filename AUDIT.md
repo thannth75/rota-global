@@ -182,3 +182,13 @@ Após a auditoria, foram adicionadas alterações não destrutivas nesta branch:
 **Estado desta entrega:** implementação de tema compartilhado e fundação PWA/CI adicionadas ao PR #1. Ainda não foi possível confirmar a execução do workflow GitHub Actions nesta sessão; não marcar como aprovado até o job aparecer verde. A instalação PWA deve ser validada em HTTPS e navegador compatível. O cache offline cobre o shell, não torna os dados Supabase disponíveis offline.
 
 **Fora do escopo desta etapa:** motor automático de atualizações migratórias, validação remota de RLS/Storage, integração de dados familiares e construção dos módulos ausentes. Esses itens continuam pendentes e não são simulados por esta entrega.
+
+
+### CI executada após a implementação inicial
+
+- GitHub Actions run: `46696320776`
+- Workflow: `Validate Rota Global`
+- Job `static-validation`: **success**
+- Verificações aprovadas: páginas HTML presentes, referências locais de assets, sintaxe dos scripts JavaScript inline via `node --check`, manifesto PWA e assets obrigatórios.
+
+Esse resultado valida a camada estática; não substitui testes em navegador, testes E2E, testes de autenticação, RLS, Storage ou validação de dados reais.
