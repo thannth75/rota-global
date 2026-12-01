@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24352d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/rota-global-icon.svg" type="image/svg+xml">
 <title>Rota Global 2028 — Espaço pessoal e familiar</title>
 <style>
 :root{
@@ -3260,4 +3263,5 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   <button type="button" onclick="openMobileMenu()"><span class="mi">☰</span><small>Menu</small></button>
 </div>
 
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(error=>console.warn("Rota Global PWA indisponível:",error)));}</script>
 </body></html>
