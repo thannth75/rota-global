@@ -13,6 +13,37 @@
  function placeStrip(sectionId,stripId){const section=document.getElementById(sectionId);if(!section)return null;const root=ensureStrip(stripId);if(!root.parentElement)section.prepend(root);return root;}
  function setMetrics(root,items){if(!root)return;root.replaceChildren(...items.map(x=>metric(...x)));}
  function addAction(parent,label,fn,secondary=false){const b=el("button",secondary?"secondary":"",label);b.type="button";b.addEventListener("click",fn);parent.append(b);return b;}
+ function renderDashboard(){
+  const section=$("#painel");if(!section)return;
+  const p=typeof window.active==="function"?window.active():null,v=p?.values||{};
+  const name=String(v.personName||p?.name||"").trim(),country=String(v.targetCountry||"").trim(),goal=String(v.mainGoal||"").trim(),profession=String(v.profession||"").trim();
+  const adultsRaw=String(v.adults??""),childrenRaw=String(v.children??""),hasFamily=adultsRaw!==""||childrenRaw!=="";
+  const adults=adultsRaw===""?0:Number(adultsRaw),children=childrenRaw===""?0:Number(childrenRaw),familyCount=(Number.isFinite(adults)?adults:0)+(Number.isFinite(children)?children:0);
+  const greeting=$("#rgDashboardGreeting");if(greeting)greeting.textContent=name?"Olá, "+name+"!":"Olá! Vamos organizar sua jornada.";
+  const familyChip=$("#rgDashboardFamilyChip");if(familyChip)familyChip.textContent=hasFamily?"Família: "+familyCount+" integrante(s)":"Composição familiar a definir";
+  const countryChip=$("#rgDashboardCountryChip");if(countryChip)countryChip.textContent=country?"Destino principal: "+country:"Destino a definir";
+  const heroTitle=$("#rgDashboardHeroTitle");if(heroTitle)heroTitle.textContent=country?"Sua jornada para "+country+" em planejamento.":"Sua jornada internacional em planejamento.";
+  const state=$("#rgDashboardState");if(state)state.textContent=country?"Destino selecionado · validar rota":"Perfil em construção";
+  const family=$("#heroFamily");if(family)family.textContent=hasFamily?familyCount+" integrante(s) · "+(Number.isFinite(adults)?adults:0)+" adulto(s) · "+(Number.isFinite(children)?children:0)+" criança(s)":"Composição a definir";
+  const goalEl=$("#heroGoal");if(goalEl)goalEl.textContent=goal||"Objetivo a definir";
+  const professionEl=$("#heroProfession");if(professionEl)professionEl.textContent=profession||"Profissão a definir";
+  const countryEl=$("#heroCountry");if(countryEl)countryEl.textContent=country||"Destino a definir";
+  const date=$("#rgDashboardTargetDate"),rawDate=String(v.targetDate||"");
+  if(date)date.textContent=rawDate?"Data-alvo informada: "+new Date(rawDate+"T00:00:00").toLocaleDateString("pt-BR")+". Esta é sua meta, não um prazo oficial de imigração.":"Data-alvo ainda não informada.";
+  const steps=$("#steps .step"),pending=steps.map((node,i)=>({node,i,label:$("b",node)?.textContent?.trim()||"Etapa "+(i+1),select:$("[data-step]",node)})).filter(x=>x.select&&x.select.value!=="Concluído"&&x.select.value!=="Não se aplica").slice(0,3);
+  let panel=$("#rgDashboardNextActions");
+  if(!panel){panel=el("article","card rg-dashboard-next-actions");panel.id="rgDashboardNextActions";const hero=section.querySelector(".rg-focus");if(hero)hero.insertAdjacentElement("afterend",panel);else section.append(panel);}
+  panel.replaceChildren();
+  const head=el("div","rg-dashboard-next-actions-head");head.append(el("div","", "Próximas ações da sua jornada"),el("span","",String(pending.length)+" próxima(s) etapa(s)"));panel.append(head);
+  if(!steps.length){panel.append(el("p","muted","O checklist será carregado quando o perfil estiver pronto."));}
+  else if(!pending.length){panel.append(el("p","muted","As etapas-base cadastradas estão concluídas ou marcadas como não aplicáveis. Revise as regras oficiais antes de avançar."));}
+  else pending.forEach((x,index)=>{
+   const row=el("div","rg-dashboard-task-row");const n=el("span","rg-dashboard-task-number",String(index+1));const content=el("div","rg-dashboard-task-content");content.append(el("b","",x.label),el("small","",x.select.value||"Pendente"));
+   const status=el("span",x.select.value==="Em andamento"?"rg-dashboard-task-active":"rg-dashboard-task-pending",x.select.value==="Em andamento"?"Em andamento":"Pendente");
+   row.append(n,content,status);panel.append(row);
+  });
+  const actions=el("div","rg-module-actions");addAction(actions,"Ver cronograma",()=>window.openTab?.("timeline"),true);addAction(actions,"Atualizar meu diagnóstico",()=>window.openTab?.("diagnostico"));panel.append(actions);
+ }
  function renderDocuments(){
   const section=$("#documentos");if(!section)return;
   const docs=$$("#docs [data-doc]"),done=docs.filter(x=>x.checked).length,pending=docs.length-done;
@@ -186,7 +217,7 @@
   if(people>0){const per=$("#rgSimulatorPerPerson");if(!per){const p=el("p","rg-simulator-per-person");p.id="rgSimulatorPerPerson";const host=$("#rgSimulatorTotal")?.parentElement;if(host)host.append(p);}$("#rgSimulatorPerPerson").textContent="Média matemática por pessoa informada: "+fmt(total/people,currency)+". Não representa uma taxa oficial.";}
   else $("#rgSimulatorPerPerson")?.remove();
  }
- function refreshAll(){renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderRoadmap();renderAlerts();renderValiditiesMetrics();renderDiagnostic();renderSimulator();}
+ function refreshAll(){renderDashboard();renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderRoadmap();renderAlerts();renderValiditiesMetrics();renderDiagnostic();renderSimulator();}
  document.addEventListener("input",e=>{if(e.target.matches("input,select,textarea"))refreshAll();});
  window.addEventListener("rgFamilyRosterUpdated",renderFamily);
  document.addEventListener("change",e=>{if(e.target.matches("input,select,textarea,[data-doc],[data-step]"))refreshAll();});
