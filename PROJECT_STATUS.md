@@ -6,7 +6,7 @@
 
 ## Entregue nesta etapa
 
-- [x] Aplicar o tema visual compartilhado verde profundo, oliva e off-white em `index.html` e `familias.html`.
+- [x] Aplicar a paleta de referência verde profundo, oliva, off-white e branco em `index.html` e `familias.html`.\n- [x] Reestruturar o cabeçalho desktop com busca global funcional e acesso às atualizações.\n- [x] Reestruturar a sidebar desktop com marca, grupos, ícones, estado ativo e CTA de rota.\n- [x] Criar navegação mobile compacta (Início, Rota, Países, Mais) com expansão funcional do menu.\n- [x] Mover os controles de perfil para Meu plano e o painel de espaço familiar para Família e dependentes.\n- [ ] Reproduzir a composição visual e os componentes específicos de cada uma das 18 telas; o shell atualizado ainda não significa que todas as telas estejam idênticas.
 - [x] Adicionar ícone vetorial, manifesto PWA e registro do service worker.
 - [x] Implementar cache offline do shell e estratégia network-first para o feed migratório.
 - [x] Criar a seção **Atualizações oficiais** com filtros por país e pesquisa.
@@ -28,7 +28,7 @@
 
 **Importante:** 50 é a quantidade de publicações obtidas nesta coleta, não a quantidade de mudanças legislativas. Notícias e comunicados não são automaticamente regras vigentes.
 
-## Pendências prioritárias
+## Fidelidade visual — estado real\n\nO shell principal foi aproximado das referências: paleta, sidebar, cabeçalho, busca, navegação responsiva, botões, cards e área familiar. A aplicação original continua sendo um HTML/JavaScript grande e suas seções internas ainda não reproduzem integralmente a composição dos 18 mockups. A implementação de cada tela (hero, KPIs, comparadores, cronograma, gráficos, estados e conteúdo dinâmico) deve ser feita por módulo, preservando os dados e as funções existentes. Não declarar identidade visual 100% concluída até validar visualmente cada tela em desktop e mobile.\n\n## Pendências prioritárias
 
 - [ ] Resolver acesso TLS ao portal AIMA sem desativar a verificação de certificados.
 - [ ] Resolver acesso ao Visa Bulletin oficial dos EUA sem contornar bloqueios ou substituir a fonte primária.
