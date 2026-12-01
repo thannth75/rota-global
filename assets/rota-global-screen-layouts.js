@@ -4,7 +4,7 @@
   diagnostico:[["Visão geral","diagnostico"],["Meu plano","perfil"],["Documentos","documentos"],["Minha rota","timeline"]],
   simulador:[["Custos da mudança","simulador"],["Orçamento","financas"],["Minha rota","timeline"]],
   painel:[["Visão geral","painel"],["Meu plano","perfil"],["Minha rota","timeline"],["Documentos","documentos"]],
-  paises:[["Todos os países","paises"],["Atlas global","atlasglobal"],["Comparar países","compararPaises"],["Comparar cidades","cidades"]],
+  paisDetalhe:[["Ficha do destino","paisDetalhe"],["Todos os países","paises"],["Comparar países","compararPaises"],["Atlas global","atlasglobal"]],\n  paises[["Todos os países","paises"],["Atlas global","atlasglobal"],["Comparar países","compararPaises"],["Comparar cidades","cidades"]],
   atlasglobal:[["Visão geral","atlasglobal"],["Explorar países","paises"],["Comparar países","compararPaises"]],
   compararPaises:[["Comparação","compararPaises"],["Explorar países","paises"],["Comparar cidades","cidades"]],
   cidades:[["Comparação de cidades","cidades"],["Comparar países","compararPaises"],["Planejamento financeiro","financas"]],
@@ -21,7 +21,7 @@
   configuracoes:[["Geral","configuracoes"],["Conta","perfil"],["Segurança","seguranca"],["Privacidade","backup"],["Notificações","updates"],["Ajuda","atendimento"]],
   perfil:[["Conta e perfil","perfil"],["Segurança","seguranca"],["Dados e backup","backup"],["Ajuda","atendimento"]]
  };
- const icons={diagnostico:"▥",simulador:"▦",painel:"⌂",paises:"◎",atlasglobal:"◎",compararPaises:"⚖",cidades:"▦",financas:"▤",planoacao:"▦",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"◇",atendimento:"♡",updates:"♢",backup:"☁",perfil:"◉"};
+ const icons={paisDetalhe:"◎",diagnostico:"▥",simulador:"▦",painel:"⌂",paises:"◎",atlasglobal:"◎",compararPaises:"⚖",cidades:"▦",financas:"▤",planoacao:"▦",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"◇",atendimento:"♡",updates:"♢",backup:"☁",perfil:"◉"};
  const title=document.querySelector(".page-heading");
  if(!title)return;
  let bar=document.getElementById("rgScreenSubnav");
