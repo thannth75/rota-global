@@ -1492,7 +1492,8 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
   <div class="card">
    <h2>Países e rotas para investigar</h2>
    <div class="warn">Não existe “melhor país” universal. A plataforma organiza rotas e fontes oficiais; a escolha depende de idade, profissão, idioma, renda, família, elegibilidade e objetivo.</div>
-   <div class="grid cards">
+   <div class="rg-country-search"><label for="rgCountrySearch">Buscar país ou rota</label><input id="rgCountrySearch" type="search" placeholder="Digite Canadá, trabalho, estudo..." oninput="filterCountryDirectory()"><span id="rgCountryCount" class="muted">7 destinos cadastrados nesta seção</span></div>
+   <div class="grid cards" id="rgCountryDirectory">
     <div class="country-card"><h3>🇨🇦 Canadá</h3><div class="facts">Rotas econômicas incluem AIP, Express Entry, programas provinciais e pilotos comunitários. Empregadores podem apoiar residência em programas específicos. Pesquise vagas no Job Bank e sempre valide o programa aplicável.</div><p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada.html" target="_blank">Imigração oficial</a> · <a href="https://www.jobbank.gc.ca/findajob/foreign-candidates" target="_blank">Job Bank internacional</a></p></div>
     <div class="country-card"><h3>🇺🇸 Estados Unidos</h3><div class="facts">Residência por emprego inclui categorias como EB-3. O empregador normalmente tem papel central na petição e, em muitos casos, certificação trabalhista. Vaga comum não significa sponsorship.</div><p><a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers" target="_blank">USCIS</a> · <a href="https://flag.dol.gov/programs/perm" target="_blank">PERM</a></p></div>
     <div class="country-card"><h3>🇵🇹 Portugal</h3><div class="facts">Trabalho de nacionais de fora do EEE normalmente exige título/visto adequado; visto de residência para trabalho subordinado pode depender de contrato ou promessa de contrato. Há também rotas para trabalho independente/negócios.</div><p><a href="https://www.gov.pt/guias/migrantes-trabalhar-e-criar-um-negocio-em-portugal" target="_blank">Guia oficial</a> · <a href="https://iefponline.iefp.pt/" target="_blank">IEFP</a></p></div>
@@ -1590,6 +1591,20 @@ Kind regards,
 <article class="card" data-code="GB"><h2>🇬🇧 Reino Unido</h2><p>Skilled Worker exige cargo elegível, empregador aprovado pelo Home Office, Certificate of Sponsorship e salário que cumpra o limite geral ou o going rate da ocupação, o que for maior, salvo exceções.</p><ol><li>Identifique o código ocupacional e confirme elegibilidade atual.</li><li>Confira a empresa na lista de sponsors licenciados.</li><li>Confirme salário, horas, going rate e emissão do CoS.</li><li>Solicite o visto com CoS e documentos exigidos; oferta isolada não autoriza trabalho.</li><li>Confira separadamente as regras de parceiro e filhos; não presuma direito automático de dependentes.</li></ol><p>O limite geral de salário e as regras de dependentes podem mudar. Não use números antigos de sites de terceiros.</p><div class="rg-source-links"><a href="https://www.gov.uk/skilled-worker-visa/your-job" target="_blank" rel="noopener">GOV.UK · ocupação e salário ↗</a><a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" target="_blank" rel="noopener">Home Office · sponsors licenciados ↗</a><a href="https://www.gov.uk/skilled-worker-visa/your-partner-and-children" target="_blank" rel="noopener">GOV.UK · parceiro e filhos ↗</a></div></article>
 </div>
 </section>
+<section id="compararPaises">
+ <div class="card">
+  <span class="rg-eyebrow">COMPARAÇÃO BASEADA NO CONTEÚDO CADASTRADO</span>
+  <h2>Comparar países</h2>
+  <p class="muted">Selecione dois destinos para comparar os dossiês já existentes no Rota Global. A comparação mostra somente informações registradas e links originais; não cria notas, salários ou prazos que não estejam documentados.</p>
+  <div class="row">
+   <div class="c6"><label for="rgCompareCountryA">Primeiro país</label><select id="rgCompareCountryA"></select></div>
+   <div class="c6"><label for="rgCompareCountryB">Segundo país</label><select id="rgCompareCountryB"></select></div>
+  </div>
+  <div id="rgCountryCompareResults" class="grid cards" style="grid-template-columns:repeat(2,minmax(0,1fr));margin-top:16px"></div>
+  <div class="notice">Os dossiês podem ter níveis diferentes de profundidade. Ausência de informação não significa que o país não ofereça aquela rota; significa que o dado ainda não foi validado e cadastrado nesta versão.</div>
+ </div>
+</section>
+
 <section id="atlasglobal">
  <div class="card atlas-hero">
   <span class="atlas-eyebrow">COBERTURA INTERNACIONAL · 249 JURISDIÇÕES INDEXADAS</span>
@@ -2699,6 +2714,36 @@ function renderOfficialImmigrationUpdates(){
 }
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>loadOfficialImmigrationUpdates());else loadOfficialImmigrationUpdates();
 
+
+function filterCountryDirectory(){
+ const input=document.getElementById("rgCountrySearch"),root=document.getElementById("rgCountryDirectory");
+ if(!input||!root)return;
+ const term=(input.value||"").trim().toLocaleLowerCase("pt-BR");
+ let visible=0;
+ root.querySelectorAll(":scope > .country-card").forEach(card=>{
+  const show=card.textContent.toLocaleLowerCase("pt-BR").includes(term);
+  card.hidden=!show;if(show)visible++;
+ });
+ const count=document.getElementById("rgCountryCount");
+ if(count)count.textContent=visible+" de 7 destinos cadastrados";
+}
+function initCountryComparator(){
+ const source=[...document.querySelectorAll("#paises .country-card")];
+ const a=document.getElementById("rgCompareCountryA"),b=document.getElementById("rgCompareCountryB"),out=document.getElementById("rgCountryCompareResults");
+ if(!a||!b||!out)return;
+ const entries=source.map((card,index)=>({index,name:card.querySelector("h3")?.textContent.trim()||"País "+(index+1),card}));
+ [a,b].forEach(select=>{select.replaceChildren();entries.forEach(entry=>{const option=document.createElement("option");option.value=String(entry.index);option.textContent=entry.name;select.appendChild(option);});});
+ if(entries.length>1)b.value="1";
+ function render(){
+  out.replaceChildren();
+  if(entries.length<2){const msg=document.createElement("p");msg.className="notice";msg.textContent="Ainda não há dois dossiês de países cadastrados para comparação.";out.appendChild(msg);return;}
+  const selected=[a.value,b.value];
+  if(selected[0]===selected[1]){const msg=document.createElement("p");msg.className="warn";msg.textContent="Escolha dois países diferentes para comparar.";out.appendChild(msg);return;}
+  selected.forEach(value=>{const entry=entries.find(x=>String(x.index)===value);if(entry)out.appendChild(entry.card.cloneNode(true));});
+ }
+ a.addEventListener("change",render);b.addEventListener("change",render);render();
+}
+
 </script>
 <script>
 const SUPABASE_URL="https://jgxbxihxelxigngkdfdb.supabase.co";
@@ -2712,10 +2757,11 @@ const userStorage={
 };
 const tabs=[
  ["painel","Dashboard"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Planejamento financeiro"],["dividas","Dívidas"],["timeline","Minha rota e cronograma"],["jornada","Progresso"],
- ["documentos","Documentos e validade"],["paises","Explorar países"],["atlasglobal","Atlas global"],["cidades","Comparar cidades"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Idiomas e capacitação"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Trabalho e oportunidades"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
+ ["documentos","Documentos e validade"],["paises","Explorar países"],["compararPaises","Comparar países"],["atlasglobal","Atlas global"],["cidades","Comparar cidades"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Idiomas e capacitação"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Trabalho e oportunidades"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
  ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família e dependentes"],["atendimento","Apoio, bolsas e benefícios"],["sites","Links oficiais"],["updates","Notificações e alertas"],["backup","Backup"]
 ];
 const dashboardHero=document.querySelector("#painel .rg-focus");
+initCountryComparator();
 if(dashboardHero)document.getElementById("painel").prepend(dashboardHero);
 const profileControls=document.querySelector(".profilebar");
 const profileSection=document.getElementById("perfil");
@@ -2728,8 +2774,8 @@ const navBrand=document.createElement("div");
 navBrand.className="rg-nav-brand";
 navBrand.innerHTML='<img src="/assets/rota-global-icon.svg" alt=""><span><b>Rota Global</b><small>Oportunidades sem fronteiras</small></span>';
 nav.appendChild(navBrand);
-const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",backup:"Sistema"};
-const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Compare rotas e requisitos antes de tomar decisões.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
+const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",compararPaises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",backup:"Sistema"};
+const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Descubra destinos e consulte os dossiês migratórios disponíveis.",compararPaises:"Compare os dossiês existentes sem inventar dados ausentes.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
 const navIcons={painel:"⌂",perfil:"◉",paises:"◎",atlasglobal:"⇄",cidades:"▦",financas:"▤",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"A",atendimento:"✚",updates:"♢",backup:"⚙",jornada:"✓",empregos:"↗",radar:"⌕"};
 let lastGroup="";tabs.forEach((t,i)=>{let g=navGroups[t[0]]||"Outros";if(g!==lastGroup){let h=document.createElement("div");h.className="nav-group";h.textContent=g;nav.appendChild(h);lastGroup=g}let b=document.createElement("button");b.innerHTML='<span class="rg-nav-icon" aria-hidden="true">'+(navIcons[t[0]]||"•")+'</span><span class="rg-nav-label">'+t[1]+'</span>';b.dataset.tab=t[0];b.className=i===0?"active":"";b.onclick=()=>openTab(t[0],b);nav.appendChild(b)});
 const navFooter=document.createElement("div");
