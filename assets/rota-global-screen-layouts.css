@@ -399,3 +399,42 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 @media(max-width:1050px){.rg-main-app .rg-benefits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:720px){.rg-main-app .rg-benefits-hero{grid-template-columns:1fr;padding:18px}.rg-main-app .rg-benefits-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-main-app .rg-benefits-search{grid-template-columns:1fr;gap:5px}.rg-main-app .rg-benefits-source-note{align-items:flex-start;flex-direction:column}}
 @media(max-width:520px){.rg-main-app .rg-benefits-grid{grid-template-columns:1fr}.rg-main-app .rg-benefits-metric{padding:11px}.rg-main-app .rg-benefits-hero h2{font-size:23px!important}}
+
+/* Job pipeline and follow-up tracker */
+.rg-main-app #centraltrabalho>.rg-job-tracker-dashboard{grid-column:1/-1;margin:0 0 13px;padding:17px 18px;border:1px solid #e2e8dd;border-radius:17px;background:#fff;box-shadow:0 2px 7px #1b34200a}
+.rg-main-app .rg-job-tracker-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:13px}
+.rg-main-app .rg-job-tracker-heading h2{margin:4px 0 5px!important}
+.rg-main-app .rg-job-tracker-heading p{font-size:11px;color:#68746a;margin:0}
+.rg-main-app .rg-job-tracker-metrics{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:9px}
+.rg-main-app .rg-job-metric{min-width:0;padding:12px;border-radius:12px;background:#f8faf5;border:1px solid #e9eee4}
+.rg-main-app .rg-job-metric>div{display:flex;align-items:center;gap:7px;font-size:10px;color:#617064}
+.rg-main-app .rg-job-metric>div span{display:grid;place-items:center;width:23px;height:23px;border-radius:7px;background:#e7f0dc;color:#16562b;font-weight:900}
+.rg-main-app .rg-job-metric strong{display:block;margin-top:7px;font-size:23px;line-height:1;color:#104c29;font-weight:900}
+.rg-main-app .rg-job-metric small{display:block;margin-top:5px;font-size:9px;line-height:1.35;color:#829087}
+.rg-main-app .rg-job-tracker-filters{display:flex;align-items:end;gap:12px;flex-wrap:wrap;padding:11px 13px;border-radius:12px;background:#f6f8f3;border:1px solid #e6ebe1;margin:0 0 10px}
+.rg-main-app .rg-job-tracker-filters label,.rg-main-app .rg-job-tracker-actions label{display:flex;flex-direction:column;gap:5px;font-size:10px;font-weight:800;color:#536257}
+.rg-main-app .rg-job-tracker-filters select{min-width:180px;min-height:36px!important;font-size:11px!important}
+.rg-main-app .rg-job-tracker-card{padding:14px 15px;border:1px solid #e4e9e1;border-radius:13px;background:#fff;margin:9px 0}
+.rg-main-app .rg-job-tracker-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.rg-main-app .rg-job-tracker-card-head h3{margin:0 0 4px!important;color:#183b26!important;font-size:14px!important}
+.rg-main-app .rg-job-tracker-card-head p{margin:0;font-size:10px;color:#748076}
+.rg-main-app .rg-job-status-pill{display:inline-flex;flex:0 0 auto;padding:6px 9px;border-radius:999px;font-size:9px;font-weight:850}
+.rg-main-app .rg-job-status-pill.normal{background:#edf1e9;color:#5e6e60}
+.rg-main-app .rg-job-status-pill.verified{background:#e4f1dc;color:#15572a}
+.rg-main-app .rg-job-status-pill.sponsor{background:#dcebd2;color:#0d5629}
+.rg-main-app .rg-job-status-pill.offer{background:#dfeafa;color:#27578a}
+.rg-main-app .rg-job-status-pill.rejected{background:#fee7e5;color:#9a332b}
+.rg-main-app .rg-job-tracker-details{display:flex;flex-wrap:wrap;gap:6px 18px;margin:11px 0 12px;font-size:10px;color:#5c695e}
+.rg-main-app .rg-job-tracker-details span{max-width:100%;overflow-wrap:anywhere}
+.rg-main-app .rg-job-tracker-actions{display:flex;align-items:end;gap:9px;flex-wrap:wrap;border-top:1px solid #edf0e9;padding-top:10px}
+.rg-main-app .rg-job-tracker-actions select{min-width:180px;min-height:36px!important;font-size:11px!important}
+.rg-main-app .rg-job-tracker-actions a{font-size:10px;color:#14572d;font-weight:850;text-decoration:none;margin-bottom:10px}
+.rg-main-app .rg-job-tracker-actions button{margin-left:auto;padding:7px 12px!important;font-size:10px!important}
+.rg-main-app .rg-job-due{margin-bottom:10px;padding:6px 9px;border-radius:999px;font-size:9px;font-weight:850}
+.rg-main-app .rg-job-due.none{background:#eef0ec;color:#647067}
+.rg-main-app .rg-job-due.planned{background:#e8f0e4;color:#315a33}
+.rg-main-app .rg-job-due.soon{background:#fff2d6;color:#865b00}
+.rg-main-app .rg-job-due.late{background:#fee7e5;color:#a12f27}
+.rg-main-app .rg-job-tracker-empty{border:1px dashed #dce3d8;border-radius:12px;background:#fafbf8;padding:18px;color:#647067;font-size:12px}
+@media(max-width:1100px){.rg-main-app .rg-job-tracker-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:700px){.rg-main-app .rg-job-tracker-heading{flex-direction:column}.rg-main-app .rg-job-tracker-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-main-app .rg-job-tracker-filters{display:grid;grid-template-columns:1fr}.rg-main-app .rg-job-tracker-filters select{width:100%}}
