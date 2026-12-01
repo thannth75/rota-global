@@ -6,7 +6,18 @@
 
 ## Entregue nesta etapa
 
-- [x] Aplicar a paleta de referência verde profundo, oliva, off-white e branco em `index.html` e `familias.html`.\n- [x] Reestruturar o cabeçalho desktop com busca global funcional e acesso às atualizações.\n- [x] Reestruturar a sidebar desktop com marca, grupos, ícones, estado ativo e CTA de rota.\n- [x] Criar navegação mobile compacta (Início, Rota, Países, Mais) com expansão funcional do menu.\n- [x] Tornar a busca global funcional, localizando módulos e conteúdo existente.\n- [x] Tornar o diretório de países pesquisável sem inventar filtros ou pontuações.\n- [x] Criar comparador de países que reutiliza os dossiês cadastrados e seus links originais.\n- [x] Reorganizar o dashboard para apresentar o cartão de plano como hero e os indicadores em grade responsiva.\n- [x] Mover os controles de perfil para Meu plano e o painel de espaço familiar para Família e dependentes.\n- [~] Shell visual e navegação contextual: camada de layout responsiva por módulo, cartões e controles padronizados, subnavegação entre áreas principais. Ainda falta validação visual pixel a pixel em cada tela.\n- [~] Tela 1 — Login: estrutura de duas colunas, formulário e ações existentes preservados, layout responsivo. A paisagem atual é vetorial e ainda não reproduz a fotografia de referência.\n- [ ] Telas 2–18: reconstruir os componentes específicos, dados e interações conforme cada referência; não declarar a aplicação idêntica.
+- [x] Aplicar a paleta de referência verde profundo, oliva, off-white e branco em `index.html` e `familias.html`.
+- [x] Reestruturar o cabeçalho desktop com busca global funcional e acesso às atualizações.
+- [x] Reestruturar a sidebar desktop com marca, grupos, ícones, estado ativo e CTA de rota.
+- [x] Criar navegação mobile compacta (Início, Rota, Países, Mais) com expansão funcional do menu.
+- [x] Tornar a busca global funcional, localizando módulos e conteúdo existente.
+- [x] Tornar o diretório de países pesquisável sem inventar filtros ou pontuações.
+- [x] Criar comparador de países que reutiliza os dossiês cadastrados e seus links originais.
+- [x] Reorganizar o dashboard para apresentar o cartão de plano como hero e os indicadores em grade responsiva.
+- [x] Mover os controles de perfil para Meu plano e o painel de espaço familiar para Família e dependentes.
+- [~] Shell visual e navegação contextual: camada de layout responsiva por módulo, cartões e controles padronizados, subnavegação entre áreas principais. Ainda falta validação visual pixel a pixel em cada tela.
+- [~] Tela 1 — Login: estrutura de duas colunas, formulário e ações existentes preservados, layout responsivo. A paisagem atual é vetorial e ainda não reproduz a fotografia de referência.
+- [ ] Telas 2–18: reconstruir os componentes específicos, dados e interações conforme cada referência; não declarar a aplicação idêntica.
 - [x] Adicionar ícone vetorial, manifesto PWA e registro do service worker.
 - [x] Implementar cache offline do shell e estratégia network-first para o feed migratório.
 - [x] Criar a seção **Atualizações oficiais** com filtros por país e pesquisa.
@@ -28,7 +39,11 @@
 
 **Importante:** 50 é a quantidade de publicações obtidas nesta coleta, não a quantidade de mudanças legislativas. Notícias e comunicados não são automaticamente regras vigentes.
 
-## Fidelidade visual — estado real\n\nO shell principal e a primeira camada de layouts por módulo foram implementados: paleta, sidebar, cabeçalho, busca, navegação contextual, botões, cards e grades responsivas. A implementação ainda não reproduz integralmente cada referência. A aplicação original continua sendo um HTML/JavaScript grande e suas seções internas ainda não reproduzem integralmente a composição dos 18 mockups. A implementação de cada tela (hero, KPIs, comparadores, cronograma, gráficos, estados e conteúdo dinâmico) deve ser feita por módulo, preservando os dados e as funções existentes. Não declarar identidade visual 100% concluída até validar visualmente cada tela em desktop e mobile.\n\n## Pendências prioritárias
+## Fidelidade visual — estado real
+
+O shell principal e a primeira camada de layouts por módulo foram implementados: paleta, sidebar, cabeçalho, busca, navegação contextual, botões, cards e grades responsivas. A implementação ainda não reproduz integralmente cada referência. A aplicação original continua sendo um HTML/JavaScript grande e suas seções internas ainda não reproduzem integralmente a composição dos 18 mockups. A implementação de cada tela (hero, KPIs, comparadores, cronograma, gráficos, estados e conteúdo dinâmico) deve ser feita por módulo, preservando os dados e as funções existentes. Não declarar identidade visual 100% concluída até validar visualmente cada tela em desktop e mobile.
+
+## Pendências prioritárias
 
 - [ ] Resolver acesso TLS ao portal AIMA sem desativar a verificação de certificados.
 - [ ] Resolver acesso ao Visa Bulletin oficial dos EUA sem contornar bloqueios ou substituir a fonte primária.
