@@ -166,3 +166,19 @@ Logo, o motor global descrito no prompt mestre está **não implementado no repo
 ## Conclusão
 
 A aplicação tem valor acumulado significativo e deve ser evoluída, não apagada. Há fluxos implementados, mas não foi possível comprovar a experiência completa, a privacidade, o estado do banco remoto ou as automações. Prioridades: proteger dados, consolidar a arquitetura, alinhar as 18 telas às referências e construir o motor de informação oficial em camadas verificáveis.
+
+
+## 11. Implementação iniciada na branch de modernização
+
+Após a auditoria, foram adicionadas alterações não destrutivas nesta branch:
+
+- `assets/rota-global-reference.css`: camada visual com verde profundo `#24352D`, oliva `#64764A`, off-white `#F4F1E8`, cards, estados de foco, acessibilidade e ajustes mobile.
+- `index.html` e `familias.html`: carregam a camada visual compartilhada; o conteúdo e a lógica existentes foram mantidos.
+- `manifest.webmanifest` e `assets/rota-global-icon.svg`: metadados de instalação e ícone vetorial do aplicativo.
+- `service-worker.js`: cache do shell estático e fallback de navegação offline. Não intercepta chamadas cross-origin do Supabase.
+- `tools/validate-static-site.py`: valida páginas, referências locais, sintaxe de scripts inline com Node e manifesto PWA.
+- `.github/workflows/validate.yml`: executa validação estática em pushes e pull requests.
+
+**Estado desta entrega:** implementação de tema compartilhado e fundação PWA/CI adicionadas ao PR #1. Ainda não foi possível confirmar a execução do workflow GitHub Actions nesta sessão; não marcar como aprovado até o job aparecer verde. A instalação PWA deve ser validada em HTTPS e navegador compatível. O cache offline cobre o shell, não torna os dados Supabase disponíveis offline.
+
+**Fora do escopo desta etapa:** motor automático de atualizações migratórias, validação remota de RLS/Storage, integração de dados familiares e construção dos módulos ausentes. Esses itens continuam pendentes e não são simulados por esta entrega.
