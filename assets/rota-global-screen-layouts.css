@@ -216,3 +216,37 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 .rg-main-app .rg-roadmap-soon{background:#fff2d6;color:#875700}
 .rg-main-app .rg-roadmap-planned{background:#e7f0fa;color:#27557d}
 @media(max-width:850px){.rg-main-app .rg-roadmap-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Country detail screen */
+.rg-main-app #paisDetalhe>.rg-country-detail-hero{grid-column:1/-1;background:linear-gradient(112deg,#062f22 0%,#0b5131 58%,#4b762b 100%)!important;color:#fff!important;padding:22px 26px!important}
+.rg-main-app .rg-country-detail-hero h2,.rg-main-app .rg-country-detail-hero p,.rg-main-app .rg-country-detail-hero .rg-eyebrow{color:#fff!important}
+.rg-main-app .rg-country-detail-breadcrumb{display:flex;align-items:center;gap:12px;color:#e0eadb;font-size:12px;margin-bottom:18px}
+.rg-main-app .rg-country-detail-breadcrumb .secondary{background:#ffffff18!important;color:#fff!important;border:1px solid #ffffff55!important}
+.rg-main-app .rg-country-detail-hero-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,300px);gap:25px;align-items:end}
+.rg-main-app .rg-country-detail-hero-main h2{font-size:clamp(30px,3vw,44px)!important;margin:5px 0 8px!important}
+.rg-main-app .rg-country-detail-hero-main p{max-width:760px;font-size:15px}
+.rg-main-app .rg-country-detail-state{display:inline-flex;margin-top:10px;background:#ffffff22;color:#fff;padding:7px 11px;border-radius:999px;font-size:11px;font-weight:750}
+.rg-main-app .rg-country-detail-picker{display:flex;flex-direction:column;gap:6px}
+.rg-main-app .rg-country-detail-picker label{font-size:12px;color:#e8f0e3;font-weight:750}
+.rg-main-app .rg-country-detail-picker select{min-height:48px!important}
+.rg-main-app .rg-country-detail-toolbar{grid-column:1/-1;display:flex;flex-direction:column;gap:10px}
+.rg-main-app .rg-country-detail-tabs{display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:3px 0 10px}
+.rg-main-app .rg-country-detail-tabs::-webkit-scrollbar{display:none}
+.rg-main-app .rg-country-detail-tab{flex:0 0 auto;background:#fff!important;color:#1b3826!important;border:1px solid #e2e6de!important;padding:10px 14px!important;font-size:12px!important}
+.rg-main-app .rg-country-detail-tab.active{background:#075a28!important;color:#fff!important;border-color:#075a28!important}
+.rg-main-app .rg-country-detail-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+.rg-main-app #paisDetalhe>.rg-country-detail-body{grid-column:1/-1;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px}
+.rg-main-app .rg-country-overview-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.rg-main-app .rg-country-dossier-card{margin:0!important;min-width:0}
+.rg-main-app .rg-country-dossier-card h2{margin-bottom:10px!important}
+.rg-main-app .rg-country-dossier-card p,.rg-main-app .rg-country-dossier-card li{font-size:13px;line-height:1.6;color:#3f4b42}
+.rg-main-app .rg-country-dossier-card ul,.rg-main-app .rg-country-dossier-card ol{padding-left:19px}
+.rg-main-app .rg-country-data-pending{border:1px dashed #d9e0d4;background:#f7f9f4;padding:14px;border-radius:12px}
+.rg-main-app .rg-country-data-pending-tag{display:inline-flex;background:#fff1d3;color:#805400;border-radius:999px;padding:6px 10px;font-size:10px;font-weight:800}
+.rg-main-app .rg-country-data-pending p{font-size:12px;color:#59675d;line-height:1.55;margin:10px 0 0}
+.rg-main-app .rg-country-source-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rg-main-app .rg-country-source-list>a{border:1px solid #e2e8df;border-radius:12px;padding:13px;background:#f9fbf6;color:#15542e;font-weight:750;font-size:12px;text-decoration:none}
+.rg-main-app .rg-country-source-list>p{grid-column:1/-1}
+.rg-main-app .rg-country-detail-link{margin-top:12px;width:100%;background:#edf5e0!important;color:#174d2b!important;border:1px solid #d5e5c4!important;font-size:12px!important}
+@media(max-width:900px){.rg-main-app .rg-country-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:650px){.rg-main-app .rg-country-detail-hero-main{grid-template-columns:1fr}.rg-main-app .rg-country-overview-grid{grid-template-columns:1fr}.rg-main-app .rg-country-source-list{grid-template-columns:1fr}.rg-main-app .rg-country-detail-actions{justify-content:flex-start}}
