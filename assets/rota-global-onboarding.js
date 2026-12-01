@@ -27,7 +27,7 @@
  }
  function hydrateFromProfile(){
   const p=getProfile(),values=p?.values||{};
-  Object.entries(map).forEach(([sourceId,targetId])=>{const source=document.getElementById(sourceId),target=document.getElementById(targetId);if(!source||!target)return;if(values[sourceId]!==undefined&&String(values[sourceId])!=="")source.value=values[sourceId];else if(target.value!==""&&(!source.value||source.value===""))source.value=target.value;});
+  Object.entries(map).forEach(([sourceId,targetId])=>{const source=document.getElementById(sourceId),target=document.getElementById(targetId);if(!source||!target)return;if(values[sourceId]!==undefined&&String(values[sourceId])!=="")source.value=values[sourceId];else if(target.value!==""&&(!source.value||source.value==="")&&!(["rgOnIncome","rgOnPartnerIncome","rgOnSavings"].includes(sourceId)&&Number(target.value)===0)&&!(sourceId==="rgOnBudget"&&Number(target.value)===70000))source.value=target.value;});
   const saved=Number(values.rgOnboardingCurrentStep);if(Number.isInteger(saved)&&saved>=0&&saved<steps.length)current=saved;
   updateDocsSummary();renderReview();renderStep();
  }
