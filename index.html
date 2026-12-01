@@ -2907,6 +2907,19 @@ Kind regards,
    <p>Consulte publicações de órgãos oficiais e o estado das fontes monitoradas. O painel não cria alertas de prazo sem dados cadastrados.</p>
    <button type="button" onclick="openTab('updates')">Abrir atualizações oficiais →</button>
   </article>
+  <article class="card rg-settings-notification-preferences">
+   <div class="rg-settings-title"><span>♧</span><h2>Preferências de alertas</h2></div>
+   <p>Escolha os temas que deseja destacar na central do aplicativo. Estas opções são locais ao perfil; envio push, SMS e e-mail ainda não está conectado.</p>
+   <input type="hidden" id="rgNotificationPreferencesJson" value="{}">
+   <div class="rg-settings-toggles">
+    <label><span><b>Prazos e validade de documentos</b><small>Datas de passaporte, permissões e certificados que você cadastrou</small></span><input type="checkbox" data-rg-notify-pref="documents"><i></i></label>
+    <label><span><b>Etapas da minha rota</b><small>Datas planejadas e etapas pendentes no cronograma</small></span><input type="checkbox" data-rg-notify-pref="route"><i></i></label>
+    <label><span><b>Oportunidades de trabalho</b><small>Registros e acompanhamentos que você salvou</small></span><input type="checkbox" data-rg-notify-pref="work"><i></i></label>
+    <label><span><b>Bolsas e programas de apoio</b><small>Programas listados no catálogo por país</small></span><input type="checkbox" data-rg-notify-pref="benefits"><i></i></label>
+    <label><span><b>Atualizações de regras oficiais</b><small>Publicações recebidas de órgãos governamentais</small></span><input type="checkbox" data-rg-notify-pref="official"><i></i></label>
+   </div>
+   <div class="rg-settings-pref-saved" id="rgNotificationPreferencesStatus" role="status">Preferências salvas neste perfil quando alteradas.</div>
+  </article>
   <article class="card">
    <div class="rg-settings-title"><span>↗</span><h2>Integrações</h2></div>
    <p>Integrações com Google Agenda, Outlook, Drive e LinkedIn não estão conectadas nesta versão.</p>
