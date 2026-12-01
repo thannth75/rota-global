@@ -195,3 +195,24 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 .rg-main-app .rg-deadline-warning{background:#fff2d6;color:#875700}
 .rg-main-app .rg-deadline-ok{background:#e6f3dc;color:#20552a}
 @media(max-width:520px){.rg-main-app .rg-deadline-row{grid-template-columns:80px minmax(0,1fr);gap:9px}.rg-main-app .rg-deadline-row>span{grid-column:2;justify-self:start}.rg-main-app .rg-upcoming-head{align-items:flex-start;flex-direction:column}}
+
+/* Editable route schedule and milestone timeline */
+.rg-main-app #timeline>.rg-roadmap-planner{grid-column:1/-1}
+.rg-main-app .rg-roadmap-planner>h2{margin-bottom:5px!important}
+.rg-main-app .rg-roadmap-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.rg-main-app .rg-roadmap-table-wrap{width:100%;overflow:auto;border:1px solid #e7ebe4;border-radius:12px}
+.rg-main-app .rg-roadmap-table{width:100%;border-collapse:collapse;min-width:650px;background:#fff}
+.rg-main-app .rg-roadmap-table th{font-size:11px;text-align:left;color:#66736a;background:#f6f8f3;padding:11px 12px;white-space:nowrap}
+.rg-main-app .rg-roadmap-table td{font-size:12px;padding:9px 12px;border-top:1px solid #edf0e9;vertical-align:middle}
+.rg-main-app .rg-roadmap-step{display:flex;align-items:center;gap:9px;min-width:280px}
+.rg-main-app .rg-roadmap-number{display:grid;place-items:center;width:25px;height:25px;border-radius:50%;background:#eaf3df;color:#13572c;font-weight:850;flex:0 0 25px}
+.rg-main-app .rg-roadmap-step b{font-size:12px;font-weight:700}
+.rg-main-app .rg-roadmap-table .rg-route-date{min-width:150px;min-height:36px!important;padding:6px 9px!important;font-size:12px}
+.rg-main-app .rg-roadmap-done,.rg-main-app .rg-roadmap-progress,.rg-main-app .rg-roadmap-pending,.rg-main-app .rg-roadmap-unscheduled,.rg-main-app .rg-roadmap-late,.rg-main-app .rg-roadmap-soon,.rg-main-app .rg-roadmap-planned{display:inline-flex;padding:6px 9px;border-radius:999px;font-size:10px;font-weight:800;white-space:nowrap}
+.rg-main-app .rg-roadmap-done{background:#e2f1dc;color:#14572a}
+.rg-main-app .rg-roadmap-progress{background:#edf4da;color:#516c22}
+.rg-main-app .rg-roadmap-pending,.rg-main-app .rg-roadmap-unscheduled{background:#f0f1ed;color:#657067}
+.rg-main-app .rg-roadmap-late{background:#fee7e5;color:#a52a22}
+.rg-main-app .rg-roadmap-soon{background:#fff2d6;color:#875700}
+.rg-main-app .rg-roadmap-planned{background:#e7f0fa;color:#27557d}
+@media(max-width:850px){.rg-main-app .rg-roadmap-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}}
