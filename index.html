@@ -2812,7 +2812,21 @@ Kind regards,
    </div>
    <div class="notice">Ao comparar cidades, use sempre o custo completo: moradia + alimentação + transporte + childcare + saúde + impostos + salário líquido, e não apenas o salário bruto.</div>
   </div>
- </section>
+ 
+ <div class="card rg-family-roster-card">
+  <div class="rg-family-roster-head"><div><span class="rg-eyebrow">COMPOSIÇÃO DO NÚCLEO</span><h2>Integrantes da família</h2><p class="muted">Cadastre apenas as pessoas que fazem parte deste plano. A elegibilidade e os direitos de cada integrante dependem da rota e serão verificados individualmente.</p></div><div id="rgFamilyRosterMetrics" class="rg-family-roster-metrics"></div></div>
+  <div class="rg-family-add-form">
+   <div><label for="rgFamilyMemberName">Nome ou identificação</label><input id="rgFamilyMemberName" placeholder="Nome do integrante"></div>
+   <div><label for="rgFamilyMemberRelation">Vínculo familiar</label><select id="rgFamilyMemberRelation"><option value="">Selecione</option><option>Titular</option><option>Cônjuge / parceiro(a)</option><option>Filho(a)</option><option>Enteado(a)</option><option>Outro dependente</option></select></div>
+   <div><label for="rgFamilyMemberAge">Idade</label><input id="rgFamilyMemberAge" type="number" min="0" max="120" step="1" placeholder="Idade"></div>
+   <div><label for="rgFamilyMemberNotes">Observação não sensível</label><input id="rgFamilyMemberNotes" placeholder="Ex.: estudante, acompanhante"></div>
+   <button id="rgFamilyMemberAdd" type="button">+ Adicionar integrante</button>
+  </div>
+  <input type="hidden" id="rgFamilyMembersJson" value="[]">
+  <div id="rgFamilyRoster" class="rg-family-roster-list"></div>
+  <div class="rg-family-roster-note"><b>Validação individual necessária:</b> relação jurídica, dependência, guarda/consentimento, autorização de trabalho do parceiro, idade-limite dos filhos, saúde, escola e documentos variam por país e por rota. A tela não presume elegibilidade.</div>
+ </div>
+</section>
 
  <section id="atendimento">
  <div id="rgBenefitsApp" class="rg-benefits-app">
