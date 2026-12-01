@@ -511,3 +511,14 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 .rg-main-app #compararPaises #rgCountryCompareResults{grid-template-columns:repeat(3,minmax(0,1fr))!important}
 @media(max-width:1050px){.rg-main-app #compararPaises #rgCountryCompareResults{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:650px){.rg-main-app #compararPaises #rgCountryCompareResults{grid-template-columns:1fr!important}}
+
+/* Financial goal projection */
+.rg-main-app .rg-finance-projection{margin-top:14px;padding:15px;border:1px solid #e2e9dc;border-radius:14px;background:linear-gradient(145deg,#f5f9ed,#fff)}
+.rg-main-app .rg-finance-projection h3{margin:0 0 10px!important;color:#183e27!important}
+.rg-main-app .rg-finance-projection-summary{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:9px 0 12px}
+.rg-main-app .rg-finance-projection-summary>div{padding:11px 12px;border-radius:10px;background:#fff;border:1px solid #e8ede3;color:#2e4a34;font-size:12px;font-weight:850}
+.rg-main-app .rg-finance-projection-warning,.rg-main-app .rg-finance-projection-success{padding:11px 12px;border-radius:10px;font-size:11px;line-height:1.5}
+.rg-main-app .rg-finance-projection-warning{background:#fff2d9;color:#825700}
+.rg-main-app .rg-finance-projection-success{background:#e8f3e0;color:#20542c}
+.rg-main-app .rg-finance-projection>small{display:block;margin-top:10px;font-size:9px;color:#778379;line-height:1.5}
+@media(max-width:560px){.rg-main-app .rg-finance-projection-summary{grid-template-columns:1fr}}
