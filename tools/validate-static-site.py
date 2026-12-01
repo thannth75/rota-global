@@ -116,6 +116,21 @@ for name, required in (
     if "rota-global-reference.css?v=2" not in content:
         errors.append(f"{name}: reference theme cache version is not current")
 
+
+# Country directory and comparator are real DOM-backed interactions, not static buttons.
+main_html = (ROOT / "index.html").read_text(encoding="utf-8")
+for token in (
+    'id="rgCountrySearch"', 'id="rgCountryDirectory"',
+    'id="compararPaises"', 'id="rgCompareCountryA"',
+    'id="rgCompareCountryB"', 'function filterCountryDirectory()',
+    'function initCountryComparator()', 'id="rgGlobalSearch"',
+    'id="rgMobileMore"', 'function rgRunGlobalSearch()'
+):
+    if token not in main_html:
+        errors.append(f"Main app is missing required interactive module: {token}")
+if 'url.pathname === "/data/immigration-updates.json"' not in (ROOT / "service-worker.js").read_text(encoding="utf-8"):
+    errors.append("PWA official updates feed must use network-first caching")
+
 if errors:
     print("\n".join("ERROR: " + item for item in errors))
     raise SystemExit(1)
