@@ -2715,7 +2715,9 @@ const tabs=[
  ["documentos","Documentos e validade"],["paises","Explorar países"],["atlasglobal","Atlas global"],["cidades","Comparar cidades"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Idiomas e capacitação"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Trabalho e oportunidades"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
  ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família e dependentes"],["atendimento","Apoio, bolsas e benefícios"],["sites","Links oficiais"],["updates","Notificações e alertas"],["backup","Backup"]
 ];
-const dashboardHero=document.querySelector("#painel .rg-focus");\nif(dashboardHero)document.getElementById("painel").prepend(dashboardHero);\nconst profileControls=document.querySelector(".profilebar");
+const dashboardHero=document.querySelector("#painel .rg-focus");
+if(dashboardHero)document.getElementById("painel").prepend(dashboardHero);
+const profileControls=document.querySelector(".profilebar");
 const profileSection=document.getElementById("perfil");
 if(profileControls&&profileSection)profileSection.prepend(profileControls);
 const familyAccessPanel=document.getElementById("groupPanel");
