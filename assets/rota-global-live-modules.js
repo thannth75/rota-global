@@ -68,9 +68,12 @@
  function renderFamily(){
   const section=$("#familia");if(!section)return;
   const adults=Math.max(0,number("adults")),children=Math.max(0,number("children")),total=adults+children,country=$("#targetCountry")?.value||"A definir";
+  const profile=typeof window.active==="function"?window.active():null;let roster=[];
+  try{const raw=profile?.values?.rgFamilyMembersJson||"[]";const parsed=JSON.parse(raw);roster=Array.isArray(parsed)?parsed:[];}catch(e){}
+  const dependents=roster.filter(x=>x.relation&&x.relation!=="Titular").length;
   const groups=$("#groupSelect")?.options?.length>1?$("#groupSelect").options.length-1:0;
   const root=placeStrip("familia","rgFamilyMetrics");
-  setMetrics(root,[["♧","Composição cadastrada",total?total+" integrante(s)":"A preencher",adults+" adulto(s) · "+children+" criança(s)"],["◎","Destino do planejamento",country,"País informado no perfil atual"],["♙","Espaços familiares",String(groups),groups?"Espaços retornados pelo serviço familiar":"Nenhum espaço carregado nesta sessão"],["▧","Checklist de documentos",$$("[data-doc]").filter(x=>x.checked).length+" concluído(s)","Documentos marcados neste perfil"]]);
+  setMetrics(root,[["♧","Pessoas no plano",total?total+" integrante(s)":"A preencher",adults+" adulto(s) · "+children+" criança(s)"],["♙","Integrantes identificados",String(roster.length),dependents+" vínculos familiares cadastrados; elegibilidade a validar"],["◎","Destino do planejamento",country,"País informado no perfil atual"],["▧","Documentos marcados",String($$("[data-doc]").filter(x=>x.checked).length),"Itens concluídos no checklist deste perfil"]]);
  }
  function renderLanguage(){
   const section=$("#ingles");if(!section)return;
@@ -184,7 +187,7 @@
   else $("#rgSimulatorPerPerson")?.remove();
  }
  function refreshAll(){renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderRoadmap();renderAlerts();renderValiditiesMetrics();renderDiagnostic();renderSimulator();}
- document.addEventListener("input",e=>{if(e.target.matches("input,select,textarea"))refreshAll();});
+ document.addEventListener("input",e=>{if(e.target.matches("input,select,textarea"))refreshAll();});\n window.addEventListener("rgFamilyRosterUpdated",renderFamily);
  document.addEventListener("change",e=>{if(e.target.matches("input,select,textarea,[data-doc],[data-step]"))refreshAll();});
  const originalLoad=window.loadProfile;
  if(typeof originalLoad==="function"&&!originalLoad.__rgMetricsWrapped){const wrapped=function(...args){const out=originalLoad.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.loadProfile=wrapped;}
