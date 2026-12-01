@@ -63,6 +63,8 @@
   area.addEventListener("change",e=>{if(e.target.matches("input,select,textarea")){syncMappedToProfile(e.target.id);updateDocsSummary();renderReview();}});
   const original=window.loadProfile;if(typeof original==="function"&&!original.__rgOnboardingWrapped){const wrapped=function(...args){const result=original.apply(this,args);hydrateFromProfile();return result;};wrapped.__rgOnboardingWrapped=true;window.loadProfile=wrapped;}
   hydrateFromProfile();
+  const originalOpen=window.openTab;
+  if(typeof originalOpen==="function"&&!originalOpen.__rgOnboardingWrapped){const wrapped=function(id,...args){const result=originalOpen.call(this,id,...args);if(id==="onboarding")renderStep();return result;};wrapped.__rgOnboardingWrapped=true;window.openTab=wrapped;}
  }
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
  window.openRotaOnboardingStep=goTo;
