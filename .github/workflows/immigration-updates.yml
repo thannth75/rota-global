@@ -26,6 +26,8 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: "3.x"
+      - name: Install collector TLS certificates
+        run: python -m pip install --disable-pip-version-check certifi
       - name: Collect official government updates
         run: python tools/collect-immigration-updates.py
       - name: Commit updated official feed
