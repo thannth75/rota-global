@@ -22,7 +22,6 @@ SOURCES = [
     {"id":"ircc-news","country":"Canadá","agency":"Immigration, Refugees and Citizenship Canada (IRCC)","kind":"atom","url":"https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Immigration%2C%20Refugees%20and%20Citizenship%20Canada","official":"https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html"},
     {"id":"ukvi-news","country":"Reino Unido","agency":"UK Visas and Immigration (UKVI)","kind":"atom","url":"https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom","official":"https://www.gov.uk/government/organisations/uk-visas-and-immigration"},
     {"id":"aima-news","country":"Portugal","agency":"Agência para a Integração, Migrações e Asilo (AIMA)","kind":"html","url":"https://aima.gov.pt/pt/noticias/","official":"https://aima.gov.pt/pt/noticias/"},
-    {"id":"portugal-gov-migration","country":"Portugal","agency":"Governo de Portugal — notícias oficiais sobre migrações","kind":"html","url":"https://portugal.gov.pt/pt/gc25/comunicacao/noticias","official":"https://portugal.gov.pt/pt/gc25/comunicacao/noticias","keywords":["migra","imigra","aima","asilo","residência","residencia","vistos","estrangeir"]},
     {"id":"dos-visa-bulletin","country":"Estados Unidos","agency":"U.S. Department of State — Visa Office","kind":"visa-pdf","url":"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html","official":"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"},
 ]
 
@@ -87,7 +86,7 @@ def item(source,title,url,published="",summary=""):
                 date_value=dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
             except Exception:
                 date_value=None
-    return {"id":source["id"]+":"+hashlib.sha256(url.encode("utf-8")).hexdigest()[:16],"country":source["country"],"agency":source["agency"],"title":" ".join(title.split()),"url":url,"published_at":date_value,"summary":" ".join(summary.split())[:600],"source_url":source["official"],"source_type":"official_government"}
+    return {"id":source["id"]+":"+hashlib.sha256(url.encode("utf-8")).hexdigest()[:16],"country":source["country"],"agency":source["agency"],"title":" ".join(title.split()),"url":url,"published_at":date_value,"summary":" ".join(summary.split())[:600],"source_url":source["official"],"source_type":"official_government","is_stale":False}
 
 def html_items(raw: bytes, source: dict) -> list[dict]:
     parser=AnchorParser(); parser.feed(raw.decode("utf-8","replace"))
@@ -126,7 +125,7 @@ def main():
     old_by_url={x.get("url"):x for x in old_items}
     new_items=[]; source_states=[]; success=0
     for source in SOURCES:
-        state={"id":source["id"],"country":source["country"],"agency":source["agency"],"official_url":source["official"],"feed_url":source["url"],"checked_at":NOW,"status":"error","items_count":0,"error":None}
+        state={"id":source["id"],"country":source["country"],"agency":source["agency"],"official_url":source["official"],"feed_url":source["url"],"checked_at":NOW,"status":"error","items_count":0,"last_success_at":old_sources.get(source["id"],{}).get("last_success_at"),"last_success_items_count":old_sources.get(source["id"],{}).get("last_success_items_count",0),"error":None}
         try:
             if source["kind"]=="atom":
                 rows=atom_items(fetch(source["url"]),source)
