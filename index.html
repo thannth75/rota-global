@@ -848,7 +848,9 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
 </div>
 <header>
  <div class="wrap">
-  <div><h1>Rota Global</h1><div class="sub">Seu plano organizado para construir uma nova vida no exterior</div></div>
+  <div class="rg-header-brand"><h1>Rota Global</h1><div class="sub">Oportunidades sem fronteiras</div></div>
+  <div class="rg-global-search"><label class="sr-only" for="rgGlobalSearch">Buscar no Rota Global</label><input id="rgGlobalSearch" type="search" placeholder="Buscar países, vistos, custos, oportunidades..." autocomplete="off"><div id="rgSearchResults" class="rg-search-results" hidden></div></div>
+  <button type="button" class="rg-notification-button" aria-label="Abrir atualizações e alertas" onclick="openTab('updates')"><span aria-hidden="true">♧</span><i id="rgNotificationDot"></i></button>
   <div class="account-actions"><span id="accountEmail"></span><button class="secondary" type="button" onclick="logoutUser()">Sair</button></div><div id="headerProfile" style="font-weight:800">Meu espaço</div>
  </div>
 </header>
@@ -2714,9 +2716,35 @@ const tabs=[
  ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família"],["atendimento","Atendimento"],["sites","Links oficiais"],["updates","Atualizações oficiais"],["backup","Backup"]
 ];
 const nav=document.getElementById("nav");
+const navBrand=document.createElement("div");
+navBrand.className="rg-nav-brand";
+navBrand.innerHTML='<img src="/assets/rota-global-icon.svg" alt=""><span><b>Rota Global</b><small>Oportunidades sem fronteiras</small></span>';
+nav.appendChild(navBrand);
 const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",backup:"Sistema"};
 const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Compare rotas e requisitos antes de tomar decisões.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
 let lastGroup="";tabs.forEach((t,i)=>{let g=navGroups[t[0]]||"Outros";if(g!==lastGroup){let h=document.createElement("div");h.className="nav-group";h.textContent=g;nav.appendChild(h);lastGroup=g}let b=document.createElement("button");b.textContent=t[1];b.dataset.tab=t[0];b.className=i===0?"active":"";b.onclick=()=>openTab(t[0],b);nav.appendChild(b)});
+const navFooter=document.createElement("div");
+navFooter.className="rg-nav-promo";
+navFooter.innerHTML='<div class="rg-nav-promo-art" aria-hidden="true">✈</div><b>Seu futuro começa aqui.</b><span>Organize cada etapa da sua jornada internacional.</span><button type="button" id="rgNavRoute">Ver minha rota →</button>';
+nav.appendChild(navFooter);
+const mobileMore=document.createElement("button");
+mobileMore.type="button";mobileMore.id="rgMobileMore";mobileMore.textContent="Mais";mobileMore.setAttribute("aria-expanded","false");mobileMore.setAttribute("aria-label","Abrir todos os módulos");
+nav.appendChild(mobileMore);
+mobileMore.addEventListener("click",()=>{const expanded=document.body.classList.toggle("rg-mobile-nav-expanded");mobileMore.setAttribute("aria-expanded",String(expanded));mobileMore.textContent=expanded?"Fechar":"Mais";});
+document.getElementById("rgNavRoute").addEventListener("click",()=>openTab("timeline"));
+const rgSearch=document.getElementById("rgGlobalSearch"),rgSearchResults=document.getElementById("rgSearchResults");
+function rgRunGlobalSearch(){
+ const term=(rgSearch.value||"").trim().toLocaleLowerCase("pt-BR");
+ rgSearchResults.replaceChildren();
+ if(term.length<2){rgSearchResults.hidden=true;return;}
+ const matches=tabs.map(t=>({id:t[0],label:t[1],section:document.getElementById(t[0])})).filter(x=>x.section&&(x.label+" "+x.section.textContent).toLocaleLowerCase("pt-BR").includes(term)).slice(0,7);
+ if(!matches.length){const empty=document.createElement("div");empty.className="rg-search-empty";empty.textContent="Nenhum módulo ou conteúdo encontrado.";rgSearchResults.appendChild(empty);}
+ matches.forEach(x=>{const button=document.createElement("button");button.type="button";button.textContent=x.label;button.addEventListener("click",()=>{openTab(x.id);rgSearch.value="";rgSearchResults.hidden=true;});rgSearchResults.appendChild(button);});
+ rgSearchResults.hidden=false;
+}
+rgSearch.addEventListener("input",rgRunGlobalSearch);
+rgSearch.addEventListener("keydown",event=>{if(event.key==="Escape")rgSearchResults.hidden=true;if(event.key==="Enter"){const first=rgSearchResults.querySelector("button");if(first)first.click();}});
+document.addEventListener("click",event=>{if(!event.target.closest(".rg-global-search"))rgSearchResults.hidden=true;});
 function openTab(id,b){
  const section=document.getElementById(id); if(!section)return;
  document.querySelectorAll("section").forEach(s=>s.classList.remove("active-section"));
@@ -2727,6 +2755,8 @@ function openTab(id,b){
  document.getElementById("pageTitle").textContent=t?t[1]:"Rota Global";
  document.getElementById("pageSubtitle").textContent=subtitles[id]||"Informações organizadas para apoiar as próximas decisões do seu projeto.";
  closeMobileMenu();
+ document.body.classList.remove("rg-mobile-nav-expanded");
+ if(mobileMore){mobileMore.setAttribute("aria-expanded","false");mobileMore.textContent="Mais";}
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
