@@ -204,3 +204,21 @@ a{color:#315c36}
  .rg-main-app header:before{content:""!important;position:fixed!important;left:14px!important;top:11px!important;width:40px!important;height:40px!important;border-radius:50%!important;background:#24352D url("/assets/rota-global-icon.svg") center/contain no-repeat!important;box-shadow:none!important}
 }
 .rg-main-app .rg-notification-button i{display:none!important}
+
+/* Dashboard composition follows the supplied overview reference while retaining live plan data. */
+.rg-main-app #painel>.rg-focus{min-height:205px;display:flex;flex-direction:column;justify-content:center;padding:28px 30px!important;border-radius:20px!important;background:linear-gradient(112deg,#24352D 0%,#304838 56%,#64764A 100%)!important;position:relative;overflow:hidden}
+.rg-main-app #painel>.rg-focus:after{content:"";position:absolute;right:-65px;top:-110px;width:340px;height:340px;border:1px solid rgba(255,255,255,.12);border-radius:50%;box-shadow:0 0 0 28px rgba(255,255,255,.035),0 0 0 58px rgba(255,255,255,.025);pointer-events:none}
+.rg-main-app #painel>.rg-focus>*{position:relative;z-index:1}
+.rg-main-app #painel>.rg-focus .rg-mini-grid>div{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.13)}
+.rg-main-app #painel>.rg-focus .rg-mini-grid span{color:#D8E2D0}
+.rg-main-app #painel>.rg-focus .rg-mini-grid b{color:#fff}
+.rg-main-app #painel>.grid.cards:nth-child(2){grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.rg-main-app #painel>.grid.cards:last-child{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+@media(max-width:980px){
+ .rg-main-app #painel>.grid.cards:nth-child(2){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .rg-main-app #painel>.grid.cards:last-child{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ .rg-main-app #painel>.rg-focus{padding:20px!important;min-height:0}
+ .rg-main-app #painel>.rg-focus .rg-mini-grid{grid-template-columns:1fr 1fr}
+}
