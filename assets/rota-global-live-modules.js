@@ -1,0 +1,131 @@
+/* Rota Global — componentes de tela derivados do estado real do perfil */
+(()=> {
+ "use strict";
+ const $=(selector,root=document)=>root.querySelector(selector);
+ const $$=(selector,root=document)=>[...root.querySelectorAll(selector)];
+ const text=(value)=>String(value??"");
+ const number=(id)=>{const el=document.getElementById(id);const n=Number(el?.value);return Number.isFinite(n)?n:0;};
+ const fmt=(value,currency="BRL")=>{try{return new Intl.NumberFormat("pt-BR",{style:"currency",currency,maximumFractionDigits:2}).format(value);}catch{return currency+" "+Number(value||0).toFixed(2);}};
+ const safe=(value)=>text(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+ function el(tag,cls,content){const node=document.createElement(tag);if(cls)node.className=cls;if(content!==undefined)node.textContent=content;return node;}
+ function metric(icon,label,value,note){const card=el("article","rg-live-metric");const head=el("div","rg-live-metric-head");head.append(el("span","rg-live-metric-icon",icon),el("span","rg-live-metric-label",label));card.append(head,el("strong","rg-live-metric-value",value),el("small","rg-live-metric-note",note||""));return card;}
+ function ensureStrip(id){let root=document.getElementById(id);if(!root){root=el("div","rg-live-metrics");root.id=id;}return root;}
+ function placeStrip(sectionId,stripId){const section=document.getElementById(sectionId);if(!section)return null;const root=ensureStrip(stripId);if(!root.parentElement)section.prepend(root);return root;}
+ function setMetrics(root,items){if(!root)return;root.replaceChildren(...items.map(x=>metric(...x)));}
+ function addAction(parent,label,fn,secondary=false){const b=el("button",secondary?"secondary":"",label);b.type="button";b.addEventListener("click",fn);parent.append(b);return b;}
+ function renderDocuments(){
+  const section=$("#documentos");if(!section)return;
+  const docs=$$("#docs [data-doc]"),done=docs.filter(x=>x.checked).length,pending=docs.length-done;
+  const rows=$$("#validBody tr"),expired=rows.filter(r=>/Vencido|Crítico/.test(r.textContent)).length,attention=rows.filter(r=>/Atenção/.test(r.textContent)).length;
+  const root=placeStrip("documentos","rgDocumentMetrics");
+  const percent=docs.length?Math.round(done/docs.length*100):0;
+  setMetrics(root,[["▧","Documentos no checklist",String(docs.length),"Itens cadastrados para o perfil atual"],["✓","Documentos marcados",String(done),docs.length?percent+"% do checklist":"O checklist será carregado ao abrir o perfil"],["○","Itens pendentes",String(pending),"Ainda não marcados como concluídos"],["◷","Validades em atenção",String(expired+attention),expired+" vencidos/críticos · "+attention+" em atenção"]]);
+  let progress=$("#rgDocumentProgress");
+  if(!progress){progress=el("div","rg-document-progress");progress.id="rgDocumentProgress";const host=$("#documentos .card");if(host)host.insertBefore(progress,host.firstChild?.nextSibling||null);}
+  progress.replaceChildren();const label=el("div","rg-progress-label");label.append(el("b","","Progresso documental"),el("span","",docs.length?percent+"%":"Aguardando checklist"));const track=el("div","rg-progress-track");const fill=el("span");fill.style.width=percent+"%";track.append(fill);progress.append(label,track);
+  let tools=$("#rgDocumentActions");if(!tools){tools=el("div","rg-module-actions");tools.id="rgDocumentActions";const host=$("#documentos");if(host)host.insertBefore(tools,host.children[1]||null);addAction(tools,"Cadastrar validade",()=>window.openTab?.("validades"));addAction(tools,"Ver alertas e prazos",()=>window.openTab?.("updates"),true);}
+ }
+ function renderJourney(){
+  const section=$("#jornada");if(!section)return;
+  const steps=$$("[data-step]"),done=steps.filter(x=>x.value==="Concluído").length,progress=steps.filter(x=>x.value==="Em andamento").length,na=steps.filter(x=>x.value==="Não se aplica").length,pending=steps.length-done-progress-na;
+  const root=placeStrip("jornada","rgJourneyMetrics");
+  const pct=steps.length?Math.round((done+na)/steps.length*100):0;
+  setMetrics(root,[["✓","Etapas concluídas",String(done),"Marcadas como concluídas"],["◷","Em andamento",String(progress),"Etapas iniciadas"],["○","Pendentes",String(pending),"Aguardando início ou conclusão"],["▥","Progresso do checklist",steps.length?pct+"%":"—",steps.length?done+" concluídas · "+na+" não aplicáveis":"Aguardando etapas do perfil"]]);
+  let p=$("#rgJourneyProgress");if(!p){p=el("div","rg-progress-panel");p.id="rgJourneyProgress";section.insertBefore(p,section.querySelector(".card")||section.firstChild);}
+  p.replaceChildren();const label=el("div","rg-progress-label");label.append(el("b","","Andamento das etapas"),el("span","",steps.length?pct+"%":"Aguardando"));const track=el("div","rg-progress-track");const fill=el("span");fill.style.width=pct+"%";track.append(fill);p.append(label,track);
+ }
+ function renderFinance(){
+  const section=$("#financas");if(!section)return;
+  const income=["income1","income2","income3","income4"].reduce((a,id)=>a+number(id),0);
+  const expense=["expRent","expVehicle","expFood","expUtilities","expInternet","expChildren","expDebt","expOther"].reduce((a,id)=>a+number(id),0);
+  const surplus=income-expense,goal=number("goalAmount"),saved=number("savedAmount"),left=Math.max(0,goal-saved),currency=$("#currency")?.value||"BRL";
+  const root=placeStrip("financas","rgFinanceMetrics");
+  setMetrics(root,[["＋","Renda familiar informada",fmt(income,currency),"Soma das rendas cadastradas"],["▤","Despesas mensais",fmt(expense,currency),"Soma das categorias cadastradas"],["↗","Saldo mensal",fmt(surplus,currency),surplus<0?"Despesas acima da renda informada":"Renda menos despesas cadastradas"],["◎","Falta para a meta",fmt(left,currency),fmt(saved,currency)+" já guardados de "+fmt(goal,currency)]]);
+  const card=$("#financas .card");
+  let chart=$("#rgExpenseBreakdown");if(!chart){chart=el("div","rg-expense-breakdown");chart.id="rgExpenseBreakdown";if(card)card.append(chart);}
+  const cats=[["Moradia","expRent"],["Veículo","expVehicle"],["Alimentação","expFood"],["Água e energia","expUtilities"],["Internet e telefone","expInternet"],["Crianças","expChildren"],["Dívidas","expDebt"],["Outras","expOther"]];
+  chart.replaceChildren(el("h3","","Composição das despesas informadas"));
+  if(expense<=0){chart.append(el("p","muted","Preencha as despesas mensais para visualizar a distribuição. Não há valores pré-carregados neste gráfico."));}
+  else cats.forEach(([name,id])=>{const val=number(id);if(!val)return;const row=el("div","rg-expense-row");const top=el("div","rg-expense-row-head");top.append(el("span","",name),el("b","",fmt(val,currency)));const track=el("div","rg-expense-track");const fill=el("span");fill.style.width=Math.max(2,Math.min(100,val/expense*100))+"%";track.append(fill);row.append(top,track);chart.append(row);});
+ }
+ function renderCities(){
+  const section=$("#cidades");if(!section)return;
+  const nameA=$("#cityAName")?.value.trim(),nameB=$("#cityBName")?.value.trim();
+  const fields=[["cityARent","cityAGrocery","cityATransport","cityAChildcare","cityAHealth","cityAOther"],["cityBRent","cityBGrocery","cityBTransport","cityBChildcare","cityBHealth","cityBOther"]];
+  const costA=fields[0].reduce((a,id)=>a+number(id),0),costB=fields[1].reduce((a,id)=>a+number(id),0);
+  const incomeA=number("cityANetIncome"),incomeB=number("cityBNetIncome"),currency="USD";
+  const root=placeStrip("cidades","rgCityMetrics");
+  const hasA=!!nameA||incomeA>0||costA>0,hasB=!!nameB||incomeB>0||costB>0;
+  const balanceA=incomeA-costA,balanceB=incomeB-costB;
+  setMetrics(root,[["▦",nameA||"Cidade A",hasA?fmt(costA,currency)+"/mês":"Aguardando dados",hasA?"Custo somado dos campos informados":"Preencha nome e custos"],["▦",nameB||"Cidade B",hasB?fmt(costB,currency)+"/mês":"Aguardando dados",hasB?"Custo somado dos campos informados":"Preencha nome e custos"],["＋","Saldo informado — A",hasA?fmt(balanceA,currency):"—","Renda líquida menos custos informados"],["＋","Saldo informado — B",hasB?fmt(balanceB,currency):"—","Renda líquida menos custos informados"]]);
+  let compare=$("#rgCityComparison");if(!compare){compare=el("div","rg-city-comparison");compare.id="rgCityComparison";const target=$("#cidades .card:last-child");if(target)target.append(compare);else section.append(compare);}
+  compare.replaceChildren(el("h3","","Resumo comparativo dos valores cadastrados"));
+  if(!hasA&&!hasB){compare.append(el("p","muted","Informe os custos das duas cidades no comparador mensal abaixo para visualizar a comparação."));return;}
+  const both=hasA&&hasB;
+  if(both){const note=balanceA===balanceB?"Os saldos informados são iguais.":(balanceA>balanceB?(nameA||"Cidade A"):(nameB||"Cidade B"))+" apresenta o maior saldo com os valores preenchidos. Isso não representa recomendação migratória nem avaliação de qualidade de vida.";compare.append(el("p","rg-city-note",note));}
+  [["A",nameA,costA],["B",nameB,costB]].forEach(([key,name,val])=>{const row=el("div","rg-city-bar-row");const top=el("div","rg-city-bar-top");top.append(el("b","",name||"Cidade "+key),el("span","",hasA&&key==="A"||hasB&&key==="B"?fmt(val,currency)+"/mês":"Não informado"));const track=el("div","rg-expense-track");const max=Math.max(costA,costB,1);const fill=el("span");fill.style.width=(val/max*100)+"%";track.append(fill);row.append(top,track);compare.append(row);});
+ }
+ function renderFamily(){
+  const section=$("#familia");if(!section)return;
+  const adults=Math.max(0,number("adults")),children=Math.max(0,number("children")),total=adults+children,country=$("#targetCountry")?.value||"A definir";
+  const groups=$("#groupSelect")?.options?.length>1?$("#groupSelect").options.length-1:0;
+  const root=placeStrip("familia","rgFamilyMetrics");
+  setMetrics(root,[["♧","Composição cadastrada",total?total+" integrante(s)":"A preencher",adults+" adulto(s) · "+children+" criança(s)"],["◎","Destino do planejamento",country,"País informado no perfil atual"],["♙","Espaços familiares",String(groups),groups?"Espaços retornados pelo serviço familiar":"Nenhum espaço carregado nesta sessão"],["▧","Checklist de documentos",$$("[data-doc]").filter(x=>x.checked).length+" concluído(s)","Documentos marcados neste perfil"]]);
+ }
+ function renderLanguage(){
+  const section=$("#ingles");if(!section)return;
+  const level=$("#languageLevel")?.value||"Não informado";
+  const root=placeStrip("ingles","rgLanguageMetrics");
+  setMetrics(root,[["A","Nível cadastrado",level,"Informação preenchida no perfil; não é resultado de teste"],["◷","Plano de estudo","45 min/dia","Rotina descrita nesta página"],["▤","Recursos disponíveis",String($$("#ingles a[href]").length),"Links de estudo existentes no conteúdo"],["✓","Avaliação formal","Não registrada","Cadastre resultado de prova quando houver certificado"]]);
+ }
+ function renderWork(){
+  const section=$("#centraltrabalho");if(!section)return;
+  let rows=[];try{if(typeof window.loadGlobalJobLeads==="function")rows=window.loadGlobalJobLeads()||[];}catch(e){}
+  const statusCount=(status)=>rows.filter(x=>x.status===status).length;
+  const root=placeStrip("centraltrabalho","rgWorkMetrics");
+  setMetrics(root,[["▣","Oportunidades registradas",String(rows.length),"Registros salvos manualmente nesta conta"],["✓","Empresa verificada",String(statusCount("Empresa verificada")),"Status registrado pelo usuário"],["↗","Candidaturas enviadas",String(statusCount("Candidatura enviada")),"Registros salvos no acompanhamento"],["◷","Próximos acompanhamentos",String(rows.filter(x=>x.followup).length),"Registros com data de acompanhamento"]]);
+ }
+ function renderDiagnostic(){
+  const section=$("#diagnostico");if(!section)return;
+  const fields=[["Nome do projeto","personName"],["País de origem","originCountry"],["País de destino","targetCountry"],["Objetivo migratório","mainGoal"],["Área profissional","profession"],["Nível de idioma","languageLevel"],["Data-alvo","targetDate"],["Renda ou orçamento","income1"],["Meta financeira","goalAmount"]];
+  const complete=fields.filter(([,id])=>{const value=$("#"+id)?.value;return value!==undefined&&String(value).trim()!==""&&!(["income1","goalAmount"].includes(id)&&Number(value)<=0);});
+  const docs=$$("[data-doc]"),docsDone=docs.filter(x=>x.checked).length;
+  const steps=$$("[data-step]"),stepsDone=steps.filter(x=>x.value==="Concluído").length;
+  const root=$("#rgDiagnosticMetrics");if(root){root.replaceChildren(
+   metric("◉","Dados do perfil",complete.length+"/"+fields.length,"Campos preenchidos entre os itens básicos"),
+   metric("▧","Documentos",docsDone+"/"+docs.length,"Itens marcados como concluídos"),
+   metric("✓","Etapas concluídas",stepsDone+"/"+steps.length,"Acompanhamento da jornada")
+  );}
+  const checklist=$("#rgDiagnosticChecklist");if(checklist){checklist.replaceChildren();fields.forEach(([label,id])=>{const value=$("#"+id)?.value;const done=value!==undefined&&String(value).trim()!==""&&!(["income1","goalAmount"].includes(id)&&Number(value)<=0);const row=el("div","rg-diagnostic-row");row.append(el("span",done?"rg-check-ok":"rg-check-pending",done?"✓":"○"),el("span","",label),el("b","",done?"Informado":"Pendente"));checklist.append(row);});}
+ }
+ function renderSimulator(){
+  const section=$("#simulador");if(!section)return;
+  const currency=$("#simCurrency")?.value||"BRL";
+  const people=number("simPeople"),months=number("simReserveMonths"),monthly=number("simMonthly");
+  const keys=[["Taxas de processo","simFees"],["Exames e biometria","simExams"],["Traduções e avaliações","simTranslations"],["Passagens e deslocamentos","simTravel"],["Moradia inicial","simHousing"],["Instalação","simSetup"],["Outros custos","simOther"]];
+  const breakdown=keys.map(([label,id])=>({label,value:number(id)}));
+  const oneTime=breakdown.reduce((sum,x)=>sum+x.value,0),reserve=monthly*months,total=oneTime+reserve;
+  const has=breakdown.some(x=>x.value>0)||monthly>0;
+  const totalEl=$("#rgSimulatorTotal"),coverage=$("#rgSimulatorCoverage"),reserveEl=$("#rgSimulatorReserve"),reserveNote=$("#rgSimulatorReserveNote");
+  if(totalEl)totalEl.textContent=has?fmt(total,currency):"Aguardando valores";
+  if(coverage)coverage.textContent=has?fmt(oneTime,currency)+" em custos pontuais + "+fmt(reserve,currency)+" de reserva ("+months+" mês(es)).": "Preencha os custos conhecidos para calcular o cenário.";
+  if(reserveEl)reserveEl.textContent=monthly>0&&months>0?fmt(reserve,currency):"Não calculada";
+  if(reserveNote)reserveNote.textContent=monthly>0&&months>0?fmt(monthly,currency)+" por mês × "+months+" mês(es).":"Informe o custo mensal e os meses de reserva.";
+  const list=$("#rgSimulatorBreakdown");if(list){list.replaceChildren();keys.forEach(([label,id])=>{const row=el("div","rg-simulator-line");row.append(el("span","",label),el("b","",fmt(number(id),currency)));list.append(row);});const row=el("div","rg-simulator-line rg-simulator-line-total");row.append(el("span","","Reserva de adaptação"),el("b","",fmt(reserve,currency)));list.append(row);}
+  if(people>0){const per=$("#rgSimulatorPerPerson");if(!per){const p=el("p","rg-simulator-per-person");p.id="rgSimulatorPerPerson";const host=$("#rgSimulatorTotal")?.parentElement;if(host)host.append(p);}$("#rgSimulatorPerPerson").textContent="Média matemática por pessoa informada: "+fmt(total/people,currency)+". Não representa uma taxa oficial.";}
+  else $("#rgSimulatorPerPerson")?.remove();
+ }
+ function refreshAll(){renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderDiagnostic();renderSimulator();}
+ document.addEventListener("input",e=>{if(e.target.matches("input,select,textarea"))refreshAll();});
+ document.addEventListener("change",e=>{if(e.target.matches("input,select,textarea,[data-doc],[data-step]"))refreshAll();});
+ const originalLoad=window.loadProfile;
+ if(typeof originalLoad==="function"&&!originalLoad.__rgMetricsWrapped){const wrapped=function(...args){const out=originalLoad.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.loadProfile=wrapped;}
+ const originalCalculate=window.calculate;
+ if(typeof originalCalculate==="function"&&!originalCalculate.__rgMetricsWrapped){const wrapped=function(...args){const out=originalCalculate.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.calculate=wrapped;}
+ const docsRoot=$("#docs"),stepsRoot=$("#steps"),validRoot=$("#validBody");
+ if(typeof MutationObserver!=="undefined"){
+  [docsRoot,stepsRoot,validRoot].filter(Boolean).forEach(root=>new MutationObserver(()=>refreshAll()).observe(root,{childList:true,subtree:true,attributes:true}));
+ }
+ const init=()=>{refreshAll();};
+ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
