@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T16:57:00Z",
+  "generated_at": "2026-12-01T16:57:20Z",
   "collector": "Rota Global official-source collector",
   "policy": "Original government links and metadata only. No AI-generated legal interpretation.",
   "items": [
@@ -562,7 +562,7 @@
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
       "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Immigration%2C%20Refugees%20and%20Citizenship%20Canada",
-      "checked_at": "2026-12-01T16:57:00Z",
+      "checked_at": "2026-12-01T16:57:20Z",
       "status": "ok",
       "items_count": 30,
       "error": null
@@ -573,7 +573,7 @@
       "agency": "UK Visas and Immigration (UKVI)",
       "official_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
       "feed_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom",
-      "checked_at": "2026-12-01T16:57:00Z",
+      "checked_at": "2026-12-01T16:57:20Z",
       "status": "ok",
       "items_count": 20,
       "error": null
@@ -584,7 +584,7 @@
       "agency": "Agência para a Integração, Migrações e Asilo (AIMA)",
       "official_url": "https://aima.gov.pt/pt/noticias/",
       "feed_url": "https://aima.gov.pt/pt/noticias/",
-      "checked_at": "2026-12-01T16:57:00Z",
+      "checked_at": "2026-12-01T16:57:20Z",
       "status": "error",
       "items_count": 0,
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>"
@@ -595,7 +595,7 @@
       "agency": "U.S. Department of State — Visa Office",
       "official_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
       "feed_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
-      "checked_at": "2026-12-01T16:57:00Z",
+      "checked_at": "2026-12-01T16:57:20Z",
       "status": "error",
       "items_count": 0,
       "error": "HTTP Error 403: Forbidden"
