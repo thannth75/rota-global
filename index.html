@@ -2715,6 +2715,12 @@ const tabs=[
  ["documentos","Documentos e validade"],["paises","Explorar países"],["atlasglobal","Atlas global"],["cidades","Comparar cidades"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Idiomas e capacitação"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Trabalho e oportunidades"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
  ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família e dependentes"],["atendimento","Apoio, bolsas e benefícios"],["sites","Links oficiais"],["updates","Notificações e alertas"],["backup","Backup"]
 ];
+const profileControls=document.querySelector(".profilebar");
+const profileSection=document.getElementById("perfil");
+if(profileControls&&profileSection)profileSection.prepend(profileControls);
+const familyAccessPanel=document.getElementById("groupPanel");
+const familySection=document.getElementById("familia");
+if(familyAccessPanel&&familySection)familySection.prepend(familyAccessPanel);
 const nav=document.getElementById("nav");
 const navBrand=document.createElement("div");
 navBrand.className="rg-nav-brand";
