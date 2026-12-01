@@ -15,7 +15,7 @@
   ingles:[["Idiomas","ingles"],["Entrevista","entrevista"],["Adaptação","adaptacao"]],
   atendimento:[["Apoio e benefícios","atendimento"],["Links oficiais","sites"],["Atualizações","updates"]],
   updates:[["Notificações","updates"],["Verificador","radar"],["Validades","validades"]],
-  backup:[["Dados e backup","backup"],["Segurança","seguranca"],["Meu plano","perfil"]],
+  backup:[["Dados e backup","backup"],["Segurança","seguranca"],["Meu plano","perfil"]],\n  configuracoes:[["Geral","configuracoes"],["Conta","perfil"],["Segurança","seguranca"],["Privacidade","backup"],["Notificações","updates"],["Ajuda","atendimento"]],
   perfil:[["Conta e perfil","perfil"],["Segurança","seguranca"],["Dados e backup","backup"],["Ajuda","atendimento"]]
  };
  const icons={painel:"⌂",paises:"◎",atlasglobal:"◎",compararPaises:"⚖",cidades:"▦",financas:"▤",planoacao:"▦",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"◇",atendimento:"♡",updates:"♢",backup:"☁",perfil:"◉"};
