@@ -20,7 +20,7 @@
 - [~] Tela de diagnóstico: painel de completude do cadastro, documentos e etapas, com critérios transparentes e sem score migratório inventado.
 - [~] Simulador de custos: formulário editável, detalhamento e reserva, sem valores pré-carregados ou câmbio inventado.
 - [~] Documentos e prazos: indicadores derivados do checklist e das validades cadastradas.
-- [~] Jornada, finanças, comparador de cidades, família, idiomas, trabalho e alertas: indicadores calculados com dados do perfil e estados reais.
+- [~] Jornada e cronograma: datas por etapa salvas no perfil, prazos atrasados e próximos derivados dos valores inseridos.\n- [~] Finanças, comparador de cidades, família, idiomas, trabalho e alertas: indicadores calculados com dados do perfil e estados reais.
 - [ ] Telas 2–18: concluir a reprodução dos componentes visuais específicos e validação visual pixel a pixel; não declarar a aplicação idêntica.
 - [x] Adicionar ícone vetorial, manifesto PWA e registro do service worker.
 - [x] Implementar cache offline do shell e estratégia network-first para o feed migratório.
