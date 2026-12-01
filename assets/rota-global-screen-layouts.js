@@ -1,7 +1,7 @@
 /* Rota Global — navegação contextual das telas principais */
 (()=> {
  const groups={
-  painel:[["Visão geral","painel"],["Meu plano","perfil"],["Minha rota","timeline"],["Documentos","documentos"]],
+  diagnostico:[["Visão geral","diagnostico"],["Meu plano","perfil"],["Documentos","documentos"],["Minha rota","timeline"]],\n  simulador:[["Custos da mudança","simulador"],["Orçamento","financas"],["Minha rota","timeline"]],\n  painel:[["Visão geral","painel"],["Meu plano","perfil"],["Minha rota","timeline"],["Documentos","documentos"]],
   paises:[["Todos os países","paises"],["Atlas global","atlasglobal"],["Comparar países","compararPaises"],["Comparar cidades","cidades"]],
   atlasglobal:[["Visão geral","atlasglobal"],["Explorar países","paises"],["Comparar países","compararPaises"]],
   compararPaises:[["Comparação","compararPaises"],["Explorar países","paises"],["Comparar cidades","cidades"]],
@@ -19,7 +19,7 @@
   configuracoes:[["Geral","configuracoes"],["Conta","perfil"],["Segurança","seguranca"],["Privacidade","backup"],["Notificações","updates"],["Ajuda","atendimento"]],
   perfil:[["Conta e perfil","perfil"],["Segurança","seguranca"],["Dados e backup","backup"],["Ajuda","atendimento"]]
  };
- const icons={painel:"⌂",paises:"◎",atlasglobal:"◎",compararPaises:"⚖",cidades:"▦",financas:"▤",planoacao:"▦",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"◇",atendimento:"♡",updates:"♢",backup:"☁",perfil:"◉"};
+ const icons={diagnostico:"▥",simulador:"▦",painel:"⌂",paises:"◎",atlasglobal:"◎",compararPaises:"⚖",cidades:"▦",financas:"▤",planoacao:"▦",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"◇",atendimento:"♡",updates:"♢",backup:"☁",perfil:"◉"};
  const title=document.querySelector(".page-heading");
  if(!title)return;
  let bar=document.getElementById("rgScreenSubnav");
