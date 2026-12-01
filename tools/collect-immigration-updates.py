@@ -15,18 +15,19 @@ import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "data" / "immigration-updates.json"
-USER_AGENT = "RotaGlobalOfficialUpdates/1.0 (+https://github.com/thannth75/rota-global)"
+USER_AGENT = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36"
 NOW = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
 
 SOURCES = [
     {"id":"ircc-news","country":"Canadá","agency":"Immigration, Refugees and Citizenship Canada (IRCC)","kind":"atom","url":"https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Immigration%2C%20Refugees%20and%20Citizenship%20Canada","official":"https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html"},
     {"id":"ukvi-news","country":"Reino Unido","agency":"UK Visas and Immigration (UKVI)","kind":"atom","url":"https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom","official":"https://www.gov.uk/government/organisations/uk-visas-and-immigration"},
     {"id":"aima-news","country":"Portugal","agency":"Agência para a Integração, Migrações e Asilo (AIMA)","kind":"html","url":"https://aima.gov.pt/pt/noticias/","official":"https://aima.gov.pt/pt/noticias/"},
+    {"id":"portugal-gov-migration","country":"Portugal","agency":"Governo de Portugal — notícias oficiais sobre migrações","kind":"html","url":"https://portugal.gov.pt/pt/gc25/comunicacao/noticias","official":"https://portugal.gov.pt/pt/gc25/comunicacao/noticias","keywords":["migra","imigra","aima","asilo","residência","residencia","vistos","estrangeir"]},
     {"id":"dos-visa-bulletin","country":"Estados Unidos","agency":"U.S. Department of State — Visa Office","kind":"visa-pdf","url":"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html","official":"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"},
 ]
 
 def fetch(url: str) -> bytes:
-    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept":"application/atom+xml, application/xml, text/html;q=0.9, */*;q=0.8"})
+    req = Request(url, headers={"User-Agent": USER_AGENT, "Accept":"application/atom+xml, application/xml, application/pdf, text/html;q=0.9, */*;q=0.8", "Referer":"https://travel.state.gov/"})
     with urlopen(req, timeout=35, context=ssl.create_default_context(cafile=certifi.where())) as response:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status}")
@@ -94,7 +95,7 @@ def html_items(raw: bytes, source: dict) -> list[dict]:
     for a in parser.links:
         title=" ".join(a["text"].split())
         url=absolute_url(source["url"],a["href"])
-        if len(title)<12 or not url.startswith("https://aima.gov.pt/") or url.rstrip("/")=="https://aima.gov.pt/pt/noticias":
+        allowed_host = "portugal.gov.pt" if "portugal.gov.pt" in source["url"] else "aima.gov.pt"\n        keywords = source.get("keywords", [])\n        if len(title)<12 or allowed_host not in url or (keywords and not any(k in title.casefold() for k in keywords)) or url.rstrip("/") in ("https://aima.gov.pt/pt/noticias","https://portugal.gov.pt/pt/gc25/comunicacao/noticias"):
             continue
         if url in seen: continue
         seen.add(url)
