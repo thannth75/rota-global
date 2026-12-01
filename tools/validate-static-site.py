@@ -70,7 +70,7 @@ except Exception as exc:
     errors.append(f"Invalid PWA manifest: {exc}")
 
 # Check standalone JavaScript and Python collector syntax.
-for script in ("service-worker.js", "assets/rota-global-screen-layouts.js", "assets/rota-global-live-modules.js", "assets/rota-global-country-dossier.js", "assets/rota-global-onboarding.js"):
+for script in ("service-worker.js", "assets/rota-global-screen-layouts.js", "assets/rota-global-live-modules.js", "assets/rota-global-country-dossier.js", "assets/rota-global-onboarding.js", "assets/rota-global-benefits.js"):
     result = subprocess.run(["node", "--check", str(ROOT / script)], capture_output=True, text=True)
     if result.returncode:
         errors.append(f"{script}: syntax error: {result.stderr.strip()}")
