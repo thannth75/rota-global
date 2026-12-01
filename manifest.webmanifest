@@ -1,0 +1,17 @@
+{
+  "id": "/",
+  "name": "Rota Global — Planejamento de Imigração",
+  "short_name": "Rota Global",
+  "description": "Planeje, organize e acompanhe sua jornada internacional e familiar.",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f4f1e8",
+  "theme_color": "#24352d",
+  "categories": ["travel", "lifestyle", "productivity"],
+  "icons": [
+    { "src": "/assets/rota-global-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
