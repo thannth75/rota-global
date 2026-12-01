@@ -1,0 +1,49 @@
+# Rota Global — checklist de entrega
+
+**Atualizado em:** 01/12/2026  
+**Branch de trabalho:** `audit/rota-global-product-review`  
+**Produção:** `main` preservada; alterações ainda não mescladas.
+
+## Entregue nesta etapa
+
+- [x] Aplicar o tema visual compartilhado verde profundo, oliva e off-white em `index.html` e `familias.html`.
+- [x] Adicionar ícone vetorial, manifesto PWA e registro do service worker.
+- [x] Implementar cache offline do shell e estratégia network-first para o feed migratório.
+- [x] Criar a seção **Atualizações oficiais** com filtros por país e pesquisa.
+- [x] Criar coletor automatizado de fontes governamentais com links primários, datas de publicação quando fornecidas e data da coleta.
+- [x] Agendar coleta a cada 6 horas e permitir execução manual pelo GitHub Actions.
+- [x] Preservar registros anteriores quando uma fonte falha e sinalizar dados antigos como preservados.
+- [x] Validar páginas, assets, JavaScript inline, service worker, sintaxe Python e esquema JSON.
+- [x] Executar coleta real: 50 registros recebidos de fontes oficiais operacionais.
+- [x] Publicar Preview no Vercel após as alterações.
+
+## Fontes monitoradas
+
+| País / órgão | Estado atual | Observação |
+|---|---|---|
+| Canadá — IRCC | Operacional | 30 publicações coletadas |
+| Reino Unido — UKVI | Operacional | 20 publicações coletadas |
+| Portugal — AIMA | Bloqueada | Falha de cadeia TLS no endpoint oficial; nenhum dado foi inventado |
+| Estados Unidos — Department of State | Bloqueada | O endpoint oficial retorna HTTP 403 ao coletor |
+
+**Importante:** 50 é a quantidade de publicações obtidas nesta coleta, não a quantidade de mudanças legislativas. Notícias e comunicados não são automaticamente regras vigentes.
+
+## Pendências prioritárias
+
+- [ ] Resolver acesso TLS ao portal AIMA sem desativar a verificação de certificados.
+- [ ] Resolver acesso ao Visa Bulletin oficial dos EUA sem contornar bloqueios ou substituir a fonte primária.
+- [ ] Adicionar fontes oficiais verificadas para Austrália, Irlanda, Nova Zelândia, Espanha, França, Alemanha e demais países do escopo.
+- [ ] Implementar classificação de publicação: proposta, anunciada, aprovada, em vigor, suspensa ou encerrada — sempre com evidência oficial e sem inferência automática não validada.
+- [ ] Implementar IA para síntese com referências obrigatórias, distinguindo resumo da fonte, interpretação e nível de confiança. Requer configuração segura de credencial de IA; não há resumo de IA nesta entrega.
+- [ ] Construir fichas estruturadas por país/rota, com requisitos, documentos, elegibilidade, custos, prazos e data da última validação oficial.
+- [ ] Executar testes E2E em navegador e dispositivos.
+- [ ] Validar autenticação, RLS, Storage e sincronização familiar no Supabase remoto.
+- [ ] Validar instalação PWA real em dispositivos.
+
+## Regras de qualidade
+
+1. Nenhuma regra migratória é criada a partir de notícia sem confirmação na legislação, regulamento ou orientação oficial aplicável.
+2. Toda afirmação variável precisa de fonte primária, URL e data de verificação.
+3. Falha de fonte deve aparecer como falha; não pode ser substituída por dado inventado.
+4. Dados antigos precisam ser identificados como antigos/preservados.
+5. Nenhuma migração destrutiva ou publicação em produção sem validação.
