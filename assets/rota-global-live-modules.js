@@ -93,6 +93,34 @@
   const d=new Date(String(date||"")+"T00:00:00");if(Number.isNaN(d.getTime()))return null;
   const now=new Date();now.setHours(0,0,0,0);return Math.ceil((d-now)/86400000);
  }
+
+ function renderRoadmap(){
+  const section=$("#timeline"),stepNodes=$("#steps .step");if(!section||!stepNodes.length)return;
+  let panel=$("#rgRoadmapPlanner");
+  if(!panel){panel=el("article","card rg-roadmap-planner");panel.id="rgRoadmapPlanner";panel.append(el("h2","","Cronograma da imigração"));panel.append(el("p","muted","Defina as datas planejadas para cada etapa. As datas são suas previsões e ficam salvas no perfil; não são prazos oficiais do governo."));const metrics=el("div","rg-roadmap-metrics");metrics.id="rgRoadmapMetrics";panel.append(metrics);const wrap=el("div","rg-roadmap-table-wrap");const table=el("table","rg-roadmap-table");const thead=el("thead");const tr=el("tr");["Etapa","Status","Data planejada","Situação"].forEach(x=>tr.append(el("th","",x)));thead.append(tr);const tbody=el("tbody");tbody.id="rgRoadmapRows";table.append(thead,tbody);wrap.append(table);panel.append(wrap);const actions=el("div","rg-module-actions");addAction(actions,"Atualizar cronograma",renderRoadmap,true);addAction(actions,"Abrir progresso",()=>window.openTab?.("jornada"));panel.append(actions);section.prepend(panel);}
+  const p=typeof window.active==="function"?window.active():null,rows=$("#rgRoadmapRows");if(!rows)return;
+  const records=stepNodes.map((node,i)=>{
+   const label=$("b",node)?.textContent?.trim()||"Etapa "+(i+1),select=$("[data-step]",node),status=select?.value||"Pendente",id="rgRouteDue_"+i;
+   let date=$("#"+id);
+   if(!date){date=document.createElement("input");date.type="date";date.id=id;date.className="rg-route-date";date.setAttribute("aria-label","Data planejada para "+label);}
+   const saved=p?.values?.[id]||"";
+   if(document.activeElement!==date&&date.value!==saved)date.value=saved;
+   const days=date.value?daysUntil(date.value):null;
+   return {i,label,status,id,date,days};
+  });
+  rows.replaceChildren();
+  let scheduled=0,overdue=0,soon=0,done=0;
+  records.forEach(x=>{
+   if(x.status==="Concluído"||x.status==="Não se aplica")done++;
+   if(x.days!==null){scheduled++;if(x.days<0&&x.status!=="Concluído"&&x.status!=="Não se aplica")overdue++;else if(x.days>=0&&x.days<=30&&x.status!=="Concluído"&&x.status!=="Não se aplica")soon++;}
+   const tr=el("tr");const step=el("td","rg-roadmap-step");step.append(el("span","rg-roadmap-number",String(x.i+1)),el("b","",x.label));
+   const state=el("td");state.append(el("span",x.status==="Concluído"?"rg-roadmap-done":x.status==="Em andamento"?"rg-roadmap-progress":"rg-roadmap-pending",x.status));
+   const dateCell=el("td");dateCell.append(x.date);
+   const situation=el("td");situation.append(el("span",x.days===null?"rg-roadmap-unscheduled":x.days<0&&x.status!=="Concluído"&&x.status!=="Não se aplica"?"rg-roadmap-late":x.days<=30&&x.status!=="Concluído"&&x.status!=="Não se aplica"?"rg-roadmap-soon":"rg-roadmap-planned",x.days===null?"Sem data":x.days<0&&x.status!=="Concluído"&&x.status!=="Não se aplica"?"Atrasada há "+Math.abs(x.days)+" dia(s)":x.days===0?"Planejada para hoje":x.days+" dia(s)"));
+   tr.append(step,state,dateCell,situation);rows.append(tr);
+  });
+  const root=$("#rgRoadmapMetrics");if(root)setMetrics(root,[["✓","Etapas concluídas",String(done), "Status do checklist da jornada"],["▦","Etapas com data",String(scheduled), "Datas planejadas por você"],["!","Datas vencidas",String(overdue),"Etapas não concluídas com data passada"],["◷","Até 30 dias",String(soon),"Etapas próximas com data cadastrada"]]);
+ }
  function renderAlerts(){
   const section=$("#updates");if(!section)return;
   const records=validityRecords().map(x=>({...x,days:daysUntil(x.date)})).filter(x=>x.days!==null).sort((a,b)=>a.days-b.days);
@@ -143,7 +171,7 @@
   if(people>0){const per=$("#rgSimulatorPerPerson");if(!per){const p=el("p","rg-simulator-per-person");p.id="rgSimulatorPerPerson";const host=$("#rgSimulatorTotal")?.parentElement;if(host)host.append(p);}$("#rgSimulatorPerPerson").textContent="Média matemática por pessoa informada: "+fmt(total/people,currency)+". Não representa uma taxa oficial.";}
   else $("#rgSimulatorPerPerson")?.remove();
  }
- function refreshAll(){renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderAlerts();renderValiditiesMetrics();renderDiagnostic();renderSimulator();}
+ function refreshAll(){renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderRoadmap();renderAlerts();renderValiditiesMetrics();renderDiagnostic();renderSimulator();}
  document.addEventListener("input",e=>{if(e.target.matches("input,select,textarea"))refreshAll();});
  document.addEventListener("change",e=>{if(e.target.matches("input,select,textarea,[data-doc],[data-step]"))refreshAll();});
  const originalLoad=window.loadProfile;
