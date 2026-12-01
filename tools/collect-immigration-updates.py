@@ -5,7 +5,7 @@ This collector stores source metadata and original links. It does not infer lega
 meaning, eligibility, effective dates, or summarize policy changes.
 """
 from __future__ import annotations
-import json, re, sys, time, hashlib
+import json, re, sys, time, hashlib, ssl, calendar, certifi
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -22,12 +22,12 @@ SOURCES = [
     {"id":"ircc-news","country":"Canadá","agency":"Immigration, Refugees and Citizenship Canada (IRCC)","kind":"atom","url":"https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Immigration%2C%20Refugees%20and%20Citizenship%20Canada","official":"https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html"},
     {"id":"ukvi-news","country":"Reino Unido","agency":"UK Visas and Immigration (UKVI)","kind":"atom","url":"https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom","official":"https://www.gov.uk/government/organisations/uk-visas-and-immigration"},
     {"id":"aima-news","country":"Portugal","agency":"Agência para a Integração, Migrações e Asilo (AIMA)","kind":"html","url":"https://aima.gov.pt/pt/noticias/","official":"https://aima.gov.pt/pt/noticias/"},
-    {"id":"dos-visa-bulletin","country":"Estados Unidos","agency":"U.S. Department of State — Visa Office","kind":"visa-bulletin","url":"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html","official":"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"},
+    {"id":"dos-visa-bulletin","country":"Estados Unidos","agency":"U.S. Department of State — Visa Office","kind":"visa-pdf","url":"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html","official":"https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html"},
 ]
 
 def fetch(url: str) -> bytes:
     req = Request(url, headers={"User-Agent": USER_AGENT, "Accept":"application/atom+xml, application/xml, text/html;q=0.9, */*;q=0.8"})
-    with urlopen(req, timeout=35) as response:
+    with urlopen(req, timeout=35, context=ssl.create_default_context(cafile=certifi.where())) as response:
         if response.status != 200:
             raise RuntimeError(f"HTTP {response.status}")
         return response.read(4_000_000)
@@ -103,17 +103,15 @@ def html_items(raw: bytes, source: dict) -> list[dict]:
         if len(out)>=30: break
     return out
 
-def visa_bulletin_items(raw: bytes, source: dict) -> list[dict]:
-    parser=AnchorParser(); parser.feed(raw.decode("utf-8","replace"))
-    out=[]; seen=set()
-    for a in parser.links:
-        title=re.sub(r"\\s+"," ",a["text"]).strip()
-        if not re.search(r"Visa Bulletin For (?:[A-Z][a-z]+) 20\\d{2}",title): continue
-        url=absolute_url(source["url"],a["href"])
-        if not url.startswith("https://travel.state.gov/") or url in seen: continue
-        seen.add(url); out.append(item(source,title,url))
-        if len(out)>=18: break
-    return out
+def visa_bulletin_items(source: dict) -> list[dict]:
+    month = datetime.now(timezone.utc).strftime("%B")
+    year = datetime.now(timezone.utc).year
+    url = f"https://travel.state.gov/content/dam/visas/Bulletins/visabulletin_{month}{year}_vF.pdf"
+    raw = fetch(url)
+    if not raw.startswith(b"%PDF"):
+        raise RuntimeError("O endereço oficial não retornou um PDF válido.")
+    return [item(source, f"Visa Bulletin — {month} {year}", url)]
+
 
 def load_previous():
     try: return json.loads(OUT.read_text(encoding="utf-8"))
@@ -130,7 +128,7 @@ def main():
             raw=fetch(source["url"])
             if source["kind"]=="atom": rows=atom_items(raw,source)
             elif source["kind"]=="html": rows=html_items(raw,source)
-            else: rows=visa_bulletin_items(raw,source)
+            else: rows=visa_bulletin_items(source)
             if not rows: raise RuntimeError("A fonte respondeu, mas nenhum item reconhecido foi encontrado; dados anteriores preservados.")
             success+=1; state["status"]="ok"; state["items_count"]=len(rows)
             new_items.extend(rows)
