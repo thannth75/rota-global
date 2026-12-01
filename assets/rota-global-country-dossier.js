@@ -96,6 +96,10 @@
   const target=$("#targetCountry")?.value?.toLocaleLowerCase("pt-BR")||"";
   const preferred=[...select.options].find(o=>o.textContent.toLocaleLowerCase("pt-BR").includes(target))?.value;
   openCountry(preferred||"CA"||select.options[0].value);
+  const syncProfileCountry=()=>{const value=$("#targetCountry")?.value?.toLocaleLowerCase("pt-BR")||"";const option=[...select.options].find(o=>o.textContent.toLocaleLowerCase("pt-BR").includes(value));if(option)openCountry(option.value);};
+  $("#targetCountry")?.addEventListener("change",syncProfileCountry);
+  const originalLoadProfile=window.loadProfile;
+  if(typeof originalLoadProfile==="function"&&!originalLoadProfile.__rgCountryWrapped){const wrapped=function(...args){const result=originalLoadProfile.apply(this,args);syncProfileCountry();return result;};wrapped.__rgCountryWrapped=true;window.loadProfile=wrapped;}
   window.openAtlasCountry=(code)=>{if(select.querySelector('option[value="'+code+'"]')){openTab("paisDetalhe");openCountry(code);}else{openTab("paisDetalhe");}};
   const codes={"🇨🇦":"CA","🇺🇸":"US","🇵🇹":"PT","🇪🇸":"ES","🇦🇺":"AU","🇳🇿":"NZ","🇮🇪":"IE"};
   const cards=$$("#rgCountryDirectory > .country-card");
