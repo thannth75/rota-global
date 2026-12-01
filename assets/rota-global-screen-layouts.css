@@ -466,3 +466,20 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 .rg-main-app .rg-family-roster-note{margin-top:12px;padding:11px 13px;border-radius:11px;background:#f5f7f1;color:#667265;font-size:10px;line-height:1.5}
 @media(max-width:1050px){.rg-main-app .rg-family-add-form{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-main-app .rg-family-add-form button{grid-column:1/-1}}
 @media(max-width:650px){.rg-main-app .rg-family-roster-head{flex-direction:column}.rg-main-app .rg-family-roster-metrics{width:100%}.rg-main-app .rg-family-roster-metrics>div{flex:1;min-width:0}.rg-main-app .rg-family-add-form{grid-template-columns:1fr}.rg-main-app .rg-family-add-form button{grid-column:auto}.rg-main-app .rg-family-member-row{grid-template-columns:34px minmax(0,1fr) auto}.rg-main-app .rg-family-member-review{grid-column:2;justify-self:start}.rg-main-app .rg-family-member-row button{grid-column:3;grid-row:1/3}}
+
+/* Profile-specific notification preferences */
+.rg-main-app #configuracoes>.rg-settings-grid>.rg-settings-notification-preferences{grid-column:span 6}
+.rg-main-app .rg-settings-toggles{display:grid;gap:0;width:100%;margin-top:9px}
+.rg-main-app .rg-settings-toggles label{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 2px;border-bottom:1px solid #edf0e9;cursor:pointer}
+.rg-main-app .rg-settings-toggles label:last-child{border-bottom:0}
+.rg-main-app .rg-settings-toggles label>span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rg-main-app .rg-settings-toggles b{font-size:12px;color:#273c2c}
+.rg-main-app .rg-settings-toggles small{font-size:10px;line-height:1.4;color:#778379}
+.rg-main-app .rg-settings-toggles input{position:absolute;opacity:0;width:1px;height:1px;min-height:1px!important}
+.rg-main-app .rg-settings-toggles i{position:relative;display:block;width:43px;height:24px;flex:0 0 43px;border-radius:999px;background:#c6cdc7;transition:background .16s ease}
+.rg-main-app .rg-settings-toggles i:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px #0002;transition:transform .16s ease}
+.rg-main-app .rg-settings-toggles input:checked+i{background:#0a662d}
+.rg-main-app .rg-settings-toggles input:checked+i:after{transform:translateX(19px)}
+.rg-main-app .rg-settings-toggles input:focus-visible+i{outline:3px solid #9bbf69;outline-offset:3px}
+.rg-main-app .rg-settings-pref-saved{margin-top:10px;padding:9px 11px;border-radius:10px;background:#f3f7ed;color:#567052;font-size:10px;line-height:1.4}
+@media(max-width:700px){.rg-main-app #configuracoes>.rg-settings-grid>.rg-settings-notification-preferences{width:100%}}
