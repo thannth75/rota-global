@@ -84,13 +84,19 @@
  }
  function init(){
   const section=$("#paisDetalhe"),select=$("#rgCountryDetailSelect"),body=$("#rgCountryDetailBody");if(!section||!select||!body)return;
-  const articles=$$("#atlasglobal .atlas-country[data-code]");articles.forEach(article=>dossierMap.set(article.dataset.code,parseDossier(article)));
-  select.replaceChildren();dossierMap.forEach((d,code)=>{const option=document.createElement("option");option.value=code;option.textContent=d.title;select.append(option);});
+  const articles=$("#atlasglobal .atlas-country[data-code]");articles.forEach(article=>dossierMap.set(article.dataset.code,parseDossier(article)));
+  select.replaceChildren();
+  if(typeof atlasCountries!=="undefined"){
+   atlasCountries.forEach(([code,name])=>{const option=document.createElement("option");option.value=code;option.textContent=name+" · "+(dossierMap.has(code)?"dossiê cadastrado":"pesquisa pendente");select.append(option);});
+  }else{
+   dossierMap.forEach((d,code)=>{const option=document.createElement("option");option.value=code;option.textContent=d.title;select.append(option);});
+  }
   select.addEventListener("change",()=>openCountry(select.value));
-  if(!dossierMap.size){body.textContent="Nenhum dossiê estruturado foi encontrado no Atlas Global.";return;}
+  if(!select.options.length){body.textContent="O índice de jurisdições não está disponível.";return;}
   const target=$("#targetCountry")?.value?.toLocaleLowerCase("pt-BR")||"";
-  const preferred=[...dossierMap.entries()].find(([,d])=>d.title.toLocaleLowerCase("pt-BR").includes(target))?.[0];
-  openCountry(preferred||"CA"||dossierMap.keys().next().value);
+  const preferred=[...select.options].find(o=>o.textContent.toLocaleLowerCase("pt-BR").includes(target))?.value;
+  openCountry(preferred||"CA"||select.options[0].value);
+  window.openAtlasCountry=(code)=>{if(select.querySelector('option[value="'+code+'"]')){openTab("paisDetalhe");openCountry(code);}else{openTab("paisDetalhe");}};
   const codes={"🇨🇦":"CA","🇺🇸":"US","🇵🇹":"PT","🇪🇸":"ES","🇦🇺":"AU","🇳🇿":"NZ","🇮🇪":"IE"};
   const cards=$$("#rgCountryDirectory > .country-card");
   cards.forEach(country=>{
