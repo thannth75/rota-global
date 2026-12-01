@@ -344,3 +344,58 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
  .rg-main-app.rg-onboarding-active .rg-onboarding-footer{gap:8px}
  .rg-main-app.rg-onboarding-active .rg-onboarding-footer>button{font-size:12px}
 }
+
+/* Support, scholarships and benefits — source-backed cards */
+.rg-main-app #atendimento>.rg-benefits-app{grid-column:1/-1;display:grid;gap:13px;min-width:0}
+.rg-main-app .rg-benefits-hero{background:linear-gradient(112deg,#073b28 0%,#0a4d2e 58%,#547c30 100%);border-radius:18px;padding:21px 24px;color:#fff;display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:18px;align-items:end}
+.rg-main-app .rg-benefits-hero h2,.rg-main-app .rg-benefits-hero p,.rg-main-app .rg-benefits-hero .rg-eyebrow{color:#fff!important}
+.rg-main-app .rg-benefits-hero h2{font-size:clamp(24px,2.2vw,32px)!important;margin:5px 0 8px!important}
+.rg-main-app .rg-benefits-hero p{font-size:13px;line-height:1.5;max-width:720px;margin:0}
+.rg-main-app .rg-benefits-country{display:grid;gap:6px}
+.rg-main-app .rg-benefits-country label{font-size:12px;font-weight:750;color:#eaf1e6}
+.rg-main-app .rg-benefits-country select{height:45px!important;border-radius:11px!important;font-size:13px!important}
+.rg-main-app .rg-benefits-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}
+.rg-main-app .rg-benefits-metric{background:#fff;border:1px solid #e4e8df;border-radius:15px;padding:14px;min-width:0;box-shadow:0 2px 6px #17361a0a}
+.rg-main-app .rg-benefits-metric-top{display:flex;align-items:center;gap:8px;margin-bottom:9px}
+.rg-main-app .rg-benefits-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#eef5e5;color:#155a2e;font-size:18px;font-weight:850}
+.rg-main-app .rg-benefits-metric-top b{font-size:11px;color:#526155}
+.rg-main-app .rg-benefits-metric strong{display:block;font-size:clamp(20px,1.8vw,27px);font-weight:900;color:#0b512a;overflow-wrap:anywhere}
+.rg-main-app .rg-benefits-metric small{display:block;margin-top:4px;font-size:10px;color:#7a867b;line-height:1.4}
+.rg-main-app .rg-benefits-toolbar{display:grid;gap:11px}
+.rg-main-app .rg-benefits-categories{display:flex;gap:8px;overflow:auto;scrollbar-width:none;padding:2px 0 5px}
+.rg-main-app .rg-benefits-categories::-webkit-scrollbar{display:none}
+.rg-main-app .rg-benefit-category{display:inline-flex;align-items:center;gap:8px;flex:0 0 auto;border:1px solid #e1e6dc!important;background:#fff!important;color:#1d3926!important;border-radius:999px!important;padding:9px 13px!important;font-size:11px!important;font-weight:750!important}
+.rg-main-app .rg-benefit-category.active{background:#07592a!important;color:#fff!important;border-color:#07592a!important}
+.rg-main-app .rg-benefit-category-count{display:grid;place-items:center;min-width:18px;height:18px;border-radius:50%;background:#eff4e8;color:#28522f;font-size:9px}
+.rg-main-app .rg-benefit-category.active .rg-benefit-category-count{background:#ffffff2a;color:#fff}
+.rg-main-app .rg-benefits-search{display:grid;grid-template-columns:auto minmax(180px,360px);gap:12px;align-items:center;font-size:12px;font-weight:750;color:#59675c}
+.rg-main-app .rg-benefits-search input{height:40px!important}
+.rg-main-app .rg-benefits-source-note{display:flex;align-items:center;gap:11px;border:1px solid #e4eadb;background:#f3f8ec;border-radius:12px;padding:11px 14px}
+.rg-main-app .rg-benefits-source-note p{font-size:11px;line-height:1.5;color:#506052;margin:0}
+.rg-main-app .rg-benefits-verified-tag,.rg-main-app .rg-benefits-pending-tag{display:inline-flex;align-items:center;white-space:nowrap;border-radius:999px;padding:6px 9px;font-size:10px;font-weight:850}
+.rg-main-app .rg-benefits-verified-tag{background:#e4f1dc;color:#1a592d}
+.rg-main-app .rg-benefits-pending-tag{background:#fff2d6;color:#805500}
+.rg-main-app .rg-benefits-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.rg-main-app .rg-benefit-card{background:#fff;border:1px solid #e4e8df;border-radius:15px;min-width:0;overflow:hidden;box-shadow:0 2px 7px #1d39210a;display:flex;flex-direction:column}
+.rg-main-app .rg-benefit-card-top{display:flex;justify-content:space-between;align-items:center;gap:9px;padding:11px 13px;background:#f9faf7;border-bottom:1px solid #ebeee7}
+.rg-main-app .rg-benefit-category-label{font-size:10px;font-weight:800;color:#395640}
+.rg-main-app .rg-benefit-status{display:inline-flex;border-radius:999px;padding:6px 8px;font-size:9px;font-weight:850;text-align:center}
+.rg-main-app .rg-benefit-status.closed{background:#fee7e5;color:#a52a22}
+.rg-main-app .rg-benefit-status.conditional{background:#fff2d6;color:#805500}
+.rg-main-app .rg-benefit-status.available{background:#e4f1dc;color:#1a592d}
+.rg-main-app .rg-benefit-status.pending{background:#eef0ec;color:#647067}
+.rg-main-app .rg-benefit-card-body{padding:15px;display:flex;flex-direction:column;align-items:flex-start;height:100%}
+.rg-main-app .rg-benefit-card h3{font-size:15px!important;line-height:1.3;margin:0 0 6px!important;color:#142b1b!important}
+.rg-main-app .rg-benefit-provider{font-size:10px!important;color:#758075!important;font-weight:750;margin:0 0 11px!important}
+.rg-main-app .rg-benefit-card-body>p:not(.rg-benefit-provider){font-size:12px;line-height:1.55;color:#47554a;margin:0 0 12px}
+.rg-main-app .rg-benefit-eligibility{padding:11px 12px;background:#f5f8ef;border-radius:11px;width:100%;margin-bottom:12px}
+.rg-main-app .rg-benefit-eligibility b{font-size:10px;color:#3e583f}
+.rg-main-app .rg-benefit-eligibility p{font-size:11px;line-height:1.5;color:#546257;margin:5px 0 0}
+.rg-main-app .rg-benefit-source-link{display:inline-flex;margin-top:auto;border:1px solid #cbdcbd;background:#edf5e5;border-radius:999px;padding:8px 12px;color:#1b552d;font-size:11px;font-weight:850;text-decoration:none}
+.rg-main-app .rg-benefit-source{display:block;margin-top:9px;color:#889188;font-size:9px}
+.rg-main-app .rg-benefits-empty{grid-column:1/-1;padding:20px;border:1px dashed #d9e0d4;border-radius:12px;color:#657067;font-size:13px;background:#fafbf8}
+.rg-main-app .rg-benefits-methodology{padding:13px 15px;border-radius:12px;background:#f3f5f0;color:#536053;font-size:11px;line-height:1.55}
+.rg-main-app #atendimento>.card{grid-column:1/-1}
+@media(max-width:1050px){.rg-main-app .rg-benefits-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:720px){.rg-main-app .rg-benefits-hero{grid-template-columns:1fr;padding:18px}.rg-main-app .rg-benefits-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-main-app .rg-benefits-search{grid-template-columns:1fr;gap:5px}.rg-main-app .rg-benefits-source-note{align-items:flex-start;flex-direction:column}}
+@media(max-width:520px){.rg-main-app .rg-benefits-grid{grid-template-columns:1fr}.rg-main-app .rg-benefits-metric{padding:11px}.rg-main-app .rg-benefits-hero h2{font-size:23px!important}}
