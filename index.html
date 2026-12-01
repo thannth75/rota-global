@@ -911,6 +911,10 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
  <div class="page-heading"><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Seu planejamento internacional, financeiro e familiar em um só lugar.</p></div>
 
  <section id="painel" class="active-section">
+  <div class="rg-dashboard-greeting">
+   <div><span class="rg-eyebrow">SEU PLANEJAMENTO INTERNACIONAL</span><h2 id="rgDashboardGreeting">Olá!</h2><p>Organize sua preparação, acompanhe as etapas e transforme seu objetivo em um plano familiar verificável.</p></div>
+   <div class="rg-dashboard-chips"><span id="rgDashboardFamilyChip">Família ainda não cadastrada</span><span id="rgDashboardCountryChip">Destino a definir</span><button type="button" class="secondary" onclick="openTab('perfil')">✎ Editar perfil</button></div>
+  </div>
   <div class="grid cards">
    <div class="card"><div class="muted">Meta financeira</div><div class="kpi" id="kMeta">R$ 0</div></div>
    <div class="card"><div class="muted">Já guardado</div><div class="kpi" id="kGuardado">R$ 0</div></div>
@@ -929,17 +933,17 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
   </div>
   <div class="card rg-focus">
    <div class="rg-focus-top">
-    <div><span class="rg-eyebrow">PLANO FAMILIAR · EUA</span><h2>Meta de mudança definida no perfil</h2>
-    <p class="muted">Objetivo: embarcar somente com situação migratória regular, trabalho autorizado/garantido e reserva de instalação.</p></div>
-    <span class="badge green">Plano ativo</span>
+    <div><span class="rg-eyebrow">PLANO INTERNACIONAL · PERFIL ATUAL</span><h2 id="rgDashboardHeroTitle">Sua jornada internacional em planejamento.</h2>
+    <p class="muted">Este painel resume os dados cadastrados neste perfil. Requisitos, oportunidades e prazos precisam ser confirmados nas fontes oficiais da rota escolhida.</p></div>
+    <span class="badge green" id="rgDashboardState">Perfil em construção</span>
    </div>
    <div class="rg-mini-grid">
-    <div><span>Família</span><b>composição familiar cadastrada</b></div>
-    <div><span>Trabalho inicial</span><b>US$ 18–20/h</b></div>
-    <div><span>Foco</span><b>Logística · motorista · operações</b></div>
-    <div><span>Destino</span><b>Destino a definir por perfil</b></div>
+    <div><span>Família</span><b id="heroFamily">A preencher</b></div>
+    <div><span>Objetivo</span><b id="heroGoal">A definir</b></div>
+    <div><span>Profissão</span><b id="heroProfession">A definir</b></div>
+    <div><span>Destino</span><b id="heroCountry">A definir</b></div>
    </div>
-   <div class="warn"><b>Regra do projeto:</b> a data de 2028 é uma meta. Não vender os itens essenciais da casa nem comprar passagens até a autorização migratória e o emprego estarem documentalmente confirmados.</div>
+   <div class="rg-dashboard-date-note" id="rgDashboardTargetDate">Data-alvo ainda não informada.</div>
   </div>
   <div class="grid cards">
    <div class="card"><h3>Regularização atual</h3><div class="kpi" id="fund1">R$ 0</div><div class="muted">Dívidas, documentos locais e pendências.</div></div>
