@@ -78,6 +78,33 @@
   chart.replaceChildren(el("h3","","Composição das despesas informadas"));
   if(expense<=0){chart.append(el("p","muted","Preencha as despesas mensais para visualizar a distribuição. Não há valores pré-carregados neste gráfico."));}
   else cats.forEach(([name,id])=>{const val=number(id);if(!val)return;const row=el("div","rg-expense-row");const top=el("div","rg-expense-row-head");top.append(el("span","",name),el("b","",fmt(val,currency)));const track=el("div","rg-expense-track");const fill=el("span");fill.style.width=Math.max(2,Math.min(100,val/expense*100))+"%";track.append(fill);row.append(top,track);chart.append(row);});
+  let projection=$("#rgFinanceProjection");if(!projection){projection=el("article","rg-finance-projection");projection.id="rgFinanceProjection";chart.insertAdjacentElement("afterend",projection);}
+  projection.replaceChildren();
+  const heading=el("h3","","Projeção da meta de mudança");projection.append(heading);
+  const targetDate=String($("#targetDate")?.value||""),extra=number("extraSave");
+  const targetKnown=goal>0,savedKnown= saved>=0 && $("#savedAmount")?.value!==undefined;
+  const incomeKnown=["income1","income2","income3","income4"].some(id=>number(id)>0);
+  const expenseKnown=["expRent","expVehicle","expFood","expUtilities","expInternet","expChildren","expDebt","expOther"].some(id=>number(id)>0);
+  if(!targetKnown||!targetDate){
+   projection.append(el("p","muted","Informe a meta financeira e a data-alvo no perfil para calcular a poupança mensal necessária."));
+  }else{
+   const due=new Date(targetDate+"T00:00:00"),today=new Date();today.setHours(0,0,0,0);
+   const months=(due.getFullYear()-today.getFullYear())*12+(due.getMonth()-today.getMonth())+(due.getDate()>today.getDate()?1:0);
+   if(Number.isNaN(due.getTime()))projection.append(el("p","muted","A data-alvo não está em um formato válido."));
+   else if(months<=0)projection.append(el("p","rg-finance-projection-warning","A data-alvo já chegou ou passou. Atualize o prazo antes de calcular a poupança necessária."));
+   else if(left<=0){projection.append(el("p","rg-finance-projection-success","A meta registrada já foi alcançada com os valores cadastrados."));}
+   else{
+    const required=left/months,needed=fmt(required,currency),capacity=surplus+extra;
+    const summary=el("div","rg-finance-projection-summary");
+    summary.append(el("div","","Prazo restante: "+months+" mês(es)"),el("div","","Poupança necessária: "+needed+"/mês"));
+    projection.append(summary);
+    if(!incomeKnown&&!expenseKnown)projection.append(el("p","muted","Cadastre renda e despesas para comparar a necessidade mensal com a capacidade financeira atual."));
+    else if(surplus<0)projection.append(el("p","rg-finance-projection-warning","As despesas cadastradas superam as rendas. A meta exige rever o orçamento antes de considerar uma poupança mensal."));
+    else if(capacity>=required)projection.append(el("p","rg-finance-projection-success","Com os dados atuais, a capacidade mensal cadastrada cobre matematicamente a necessidade estimada. Isso não garante que custos, renda ou prazo permaneçam iguais."));
+    else projection.append(el("p","rg-finance-projection-warning","Com os valores atuais, faltariam "+fmt(required-capacity,currency)+" por mês para alcançar a meta no prazo informado."));
+    projection.append(el("small","muted","Cálculo: (meta menos reserva atual) dividido pelos meses até a data-alvo. Capacidade estimada: saldo mensal mais poupança adicional informada. Não inclui câmbio nem custos migratórios não cadastrados."));
+   }
+  }
  }
  function renderCities(){
   const section=$("#cidades");if(!section)return;
