@@ -89,7 +89,7 @@
    projection.append(el("p","muted","Informe a meta financeira e a data-alvo no perfil para calcular a poupança mensal necessária."));
   }else{
    const due=new Date(targetDate+"T00:00:00"),today=new Date();today.setHours(0,0,0,0);
-   const months=(due.getFullYear()-today.getFullYear())*12+(due.getMonth()-today.getMonth())+(due.getDate()>today.getDate()?1:0);
+   const days=Math.ceil((due.getTime()-today.getTime())/86400000),months=Math.max(1,Math.ceil(days/30.4375));
    if(Number.isNaN(due.getTime()))projection.append(el("p","muted","A data-alvo não está em um formato válido."));
    else if(months<=0)projection.append(el("p","rg-finance-projection-warning","A data-alvo já chegou ou passou. Atualize o prazo antes de calcular a poupança necessária."));
    else if(left<=0){projection.append(el("p","rg-finance-projection-success","A meta registrada já foi alcançada com os valores cadastrados."));}
