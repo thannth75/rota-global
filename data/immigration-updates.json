@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T16:55:02Z",
+  "generated_at": "2026-12-01T16:55:23Z",
   "collector": "Rota Global official-source collector",
   "policy": "Original government links and metadata only. No AI-generated legal interpretation.",
   "items": [
     {
-      "id": "ukvi-news:1597193973735739523",
+      "id": "ukvi-news:09091a11cc3ef64a",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: UK tuberculosis technical instructions",
@@ -16,7 +16,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:677238276737535229",
+      "id": "ukvi-news:e83890f2a0e1391d",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: UKRI endorsement: employing or hosting institutions (Global Talent visa)",
@@ -27,7 +27,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:1472687733571156697",
+      "id": "ukvi-news:11ae5dad7f03fff0",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: UKRI endorsement: endorsed funders (Global Talent visa)",
@@ -38,7 +38,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:1879658127390900394",
+      "id": "ukvi-news:3223c80e17d3462d",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Register of licensed sponsors: workers",
@@ -49,7 +49,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:556051984983552028",
+      "id": "ukvi-news:373ba4da89230b16",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Register of licensed sponsors: students",
@@ -60,7 +60,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:2658537811478402466",
+      "id": "ukvi-news:f4935c97c738c837",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Prove your English language abilities with a secure English language test (SELT)",
@@ -71,7 +71,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:541400342158091985",
+      "id": "ukvi-news:df8535833f0429cb",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Illegal working civil penalties for UK employers",
@@ -82,7 +82,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:6025802627885228131",
+      "id": "ukvi-news:cb42fc63b40fbed0",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Illegal working civil penalties national report",
@@ -93,7 +93,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:1411433688648006706",
+      "id": "ukvi-news:558f3e1bb85c1f19",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: India: tuberculosis test clinics for a UK visa",
@@ -104,7 +104,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:5756282712468670483",
+      "id": "ukvi-news:498afff969bd233e",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Nigeria: tuberculosis test clinics for a UK visa",
@@ -115,7 +115,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:2945580128588994154",
+      "id": "ukvi-news:0d7664bf6030b742",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Official Statistics: Statistical compliance for Migration transparency data",
@@ -126,7 +126,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:1502052331709346223",
+      "id": "ukvi-news:66610e6d69f5cd3c",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Migration transparency data",
@@ -137,7 +137,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:7743020791213584948",
+      "id": "ukvi-news:bbd996974e397a4a",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Applications for a fee waiver: caseworker guidance",
@@ -148,7 +148,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:1690849688890664436",
+      "id": "ukvi-news:e2182aa0caf376f0",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Chapter 08 – appendix FM family members: caseworker guidance",
@@ -159,7 +159,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:1706329302251182880",
+      "id": "ukvi-news:ef09f2da92ec7782",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Innovator Founder: caseworker guidance",
@@ -170,7 +170,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:8553726043548051276",
+      "id": "ukvi-news:26d364d723443815",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Lead sponsor applications: caseworker guidance",
@@ -181,7 +181,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:7397962083162713946",
+      "id": "ukvi-news:c8196ebbb1c4d1bd",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Using the ‘UK Immigration: ID Check’ app",
@@ -192,7 +192,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:883442503110454728",
+      "id": "ukvi-news:aacd5dba85f5f54b",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Syria: country policy and information notes",
@@ -203,7 +203,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:6091628413587049135",
+      "id": "ukvi-news:7300cb6da41ea81e",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Transparency data: Country returns guide",
@@ -214,7 +214,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ukvi-news:1228952566491155898",
+      "id": "ukvi-news:e05bc783d99e0035",
       "country": "Reino Unido",
       "agency": "UK Visas and Immigration (UKVI)",
       "title": "Guidance: Adopted children and children coming to the UK for adoption: caseworker guidance",
@@ -225,7 +225,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:4896424921436873737",
+      "id": "ircc-news:95a21b9827c62134",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Building a stronger Canada through a well-managed, predictable immigration system",
@@ -236,7 +236,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:6231802275281059725",
+      "id": "ircc-news:2513f28eaa914cf0",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "New penalties for fraudulent and unauthorized immigration and citizenship representatives",
@@ -247,7 +247,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:305565028873178122",
+      "id": "ircc-news:b2f7d6ac5340eb34",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Canada refocusing Express Entry on top talent that drives economic growth",
@@ -258,7 +258,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:2346416397402410848",
+      "id": "ircc-news:62e94565ba2dc037",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Changes to Express Entry for high-wage occupations",
@@ -269,7 +269,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:1187755036650715008",
+      "id": "ircc-news:442ecf8543835f63",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab to make an announcement in Kitchener",
@@ -280,7 +280,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:7925170363832606009",
+      "id": "ircc-news:378198044e47fe05",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab highlights new Productivity Mega Deduction to help businesses invest, grow, and create jobs in Canada",
@@ -291,7 +291,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:8606306701745011243",
+      "id": "ircc-news:ca44551adb6b4fc0",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab to highlight new Productivity Mega Deduction that will help businesses invest, grow, and create jobs in Canada",
@@ -302,7 +302,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:8315309940644082737",
+      "id": "ircc-news:67310defb6a1b25f",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Canada is supporting new projects to promote Francophone immigration and strengthen Francophone minority communities",
@@ -313,7 +313,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:7267578935149058956",
+      "id": "ircc-news:7ab4fff9e7fa5444",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Projects aimed at supporting Francophone minority communities",
@@ -324,7 +324,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:2025845439993560408",
+      "id": "ircc-news:8e615fe64595d12b",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab to make an announcement regarding Francophone immigration in St. John’s",
@@ -335,7 +335,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:3205306999777477775",
+      "id": "ircc-news:d9bc62bd3cbb72a8",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "The Government of Canada extends the federal fuel excise tax relief on gasoline, diesel and aviation fuels for Canadians",
@@ -346,7 +346,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:5408581243563406703",
+      "id": "ircc-news:29114a3ded26027c",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab highlights the extension of federal fuel excise tax relief on gasoline, diesel and aviation fuels for Canadians",
@@ -357,7 +357,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:3419627101860272048",
+      "id": "ircc-news:08731d024a21a75f",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab to highlight the extension of the federal fuel excise tax relief on gasoline, diesel, and aviation fuels for Canadians",
@@ -368,7 +368,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:4103214318842233715",
+      "id": "ircc-news:5f4e9e91bf1fd789",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Canada expands online passport renewal to all eligible adults (Toronto)",
@@ -379,7 +379,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:1490108283889254031",
+      "id": "ircc-news:51b04ebb41676796",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Canada expands online passport renewal to all eligible adults",
@@ -390,7 +390,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:1058148207327586742",
+      "id": "ircc-news:ff2dae1f7a126969",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Parliamentary Secretary Fragiskatos to make an announcement in Toronto",
@@ -401,7 +401,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:2162254528494005187",
+      "id": "ircc-news:f30b3bbe0b956ecd",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab and Parliamentary Secretary Koutrakis to make an announcement in Vancouver",
@@ -412,7 +412,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:5680928741446474575",
+      "id": "ircc-news:6d7ffa2fed1c71b5",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab highlights Canada Child Benefit payments increasing in 2026–2027",
@@ -423,7 +423,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:1273019336642146275",
+      "id": "ircc-news:c0629430ba01a709",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab to highlight the Canada Child Benefit’s more generous support for families",
@@ -434,7 +434,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:7197744625179828810",
+      "id": "ircc-news:a6555ef4fff1014f",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Projects aimed at supporting Francophone minority communities",
@@ -445,7 +445,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:6311866804170284873",
+      "id": "ircc-news:27f5a53d7eb309cb",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Canada and the Northwest Territories join forces to support the growth of Francophone communities",
@@ -456,7 +456,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:5183686840606636307",
+      "id": "ircc-news:b2dc62da8d47387e",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Peter Fragiskatos, MP, highlights launch of National Food Security Strategy",
@@ -467,7 +467,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:3414915103991007346",
+      "id": "ircc-news:c2ad7d71b9462003",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Projects aimed at supporting Francophone minority communities",
@@ -478,7 +478,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:4655555530159673478",
+      "id": "ircc-news:0de2db664e577ea9",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Canada and Manitoba join forces to give new momentum to Francophone immigration",
@@ -489,7 +489,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:3351438550249443813",
+      "id": "ircc-news:fcb06207fb9d8c5f",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Parliamentary Secretary Fragiskatos to announce support for food security in Windsor",
@@ -500,7 +500,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:3580010380367941148",
+      "id": "ircc-news:bb2cf6751b452f47",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Metlege Diab to make an announcement in Winnipeg",
@@ -511,7 +511,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:5529873450865299008",
+      "id": "ircc-news:8ea210feff3b5b32",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Statement by Minister Metlege Diab on Canada Day",
@@ -522,7 +522,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:2607575899021924355",
+      "id": "ircc-news:d86d0dd91f601871",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Diab to participate in a Canada Day citizenship ceremony in Ottawa (afternoon)",
@@ -533,7 +533,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:2896422844862837410",
+      "id": "ircc-news:79a1e2bdf04576e0",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Minister Diab to participate in a Canada Day citizenship ceremony in Ottawa (morning)",
@@ -544,7 +544,7 @@
       "source_type": "official_government"
     },
     {
-      "id": "ircc-news:3108137242750461923",
+      "id": "ircc-news:5033b5a06b4ed656",
       "country": "Canadá",
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "title": "Federal–Provincial–Territorial Immigration Ministers meet to discuss sustainable immigration",
@@ -562,7 +562,7 @@
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
       "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Immigration%2C%20Refugees%20and%20Citizenship%20Canada",
-      "checked_at": "2026-12-01T16:55:02Z",
+      "checked_at": "2026-12-01T16:55:23Z",
       "status": "ok",
       "items_count": 30,
       "error": null
@@ -573,7 +573,7 @@
       "agency": "UK Visas and Immigration (UKVI)",
       "official_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
       "feed_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom",
-      "checked_at": "2026-12-01T16:55:02Z",
+      "checked_at": "2026-12-01T16:55:23Z",
       "status": "ok",
       "items_count": 20,
       "error": null
@@ -584,7 +584,7 @@
       "agency": "Agência para a Integração, Migrações e Asilo (AIMA)",
       "official_url": "https://aima.gov.pt/pt/noticias/",
       "feed_url": "https://aima.gov.pt/pt/noticias/",
-      "checked_at": "2026-12-01T16:55:02Z",
+      "checked_at": "2026-12-01T16:55:23Z",
       "status": "error",
       "items_count": 0,
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>"
@@ -595,7 +595,7 @@
       "agency": "U.S. Department of State — Visa Office",
       "official_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
       "feed_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
-      "checked_at": "2026-12-01T16:55:02Z",
+      "checked_at": "2026-12-01T16:55:23Z",
       "status": "error",
       "items_count": 0,
       "error": "HTTP Error 403: Forbidden"
