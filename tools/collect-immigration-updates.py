@@ -86,13 +86,13 @@ def item(source,title,url,published="",summary=""):
                 date_value=dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
             except Exception:
                 date_value=None
-    return {"id":source["id"]+":"+hashlib.sha256(url.encode("utf-8")).hexdigest()[:16],"country":source["country"],"agency":source["agency"],"title":re.sub(r"\\s+"," ",title).strip(),"url":url,"published_at":date_value,"summary":re.sub(r"\\s+"," ",summary).strip()[:600],"source_url":source["official"],"source_type":"official_government"}
+    return {"id":source["id"]+":"+hashlib.sha256(url.encode("utf-8")).hexdigest()[:16],"country":source["country"],"agency":source["agency"],"title":" ".join(title.split()),"url":url,"published_at":date_value,"summary":" ".join(summary.split())[:600],"source_url":source["official"],"source_type":"official_government"}
 
 def html_items(raw: bytes, source: dict) -> list[dict]:
     parser=AnchorParser(); parser.feed(raw.decode("utf-8","replace"))
     out=[]; seen=set()
     for a in parser.links:
-        title=re.sub(r"\\s+"," ",a["text"]).strip()
+        title=" ".join(a["text"].split())
         url=absolute_url(source["url"],a["href"])
         if len(title)<12 or not url.startswith("https://aima.gov.pt/") or url.rstrip("/")=="https://aima.gov.pt/pt/noticias":
             continue
