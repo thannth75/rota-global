@@ -949,7 +949,26 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
   </div>
  </section>
 
- <section id="manual">
+ <section id="diagnostico">
+ <div class="card rg-diagnostic-hero">
+  <span class="rg-eyebrow">AVALIAÇÃO TRANSPARENTE · SEM NOTA MIGRATÓRIA INVENTADA</span>
+  <h2>Seu diagnóstico e preparação</h2>
+  <p>Veja quais informações já foram registradas no seu perfil e o que ainda falta preencher. Este painel mede a completude dos seus dados, não sua elegibilidade legal para um visto.</p>
+  <div class="rg-diagnostic-actions">
+   <button type="button" onclick="openTab('perfil')">Completar meu perfil →</button>
+   <button class="secondary" type="button" onclick="openTab('documentos')">Organizar documentos</button>
+  </div>
+ </div>
+ <div class="rg-diagnostic-grid" id="rgDiagnosticMetrics"></div>
+ <div class="card">
+  <h2>Itens que precisam de informação</h2>
+  <div id="rgDiagnosticChecklist" class="rg-diagnostic-checklist"></div>
+ </div>
+ <div class="card rg-diagnostic-footnote">
+  <b>Importante:</b> a completude do cadastro não representa aprovação, pontuação oficial, chance de visto ou parecer jurídico. Requisitos migratórios só podem ser avaliados depois de identificar uma rota e conferir suas regras oficiais atuais.
+ </div>
+</section>
+\n<section id="manual">
 <div class="card journey-hero"><span class="rg-eyebrow">LEIA PRIMEIRO</span><h2>Como usar o Rota Global</h2><p>Você não precisa navegar por tudo. O sistema tem uma ordem. Use esta página sempre que esquecer o que fazer.</p></div>
 <div class="card"><h2>Regra de uso em 5 passos</h2><div class="use-flow">
 <div><b>1</b><span><strong>Abra “Hoje”.</strong> Veja a etapa atual e a próxima ação.</span></div>
@@ -1331,7 +1350,36 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
  </section>
 
 
-<section id="timeline">
+<section id="simulador">
+ <div class="card rg-simulator-hero">
+  <span class="rg-eyebrow">PLANEJAMENTO FINANCEIRO · VALORES INFORMADOS POR VOCÊ</span>
+  <h2>Simulador de custos da imigração</h2>
+  <p>Registre estimativas para sua rota e composição familiar. Os campos começam vazios; o Rota Global não inventa taxas, passagens, aluguel ou cotações.</p>
+ </div>
+ <div class="card">
+  <div class="rg-simulator-form">
+   <div><label for="simCurrency">Moeda dos valores</label><select id="simCurrency"><option value="BRL">BRL · Real</option><option value="CAD">CAD · Dólar canadense</option><option value="USD">USD · Dólar americano</option><option value="EUR">EUR · Euro</option><option value="AUD">AUD · Dólar australiano</option><option value="NZD">NZD · Dólar neozelandês</option></select></div>
+   <div><label for="simRoute">Rota / categoria</label><input id="simRoute" placeholder="Ex.: Express Entry, estudo, trabalho"></div>
+   <div><label for="simPeople">Pessoas incluídas</label><input id="simPeople" type="number" min="1" step="1" placeholder="Quantidade"></div>
+   <div><label for="simFees">Taxas governamentais e de processo</label><input id="simFees" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simExams">Exames médicos e biometria</label><input id="simExams" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simTranslations">Traduções, avaliações e certificações</label><input id="simTranslations" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simTravel">Passagens e deslocamentos</label><input id="simTravel" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simHousing">Moradia inicial e caução</label><input id="simHousing" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simSetup">Instalação, móveis e itens essenciais</label><input id="simSetup" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simMonthly">Custo mensal estimado no destino</label><input id="simMonthly" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simReserveMonths">Meses de reserva de adaptação</label><input id="simReserveMonths" type="number" min="0" step="1" placeholder="Ex.: 3"></div>
+   <div><label for="simOther">Outros custos identificados</label><input id="simOther" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+  </div>
+ </div>
+ <div class="rg-simulator-results">
+  <article class="card rg-simulator-total"><span class="rg-eyebrow">TOTAL ESTIMADO COM SUA ENTRADA</span><strong id="rgSimulatorTotal">Aguardando valores</strong><p id="rgSimulatorCoverage">Preencha os custos conhecidos para calcular o cenário.</p></article>
+  <article class="card"><h2>Detalhamento</h2><div id="rgSimulatorBreakdown" class="rg-simulator-breakdown"></div></article>
+  <article class="card"><h2>Reserva de adaptação</h2><strong id="rgSimulatorReserve">—</strong><p id="rgSimulatorReserveNote" class="muted">Informe o custo mensal e os meses de reserva.</p></article>
+ </div>
+ <div class="card rg-simulator-warning"><b>Não é uma cotação oficial.</b> Taxas e exigências variam por país, rota, idade e dependentes. Confirme os valores nos portais oficiais e registre a data da fonte antes de tomar decisões financeiras. Não há conversão automática entre moedas nesta versão.</div>
+</section>
+\n<section id="timeline">
  <div class="card">
   <h2>Linha do Tempo — do zero à vida regularizada</h2>
   <div class="notice"><b>Modo zero conhecimento:</b> siga a ordem. Cada fase mostra o objetivo, onde fazer, o que precisa estar pronto antes e o que NÃO fazer ainda.</div>
@@ -2837,7 +2885,7 @@ const userStorage={
  removeItem(k){if(authUser)localStorage.removeItem("rg-user-"+authUser.id+":"+k)}
 };
 const tabs=[
- ["painel","Dashboard"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Planejamento financeiro"],["dividas","Dívidas"],["timeline","Minha rota e cronograma"],["jornada","Progresso"],
+ ["painel","Dashboard"],["diagnostico","Meu diagnóstico"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Planejamento financeiro"],["simulador","Simulador de custos"],["dividas","Dívidas"],["timeline","Minha rota e cronograma"],["jornada","Progresso"],
  ["documentos","Documentos e validade"],["paises","Explorar países"],["compararPaises","Comparar países"],["atlasglobal","Atlas global"],["cidades","Comparar cidades"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Idiomas e capacitação"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Trabalho e oportunidades"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
  ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família e dependentes"],["atendimento","Apoio, bolsas e benefícios"],["sites","Links oficiais"],["updates","Notificações e alertas"],["configuracoes","Configurações e privacidade"],["backup","Backup"]
 ];
@@ -2855,9 +2903,9 @@ const navBrand=document.createElement("div");
 navBrand.className="rg-nav-brand";
 navBrand.innerHTML='<img src="/assets/rota-global-icon.svg" alt=""><span><b>Rota Global</b><small>Oportunidades sem fronteiras</small></span>';
 nav.appendChild(navBrand);
-const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",compararPaises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",configuracoes:"Sistema",backup:"Sistema"};
-const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Descubra destinos e consulte os dossiês migratórios disponíveis.",compararPaises:"Compare os dossiês existentes sem inventar dados ausentes.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",configuracoes:"Gerencie conta, segurança, privacidade, dados, preferências e suporte.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
-const navIcons={painel:"⌂",perfil:"◉",paises:"◎",compararPaises:"⇄",atlasglobal:"◎",cidades:"▦",financas:"▤",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"A",atendimento:"✚",updates:"♢",configuracoes:"⚙",backup:"☁",jornada:"✓",empregos:"↗",radar:"⌕"};
+const navGroups={painel:"Principal",diagnostico:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",simulador:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",compararPaises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",configuracoes:"Sistema",backup:"Sistema"};
+const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",diagnostico:"Confira a completude das informações do perfil e identifique os próximos dados a preencher.",simulador:"Organize custos conhecidos da rota, da viagem e da instalação usando valores informados por você.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Descubra destinos e consulte os dossiês migratórios disponíveis.",compararPaises:"Compare os dossiês existentes sem inventar dados ausentes.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",configuracoes:"Gerencie conta, segurança, privacidade, dados, preferências e suporte.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
+const navIcons={painel:"⌂",diagnostico:"▥",simulador:"▦",perfil:"◉",paises:"◎",compararPaises:"⇄",atlasglobal:"◎",cidades:"▦",financas:"▤",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"A",atendimento:"✚",updates:"♢",configuracoes:"⚙",backup:"☁",jornada:"✓",empregos:"↗",radar:"⌕"};
 let lastGroup="";tabs.forEach((t,i)=>{let g=navGroups[t[0]]||"Outros";if(g!==lastGroup){let h=document.createElement("div");h.className="nav-group";h.textContent=g;nav.appendChild(h);lastGroup=g}let b=document.createElement("button");b.innerHTML='<span class="rg-nav-icon" aria-hidden="true">'+(navIcons[t[0]]||"•")+'</span><span class="rg-nav-label">'+t[1]+'</span>';b.dataset.tab=t[0];b.className=i===0?"active":"";b.onclick=()=>openTab(t[0],b);nav.appendChild(b)});
 const navFooter=document.createElement("div");
 navFooter.className="rg-nav-promo";
