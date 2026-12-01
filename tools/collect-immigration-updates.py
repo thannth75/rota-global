@@ -122,10 +122,15 @@ def load_previous():
 def main():
     previous=load_previous()
     old_items=previous.get("items",[])
-    old_by_url={x.get("url"):x for x in old_items}
+    old_sources={x.get("id"):x for x in previous.get("sources",[])}
     new_items=[]; source_states=[]; success=0
     for source in SOURCES:
-        state={"id":source["id"],"country":source["country"],"agency":source["agency"],"official_url":source["official"],"feed_url":source["url"],"checked_at":NOW,"status":"error","items_count":0,"last_success_at":old_sources.get(source["id"],{}).get("last_success_at"),"last_success_items_count":old_sources.get(source["id"],{}).get("last_success_items_count",0),"error":None}
+        old_state=old_sources.get(source["id"],{})
+        state={"id":source["id"],"country":source["country"],"agency":source["agency"],
+               "official_url":source["official"],"feed_url":source["url"],"checked_at":NOW,
+               "status":"error","items_count":0,
+               "last_success_at":old_state.get("last_success_at"),
+               "last_success_items_count":old_state.get("last_success_items_count",0),"error":None}
         try:
             if source["kind"]=="atom":
                 rows=atom_items(fetch(source["url"]),source)
@@ -133,13 +138,19 @@ def main():
                 rows=html_items(fetch(source["url"]),source)
             else:
                 rows=visa_bulletin_items(source)
-            if not rows: raise RuntimeError("A fonte respondeu, mas nenhum item reconhecido foi encontrado; dados anteriores preservados.")
-            success+=1; state["status"]="ok"; state["items_count"]=len(rows)
+            if not rows:
+                raise RuntimeError("A fonte respondeu, mas nenhum item reconhecido foi encontrado; dados anteriores preservados.")
+            success+=1
+            state["status"]="ok"
+            state["items_count"]=len(rows)
+            state["last_success_at"]=NOW
+            state["last_success_items_count"]=len(rows)
             new_items.extend(rows)
         except Exception as exc:
             state["error"]=str(exc)[:300]
-            # Keep the last known items from this source; never erase on a temporary outage.
-            new_items.extend(x for x in old_items if x.get("id","").startswith(source["id"]+":"))
+            stale_rows=[dict(x,is_stale=True) for x in old_items if x.get("id","").startswith(source["id"]+":")]
+            state["items_count"]=len(stale_rows)
+            new_items.extend(stale_rows)
         source_states.append(state)
     if success==0:
         print("All official sources failed; keeping previous dataset unchanged.",file=sys.stderr)
@@ -147,15 +158,21 @@ def main():
     merged={}
     for row in new_items:
         merged[row["url"]]=row
-    # Preserve history for source items that temporarily disappeared from the first page.
+    # Keep old records for failed sources; successful sources use their latest source result.
+    failed_ids={s["id"] for s in source_states if s["status"]=="error"}
     for row in old_items:
-        if row.get("url") not in merged and any(row.get("id","").startswith(s["id"]+":") and s["status"]=="error" for s in source_states):
-            merged[row["url"]]=row
+        source_id=row.get("id","").split(":",1)[0]
+        if row.get("url") not in merged and source_id in failed_ids:
+            merged[row["url"]]=dict(row,is_stale=True)
     items=sorted(merged.values(),key=lambda x:x.get("published_at") or "",reverse=True)[:250]
-    payload={"schema_version":1,"generated_at":NOW,"collector":"Rota Global official-source collector","policy":"Original government links and metadata only. No AI-generated legal interpretation.","items":items,"sources":source_states}
+    payload={"schema_version":1,"generated_at":NOW,"collector":"Rota Global official-source collector",
+             "policy":"Original government links and metadata only. No AI-generated legal interpretation.",
+             "items":items,"sources":source_states}
     OUT.parent.mkdir(parents=True,exist_ok=True)
     temp=OUT.with_suffix(".tmp")
     temp.write_text(json.dumps(payload,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     temp.replace(OUT)
-    print(json.dumps({"generated_at":NOW,"successful_sources":success,"source_count":len(SOURCES),"item_count":len(items),"errors":[s for s in source_states if s["status"]=="error"]},ensure_ascii=False,indent=2))
+    print(json.dumps({"generated_at":NOW,"successful_sources":success,"source_count":len(SOURCES),
+                      "item_count":len(items),"errors":[s for s in source_states if s["status"]=="error"]},
+                     ensure_ascii=False,indent=2))
 if __name__=="__main__": main()
