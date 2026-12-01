@@ -113,7 +113,7 @@ for name, required in (
     for token in required:
         if token not in content:
             errors.append(f"{name}: missing app-shell requirement {token}")
-    if "rota-global-reference.css?v=2" not in content:
+    if "rota-global-reference.css?v=3" not in content:
         errors.append(f"{name}: reference theme cache version is not current")
 
 
