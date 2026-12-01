@@ -2815,19 +2815,29 @@ Kind regards,
  </section>
 
  <section id="atendimento">
-  <div class="card">
-   <h2>Modo atendimento / uso com outras pessoas</h2>
-   <div class="warn"><b>Limite profissional importante:</b> esta ferramenta pode organizar dados, orçamento, checklist e fontes públicas. Antes de cobrar por aconselhamento migratório individualizado, representação ou preenchimento em nome de terceiros, verifique a regulamentação do país. No Canadá, representantes pagos precisam ser autorizados; nos EUA, aconselhamento jurídico migratório é restrito a advogados e representantes credenciados por organização reconhecida pelo DOJ.</div>
-   <h3>Serviços organizacionais que o sistema ajuda a estruturar</h3>
-   <ul>
-    <li>Levantamento de documentos e pendências.</li><li>Orçamento e meta financeira.</li><li>Pesquisa de links e fontes oficiais.</li>
-    <li>Organização de currículo e histórico profissional.</li><li>Checklist de perguntas para empregadores.</li><li>Comparação factual de países e cidades.</li>
-   </ul>
-   <h3>Não prometer</h3>
-   <ul><li>Visto, residência ou emprego garantido.</li><li>Prazo garantido de aprovação.</li><li>“Vaga comprada” ou sponsorship garantido.</li><li>Resultado jurídico que depende do governo.</li></ul>
-   <button onclick="window.print()">Imprimir / salvar relatório do perfil</button>
+ <div id="rgBenefitsApp" class="rg-benefits-app">
+  <div class="rg-benefits-hero">
+   <div><span class="rg-eyebrow">PROGRAMAS E SERVIÇOS · FONTES PRIMÁRIAS</span><h2>Apoio, bolsas e benefícios</h2><p>Consulte recursos de estudo, integração, instalação, saúde e benefícios sociais. Cada item informa a elegibilidade e o estado atual da chamada.</p></div>
+   <div class="rg-benefits-country"><label for="rgBenefitsCountry">País de destino</label><select id="rgBenefitsCountry"><option value="CA">🇨🇦 Canadá</option><option value="US">🇺🇸 Estados Unidos</option><option value="PT">🇵🇹 Portugal</option><option value="AU">🇦🇺 Austrália</option><option value="IE">🇮🇪 Irlanda</option><option value="NZ">🇳🇿 Nova Zelândia</option><option value="DE">🇩🇪 Alemanha</option><option value="ES">🇪🇸 Espanha</option></select></div>
   </div>
- </section>
+  <div id="rgBenefitsMetrics" class="rg-benefits-metrics"></div>
+  <div class="rg-benefits-toolbar">
+   <div id="rgBenefitsCategories" class="rg-benefits-categories" aria-label="Categorias de apoio"></div>
+   <label class="rg-benefits-search"><span>Pesquisar no conteúdo</span><input id="rgBenefitsSearch" type="search" placeholder="Ex.: bolsa, saúde, instalação…"></label>
+  </div>
+  <div id="rgBenefitsStatus" class="rg-benefits-source-note"></div>
+  <div id="rgBenefitsCards" class="rg-benefits-grid" aria-live="polite"></div>
+  <div class="rg-benefits-methodology"><b>Como interpretar:</b> “chamada encerrada” não significa que o programa foi cancelado; indica que o prazo daquela competição já terminou. “Elegibilidade específica” exige análise de status migratório, residência fiscal, idade, curso, província ou instituição. A ficha não promete concessão de benefício, bolsa ou subsídio.</div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h2>Modo atendimento / uso com outras pessoas</h2>
+  <p class="muted">O Rota Global ajuda a organizar serviços, documentos, oportunidades e referências oficiais. Não substitui a análise de elegibilidade feita pelo órgão responsável.</p>
+  <h3>Serviços organizacionais que o sistema ajuda a estruturar</h3>
+  <ul><li>Comparar fontes oficiais e datas de verificação.</li><li>Registrar documentos, prazos e ações da família.</li><li>Separar recursos confirmados de itens ainda não pesquisados.</li></ul>
+  <p class="warn"><b>Não prometer:</b> aprovação de visto, vaga de emprego, bolsa, benefício em dinheiro ou acesso automático a serviços públicos.</p>
+  <button type="button" class="secondary" onclick="window.print()">Imprimir / salvar relatório do perfil</button>
+ </div>
+</section>
 
  <section id="sites">
 <div class="card"><h2>Fontes que mandam no processo</h2><p>Para imigração, a hierarquia do Rota Global é: <b>USCIS / Department of State / Department of Labor / SSA / instrução do consulado</b>. Para Brasil: <b>Polícia Federal / Receita Federal / cartórios e órgãos oficiais</b>. Redes sociais e consultorias nunca substituem essas fontes.</p></div>
