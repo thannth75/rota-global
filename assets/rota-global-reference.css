@@ -222,3 +222,18 @@ a{color:#315c36}
  .rg-main-app #painel>.rg-focus{padding:20px!important;min-height:0}
  .rg-main-app #painel>.rg-focus .rg-mini-grid{grid-template-columns:1fr 1fr}
 }
+
+.rg-main-app .rg-country-search{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 14px;align-items:center;margin:14px 0 18px;padding:14px 16px;border:1px solid #E5E2D9;border-radius:14px;background:#FAF9F5}
+.rg-main-app .rg-country-search label{grid-column:1/-1;margin:0;color:#24352D;font-weight:750}
+.rg-main-app .rg-country-search input{grid-column:1/-1}
+.rg-main-app #rgCountryDirectory{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+.rg-main-app #rgCountryDirectory .country-card{height:100%;margin:0}
+.rg-main-app #rgCountryDirectory .country-card[hidden]{display:none!important}
+.rg-main-app #rgCountryCompareResults{grid-template-columns:repeat(2,minmax(0,1fr))}
+.rg-main-app #rgCountryCompareResults .country-card{height:100%;margin:0}
+@media(max-width:980px){
+ .rg-main-app #rgCountryDirectory{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+@media(max-width:560px){
+ .rg-main-app #rgCountryDirectory,.rg-main-app #rgCountryCompareResults{grid-template-columns:1fr!important}
+}
