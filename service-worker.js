@@ -5,7 +5,8 @@ const APP_SHELL = [
   "/familias.html",
   "/assets/rota-global-reference.css?v=3",
   "/assets/rota-global-screen-layouts.css?v=1",
-  "/assets/rota-global-screen-layouts.js?v=2",\n  "/assets/rota-global-live-modules.js?v=1",
+  "/assets/rota-global-screen-layouts.js?v=2",
+  "/assets/rota-global-live-modules.js?v=1",
   "/assets/rota-global-icon.svg",
   "/manifest.webmanifest"
 ];
