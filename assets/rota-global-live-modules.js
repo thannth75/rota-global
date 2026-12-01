@@ -148,7 +148,11 @@
  document.addEventListener("change",e=>{if(e.target.matches("input,select,textarea,[data-doc],[data-step]"))refreshAll();});
  const originalLoad=window.loadProfile;
  if(typeof originalLoad==="function"&&!originalLoad.__rgMetricsWrapped){const wrapped=function(...args){const out=originalLoad.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.loadProfile=wrapped;}
- const originalJobs=window.initGlobalJobCenter;\n if(typeof originalJobs==="function"&&!originalJobs.__rgMetricsWrapped){const wrapped=function(...args){const out=originalJobs.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.initGlobalJobCenter=wrapped;}\n const originalGroups=window.refreshGroups;\n if(typeof originalGroups==="function"&&!originalGroups.__rgMetricsWrapped){const wrapped=function(...args){const out=originalGroups.apply(this,args);Promise.resolve(out).finally(refreshAll);return out;};wrapped.__rgMetricsWrapped=true;window.refreshGroups=wrapped;}\n const originalCalculate=window.calculate;
+ const originalJobs=window.initGlobalJobCenter;
+ if(typeof originalJobs==="function"&&!originalJobs.__rgMetricsWrapped){const wrapped=function(...args){const out=originalJobs.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.initGlobalJobCenter=wrapped;}
+ const originalGroups=window.refreshGroups;
+ if(typeof originalGroups==="function"&&!originalGroups.__rgMetricsWrapped){const wrapped=function(...args){const out=originalGroups.apply(this,args);Promise.resolve(out).finally(refreshAll);return out;};wrapped.__rgMetricsWrapped=true;window.refreshGroups=wrapped;}
+ const originalCalculate=window.calculate;
  if(typeof originalCalculate==="function"&&!originalCalculate.__rgMetricsWrapped){const wrapped=function(...args){const out=originalCalculate.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.calculate=wrapped;}
  const docsRoot=$("#docs"),stepsRoot=$("#steps"),validRoot=$("#validBody"),updatesRoot=$("#rgOfficialUpdateList");
  if(typeof MutationObserver!=="undefined"){
