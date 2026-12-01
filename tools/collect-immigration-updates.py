@@ -125,10 +125,12 @@ def main():
     for source in SOURCES:
         state={"id":source["id"],"country":source["country"],"agency":source["agency"],"official_url":source["official"],"feed_url":source["url"],"checked_at":NOW,"status":"error","items_count":0,"error":None}
         try:
-            raw=fetch(source["url"])
-            if source["kind"]=="atom": rows=atom_items(raw,source)
-            elif source["kind"]=="html": rows=html_items(raw,source)
-            else: rows=visa_bulletin_items(source)
+            if source["kind"]=="atom":
+                rows=atom_items(fetch(source["url"]),source)
+            elif source["kind"]=="html":
+                rows=html_items(fetch(source["url"]),source)
+            else:
+                rows=visa_bulletin_items(source)
             if not rows: raise RuntimeError("A fonte respondeu, mas nenhum item reconhecido foi encontrado; dados anteriores preservados.")
             success+=1; state["status"]="ok"; state["items_count"]=len(rows)
             new_items.extend(rows)
