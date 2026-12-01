@@ -20,6 +20,15 @@ self.addEventListener("fetch", event => {
   if (url.pathname.startsWith("/auth/") || url.pathname.startsWith("/rest/") || url.pathname.startsWith("/storage/")) return;
   event.respondWith((async () => {
     const cache = await caches.open(CACHE_NAME);
+    if (url.pathname === "/data/immigration-updates.json") {
+      try {
+        const fresh = await fetch(request, { cache: "no-store" });
+        if (fresh.ok) await cache.put(request, fresh.clone());
+        return fresh;
+      } catch (error) {
+        return (await cache.match(request)) || Response.error();
+      }
+    }
     if (request.mode === "navigate") {
       try {
         const fresh = await fetch(request);
