@@ -17,7 +17,7 @@
 - [x] Mover os controles de perfil para Meu plano e o painel de espaço familiar para Família e dependentes.
 - [~] Shell visual e navegação contextual: camada de layout responsiva por módulo, cartões e controles padronizados, subnavegação entre áreas principais. Ainda falta validação visual pixel a pixel em cada tela.
 - [~] Tela 1 — Login: estrutura de duas colunas, formulário e ações existentes preservados, layout responsivo. A paisagem atual é vetorial e ainda não reproduz a fotografia de referência.
-- [ ] Telas 2–18: reconstruir os componentes específicos, dados e interações conforme cada referência; não declarar a aplicação idêntica.
+- [~] Tela de diagnóstico: painel de completude do cadastro, documentos e etapas, com critérios transparentes e sem score migratório inventado.\n- [~] Simulador de custos: formulário editável, detalhamento e reserva, sem valores pré-carregados ou câmbio inventado.\n- [~] Documentos e prazos: indicadores derivados do checklist e das validades cadastradas.\n- [~] Jornada, finanças, comparador de cidades, família, idiomas, trabalho e alertas: indicadores calculados com dados do perfil e estados reais.\n- [ ] Telas 2–18: concluir a reprodução dos componentes visuais específicos e validação visual pixel a pixel; não declarar a aplicação idêntica.
 - [x] Adicionar ícone vetorial, manifesto PWA e registro do service worker.
 - [x] Implementar cache offline do shell e estratégia network-first para o feed migratório.
 - [x] Criar a seção **Atualizações oficiais** com filtros por país e pesquisa.
@@ -41,7 +41,7 @@
 
 ## Fidelidade visual — estado real
 
-O shell principal e a primeira camada de layouts por módulo foram implementados: paleta, sidebar, cabeçalho, busca, navegação contextual, botões, cards e grades responsivas. A implementação ainda não reproduz integralmente cada referência. A aplicação original continua sendo um HTML/JavaScript grande e suas seções internas ainda não reproduzem integralmente a composição dos 18 mockups. A implementação de cada tela (hero, KPIs, comparadores, cronograma, gráficos, estados e conteúdo dinâmico) deve ser feita por módulo, preservando os dados e as funções existentes. Não declarar identidade visual 100% concluída até validar visualmente cada tela em desktop e mobile.
+O shell principal, navegação contextual, painel diagnóstico, simulador de custos e dashboards derivados do perfil estão implementados. Cada tela ainda exige a reconstrução de seus componentes exclusivos e comparação visual com a referência antes de declarar fidelidade integral. A aplicação original continua sendo um HTML/JavaScript grande e suas seções internas ainda não reproduzem integralmente a composição dos 18 mockups. A implementação de cada tela (hero, KPIs, comparadores, cronograma, gráficos, estados e conteúdo dinâmico) deve ser feita por módulo, preservando os dados e as funções existentes. Não declarar identidade visual 100% concluída até validar visualmente cada tela em desktop e mobile.
 
 ## Pendências prioritárias
 
