@@ -1,6 +1,7 @@
 /* Rota Global — navegação contextual das telas principais */
 (()=> {
  const groups={
+  onboarding:[["Perfil pessoal","onboarding"],["Meu plano","perfil"],["Diagnóstico","diagnostico"],["Minha rota","timeline"]],
   diagnostico:[["Visão geral","diagnostico"],["Meu plano","perfil"],["Documentos","documentos"],["Minha rota","timeline"]],
   simulador:[["Custos da mudança","simulador"],["Orçamento","financas"],["Minha rota","timeline"]],
   painel:[["Visão geral","painel"],["Meu plano","perfil"],["Minha rota","timeline"],["Documentos","documentos"]],
@@ -22,12 +23,13 @@
   configuracoes:[["Geral","configuracoes"],["Conta","perfil"],["Segurança","seguranca"],["Privacidade","backup"],["Notificações","updates"],["Ajuda","atendimento"]],
   perfil:[["Conta e perfil","perfil"],["Segurança","seguranca"],["Dados e backup","backup"],["Ajuda","atendimento"]]
  };
- const icons={paisDetalhe:"◎",diagnostico:"▥",simulador:"▦",painel:"⌂",paises:"◎",atlasglobal:"◎",compararPaises:"⚖",cidades:"▦",financas:"▤",planoacao:"▦",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"◇",atendimento:"♡",updates:"♢",backup:"☁",perfil:"◉"};
+ const icons={onboarding:"☷",paisDetalhe:"◎",diagnostico:"▥",simulador:"▦",painel:"⌂",paises:"◎",atlasglobal:"◎",compararPaises:"⚖",cidades:"▦",financas:"▤",planoacao:"▦",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"◇",atendimento:"♡",updates:"♢",backup:"☁",perfil:"◉"};
  const title=document.querySelector(".page-heading");
  if(!title)return;
  let bar=document.getElementById("rgScreenSubnav");
  if(!bar){bar=document.createElement("div");bar.id="rgScreenSubnav";bar.className="rg-screen-subnav";bar.setAttribute("aria-label","Navegação desta área");title.insertAdjacentElement("afterend",bar);}
  function render(id){
+  document.body.classList.toggle("rg-onboarding-active",id==="onboarding");
   const data=groups[id]||[];
   bar.replaceChildren();
   data.forEach(([label,target])=>{
