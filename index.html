@@ -949,7 +949,115 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
   </div>
  </section>
 
- <section id="diagnostico">
+ <section id="onboarding">
+ <div class="rg-onboarding-layout">
+  <aside class="rg-onboarding-sidebar">
+   <a class="rg-onboarding-brand" href="#" onclick="openTab('painel');return false" aria-label="Voltar ao Rota Global">
+    <img src="/assets/rota-global-icon.svg" alt=""><span><b>Rota Global</b><small>Oportunidades sem fronteiras</small></span>
+   </a>
+   <div class="rg-onboarding-progress-block">
+    <b>Seu progresso no onboarding</b>
+    <div class="rg-onboarding-track"><span id="rgOnboardingProgress"></span></div>
+    <span id="rgOnboardingProgressText">Etapa 1 de 12</span>
+   </div>
+   <nav id="rgOnboardingSteps" class="rg-onboarding-step-nav" aria-label="Etapas do onboarding"></nav>
+   <div class="rg-onboarding-sidebar-foot"><b>Seus dados são privados.</b><span>Preencha no seu ritmo. O progresso é salvo no perfil desta conta.</span></div>
+  </aside>
+  <div class="rg-onboarding-main">
+   <header class="rg-onboarding-header">
+    <div><span class="rg-eyebrow">CONFIGURAÇÃO INICIAL</span><h1>Onboarding e diagnóstico inicial</h1><p>Vamos conhecer seu perfil, sua realidade e seus objetivos para organizar seu plano de imigração.</p></div>
+    <button type="button" class="secondary" onclick="openTab('atendimento')">? Ajuda</button>
+   </header>
+   <div class="rg-onboarding-hero">
+    <div><h2>Vamos começar!</h2><p>Responda ao questionário no seu ritmo. Você pode salvar o progresso e continuar depois.</p><div class="rg-onboarding-privacy">ⓘ Suas informações são privadas e usadas para organizar seu plano personalizado.</div></div>
+    <div class="rg-onboarding-hero-art" aria-hidden="true"></div>
+   </div>
+   <div class="rg-onboarding-step-heading"><span id="rgOnboardingStepNumber">1.</span><div><h2 id="rgOnboardingStepTitle">Perfil pessoal</h2><p id="rgOnboardingStepDescription">Conte um pouco sobre você.</p></div></div>
+   <div class="rg-onboarding-form-area">
+    <div class="rg-onboarding-step" data-onboarding-step="0">
+     <div class="rg-onboarding-field"><label for="rgOnFullName">Nome completo *</label><input id="rgOnFullName" autocomplete="name" placeholder="Seu nome completo"></div>
+     <div class="rg-onboarding-field"><label for="rgOnBirthDate">Data de nascimento</label><input id="rgOnBirthDate" type="date"></div>
+     <div class="rg-onboarding-field"><label for="rgOnMaritalStatus">Estado civil</label><select id="rgOnMaritalStatus"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnCurrentCity">Cidade e estado onde mora</label><input id="rgOnCurrentCity" placeholder="Ex.: São Carlos, SP"></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="1" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnNationality">Qual é a sua nacionalidade? *</label><select id="rgOnNationality"><option value="">Selecione o país</option><option>Brasil</option><option>Portugal</option><option>Angola</option><option>Estados Unidos</option><option>Outro país</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnResidence">Em qual país reside atualmente? *</label><select id="rgOnResidence"><option value="">Selecione o país</option><option>Brasil</option><option>Portugal</option><option>Estados Unidos</option><option>Outro país</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnResidenceDuration">Há quanto tempo reside no país atual?</label><select id="rgOnResidenceDuration"><option value="">Selecione</option><option>Toda a minha vida</option><option>Menos de 1 ano</option><option>1 a 3 anos</option><option>4 a 10 anos</option><option>Mais de 10 anos</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnOtherNationality">Possui outra nacionalidade?</label><select id="rgOnOtherNationality"><option value="">Selecione</option><option>Não</option><option>Sim</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnOtherResidency">Possui visto ou residência em outro país?</label><select id="rgOnOtherResidency"><option value="">Selecione</option><option>Não</option><option>Sim</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnLivedAbroad">Já morou no exterior?</label><select id="rgOnLivedAbroad"><option value="">Selecione</option><option>Não</option><option>Sim</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="2" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnAdults">Quantos adultos fazem parte do plano? *</label><input id="rgOnAdults" type="number" min="1" step="1" placeholder="Número de adultos"></div>
+     <div class="rg-onboarding-field"><label for="rgOnChildren">Quantas crianças/dependentes?</label><input id="rgOnChildren" type="number" min="0" step="1" placeholder="Número de crianças"></div>
+     <div class="rg-onboarding-field rg-onboarding-field-wide"><label for="rgOnFamilyNotes">Composição e necessidades familiares</label><textarea id="rgOnFamilyNotes" rows="4" placeholder="Relação entre integrantes, idades, guarda/consentimento, escola, saúde e necessidades relevantes."></textarea></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="3" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnEducationLevel">Maior nível de escolaridade</label><select id="rgOnEducationLevel"><option value="">Selecione</option><option>Ensino fundamental</option><option>Ensino médio</option><option>Curso técnico</option><option>Graduação</option><option>Pós-graduação</option><option>Mestrado</option><option>Doutorado</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnEducationArea">Área de formação</label><input id="rgOnEducationArea" placeholder="Curso, área ou especialidade"></div>
+     <div class="rg-onboarding-field"><label for="rgOnDiploma">Possui diploma ou certificado?</label><select id="rgOnDiploma"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Em andamento</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnDiplomaRecognition">Já realizou equivalência/reconhecimento?</label><select id="rgOnDiplomaRecognition"><option value="">Selecione</option><option>Não</option><option>Sim</option><option>Não sei se será necessário</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="4" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnProfession">Profissão ou área de atuação *</label><input id="rgOnProfession" placeholder="Sua ocupação atual ou principal"></div>
+     <div class="rg-onboarding-field"><label for="rgOnExperience">Tempo de experiência</label><select id="rgOnExperience"><option value="">Selecione</option><option>Sem experiência formal</option><option>Menos de 1 ano</option><option>1 a 2 anos</option><option>3 a 5 anos</option><option>6 a 10 anos</option><option>Mais de 10 anos</option></select></div>
+     <div class="rg-onboarding-field rg-onboarding-field-wide"><label for="rgOnDuties">Principais atividades e responsabilidades</label><textarea id="rgOnDuties" rows="4" placeholder="Descreva tarefas realizadas, ferramentas, processos e responsabilidades comprováveis."></textarea></div>
+     <div class="rg-onboarding-field"><label for="rgOnLicense">Possui licença ou registro profissional?</label><select id="rgOnLicense"><option value="">Selecione</option><option>Não</option><option>Sim</option><option>Não se aplica</option><option>Não sei</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="5" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnLanguage">Nível atual de inglês</label><select id="rgOnLanguage"><option value="">Selecione</option><option>Zero / iniciante</option><option>Básico</option><option>Intermediário</option><option>Avançado</option><option>Fluente</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnOtherLanguages">Outros idiomas e níveis</label><input id="rgOnOtherLanguages" placeholder="Ex.: Francês A2, Espanhol B1"></div>
+     <div class="rg-onboarding-field"><label for="rgOnLanguageTest">Já realizou prova oficial de idioma?</label><select id="rgOnLanguageTest"><option value="">Selecione</option><option>Não</option><option>IELTS</option><option>CELPIP</option><option>TEF / TCF</option><option>Outra</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnLanguageScore">Resultado e data (se houver)</label><input id="rgOnLanguageScore" placeholder="Informe apenas se tiver resultado oficial"></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="6" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnIncome">Renda líquida mensal (moeda de origem)</label><input id="rgOnIncome" type="number" min="0" step="0.01" placeholder="Valor informado por você"></div>
+     <div class="rg-onboarding-field"><label for="rgOnPartnerIncome">Renda mensal do cônjuge/parceiro</label><input id="rgOnPartnerIncome" type="number" min="0" step="0.01" placeholder="Se aplicável"></div>
+     <div class="rg-onboarding-field"><label for="rgOnSavings">Reserva financeira atual</label><input id="rgOnSavings" type="number" min="0" step="0.01" placeholder="Valor disponível"></div>
+     <div class="rg-onboarding-field"><label for="rgOnBudget">Meta financeira do projeto</label><input id="rgOnBudget" type="number" min="0" step="0.01" placeholder="Meta planejada"></div>
+     <div class="rg-onboarding-field"><label for="rgOnFinanceCurrency">Moeda dos valores</label><select id="rgOnFinanceCurrency"><option>BRL</option><option>USD</option><option>CAD</option><option>EUR</option><option>AUD</option><option>NZD</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnFinancialNotes">Observações financeiras</label><input id="rgOnFinancialNotes" placeholder="Dívidas, reservas, custos conhecidos ou observações"></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="7" hidden>
+     <div class="rg-onboarding-info-card"><span>▧</span><div><b>Checklist documental</b><p>Os documentos não precisam estar todos prontos agora. Use o módulo próprio para marcar apenas o que já foi obtido e cadastrar datas reais de validade.</p><strong id="rgOnboardingDocsSummary">Carregando checklist…</strong><div><button type="button" class="secondary" onclick="openTab('documentos')">Abrir documentos e validade →</button></div></div></div>
+     <div class="rg-onboarding-field"><label for="rgOnDocumentsNotes">Documentos que já possui ou precisa providenciar</label><textarea id="rgOnDocumentsNotes" rows="4" placeholder="Passaportes, certidões, diplomas, histórico escolar, provas de experiência, traduções etc."></textarea></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="8" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnDestination">País de destino principal *</label><select id="rgOnDestination"><option value="">Selecione o país</option><option>Canadá</option><option>Estados Unidos</option><option>Portugal</option><option>Espanha</option><option>Austrália</option><option>Nova Zelândia</option><option>Irlanda</option><option>Alemanha</option><option>Outro / ainda não definido</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnAlternativeCountries">Destinos alternativos</label><input id="rgOnAlternativeCountries" placeholder="Liste países que deseja estudar"></div>
+     <div class="rg-onboarding-field"><label for="rgOnDestinationPriority">O que mais importa na escolha?</label><select id="rgOnDestinationPriority"><option value="">Selecione</option><option>Residência permanente por trabalho</option><option>Menor custo total</option><option>Saída dentro da lei no menor prazo possível</option><option>Qualidade de vida familiar</option><option>Carreira e oportunidades</option><option>Estudo e capacitação</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="9" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnTargetDate">Data-alvo desejada</label><input id="rgOnTargetDate" type="date"></div>
+     <div class="rg-onboarding-field"><label for="rgOnTargetFlex">Flexibilidade de prazo</label><select id="rgOnTargetFlex"><option value="">Selecione</option><option>Flexível, depende da autorização</option><option>Até 6 meses</option><option>6 a 12 meses</option><option>1 a 2 anos</option><option>Mais de 2 anos</option></select></div>
+     <div class="rg-onboarding-field rg-onboarding-field-wide"><label for="rgOnObjectives">Objetivos principais da mudança</label><textarea id="rgOnObjectives" rows="4" placeholder="Trabalho, residência, segurança, estudo, renda, reunificação ou outros objetivos."></textarea></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="10" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnMainGoal">Modalidade de imigração desejada *</label><select id="rgOnMainGoal"><option value="">Selecione</option><option>Residência permanente por trabalho</option><option>Trabalho com caminho à residência</option><option>Estudo com planejamento migratório</option><option>Reunificação familiar</option><option>Empreender / atividade independente</option><option>Ainda não sei — comparar opções</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnRouteKnowledge">Já conhece uma rota migratória específica?</label><select id="rgOnRouteKnowledge"><option value="">Selecione</option><option>Não</option><option>Sim, quero validar</option><option>Estou pesquisando</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnJobOffer">Possui oferta de emprego formal no destino?</label><select id="rgOnJobOffer"><option value="">Selecione</option><option>Não</option><option>Sim, oferta recebida</option><option>Em processo de entrevista</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnStudyOffer">Possui admissão/oferta de estudo?</label><select id="rgOnStudyOffer"><option value="">Selecione</option><option>Não</option><option>Sim</option><option>Em candidatura</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="11" hidden>
+     <div class="rg-onboarding-review" id="rgOnboardingReview">
+      <h3>Revise suas informações</h3>
+      <p>O resumo é gerado a partir dos campos preenchidos no onboarding e no perfil existente.</p>
+      <div id="rgOnboardingReviewGrid"></div>
+     </div>
+     <div class="rg-onboarding-final-note"><b>Antes de concluir</b><p>A completude do cadastro não representa elegibilidade legal, aprovação ou garantia de visto. As rotas devem ser verificadas nas fontes oficiais para sua situação e para cada dependente.</p></div>
+    </div>
+   </div>
+   <footer class="rg-onboarding-footer">
+    <button id="rgOnboardingPrevious" type="button" class="secondary">← Etapa anterior</button>
+    <div class="rg-onboarding-save"><b>✓ Progresso salvo automaticamente</b><small id="rgOnboardingSaveTime">As alterações são salvas no perfil desta conta.</small></div>
+    <button id="rgOnboardingNext" type="button">Próxima etapa →</button>
+   </footer>
+  </div>
+ </div>
+</section>
+
+<section id="diagnostico">
  <div class="card rg-diagnostic-hero">
   <span class="rg-eyebrow">AVALIAÇÃO TRANSPARENTE · SEM NOTA MIGRATÓRIA INVENTADA</span>
   <h2>Seu diagnóstico e preparação</h2>
@@ -2904,7 +3012,7 @@ const userStorage={
  removeItem(k){if(authUser)localStorage.removeItem("rg-user-"+authUser.id+":"+k)}
 };
 const tabs=[
- ["painel","Dashboard"],["diagnostico","Meu diagnóstico"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Planejamento financeiro"],["simulador","Simulador de custos"],["dividas","Dívidas"],["timeline","Minha rota e cronograma"],["jornada","Progresso"],
+ ["painel","Dashboard"],["onboarding","Onboarding"],["diagnostico","Meu diagnóstico"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Planejamento financeiro"],["simulador","Simulador de custos"],["dividas","Dívidas"],["timeline","Minha rota e cronograma"],["jornada","Progresso"],
  ["documentos","Documentos e validade"],["paises","Explorar países"],["compararPaises","Comparar países"],["paisDetalhe","Detalhes do país"],["atlasglobal","Atlas global"],["cidades","Comparar cidades"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Idiomas e capacitação"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Trabalho e oportunidades"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
  ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família e dependentes"],["atendimento","Apoio, bolsas e benefícios"],["sites","Links oficiais"],["updates","Notificações e alertas"],["configuracoes","Configurações e privacidade"],["backup","Backup"]
 ];
@@ -2922,9 +3030,9 @@ const navBrand=document.createElement("div");
 navBrand.className="rg-nav-brand";
 navBrand.innerHTML='<img src="/assets/rota-global-icon.svg" alt=""><span><b>Rota Global</b><small>Oportunidades sem fronteiras</small></span>';
 nav.appendChild(navBrand);
-const navGroups={painel:"Principal",diagnostico:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",simulador:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",compararPaises:"Explorar",paisDetalhe:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",configuracoes:"Sistema",backup:"Sistema"};
-const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",diagnostico:"Confira a completude das informações do perfil e identifique os próximos dados a preencher.",simulador:"Organize custos conhecidos da rota, da viagem e da instalação usando valores informados por você.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Descubra destinos e consulte os dossiês migratórios disponíveis.",compararPaises:"Compare os dossiês existentes sem inventar dados ausentes.",paisDetalhe:"Consulte rotas, família, pontos de atenção e fontes do destino selecionado.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",configuracoes:"Gerencie conta, segurança, privacidade, dados, preferências e suporte.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
-const navIcons={painel:"⌂",diagnostico:"▥",simulador:"▦",perfil:"◉",paises:"◎",compararPaises:"⇄",paisDetalhe:"◎",atlasglobal:"◎",cidades:"▦",financas:"▤",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"A",atendimento:"✚",updates:"♢",configuracoes:"⚙",backup:"☁",jornada:"✓",empregos:"↗",radar:"⌕"};
+const navGroups={painel:"Principal",onboarding:"Principal",diagnostico:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",simulador:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",compararPaises:"Explorar",paisDetalhe:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",configuracoes:"Sistema",backup:"Sistema"};
+const subtitles={onboarding:"Conheça os passos iniciais e salve suas informações no perfil atual.",cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",diagnostico:"Confira a completude das informações do perfil e identifique os próximos dados a preencher.",simulador:"Organize custos conhecidos da rota, da viagem e da instalação usando valores informados por você.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Descubra destinos e consulte os dossiês migratórios disponíveis.",compararPaises:"Compare os dossiês existentes sem inventar dados ausentes.",paisDetalhe:"Consulte rotas, família, pontos de atenção e fontes do destino selecionado.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",configuracoes:"Gerencie conta, segurança, privacidade, dados, preferências e suporte.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
+const navIcons={painel:"⌂",onboarding:"☷",diagnostico:"▥",simulador:"▦",perfil:"◉",paises:"◎",compararPaises:"⇄",paisDetalhe:"◎",atlasglobal:"◎",cidades:"▦",financas:"▤",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"A",atendimento:"✚",updates:"♢",configuracoes:"⚙",backup:"☁",jornada:"✓",empregos:"↗",radar:"⌕"};
 let lastGroup="";tabs.forEach((t,i)=>{let g=navGroups[t[0]]||"Outros";if(g!==lastGroup){let h=document.createElement("div");h.className="nav-group";h.textContent=g;nav.appendChild(h);lastGroup=g}let b=document.createElement("button");b.innerHTML='<span class="rg-nav-icon" aria-hidden="true">'+(navIcons[t[0]]||"•")+'</span><span class="rg-nav-label">'+t[1]+'</span>';b.dataset.tab=t[0];b.className=i===0?"active":"";b.onclick=()=>openTab(t[0],b);nav.appendChild(b)});
 const navFooter=document.createElement("div");
 navFooter.className="rg-nav-promo";
