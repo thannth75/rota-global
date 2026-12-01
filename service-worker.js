@@ -1,11 +1,11 @@
-const CACHE_NAME = "rota-global-shell-v4";
+const CACHE_NAME = "rota-global-shell-v5";
 const APP_SHELL = [
   "/",
   "/index.html",
   "/familias.html",
   "/assets/rota-global-reference.css?v=3",
   "/assets/rota-global-screen-layouts.css?v=1",
-  "/assets/rota-global-screen-layouts.js?v=1",
+  "/assets/rota-global-screen-layouts.js?v=2",\n  "/assets/rota-global-live-modules.js?v=1",
   "/assets/rota-global-icon.svg",
   "/manifest.webmanifest"
 ];
