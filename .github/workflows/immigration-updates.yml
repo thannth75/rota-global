@@ -1,0 +1,41 @@
+name: Atualizações migratórias oficiais
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+  push:
+    branches: ["audit/rota-global-product-review"]
+    paths:
+      - "tools/collect-immigration-updates.py"
+      - ".github/workflows/immigration-updates.yml"
+permissions:
+  contents: write
+concurrency:
+  group: immigration-updates
+  cancel-in-progress: false
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: audit/rota-global-product-review
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Collect official government updates
+        run: python tools/collect-immigration-updates.py
+      - name: Commit updated official feed
+        run: |
+          if git diff --quiet -- data/immigration-updates.json; then
+            echo "No source changes."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/immigration-updates.json
+          git commit -m "chore(data): refresh official immigration updates"
+          git push origin HEAD:audit/rota-global-product-review
