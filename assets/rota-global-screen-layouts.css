@@ -483,3 +483,26 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 .rg-main-app .rg-settings-toggles input:focus-visible+i{outline:3px solid #9bbf69;outline-offset:3px}
 .rg-main-app .rg-settings-pref-saved{margin-top:10px;padding:9px 11px;border-radius:10px;background:#f3f7ed;color:#567052;font-size:10px;line-height:1.4}
 @media(max-width:700px){.rg-main-app #configuracoes>.rg-settings-grid>.rg-settings-notification-preferences{width:100%}}
+
+/* Dashboard home — values from the active profile */
+.rg-main-app #painel>.rg-dashboard-greeting{grid-column:1/-1;order:-2;display:flex;justify-content:space-between;align-items:center;gap:18px;padding:5px 1px 8px}
+.rg-main-app .rg-dashboard-greeting h2{margin:3px 0 4px!important;font-size:clamp(23px,2.2vw,31px)!important;letter-spacing:-.04em!important;color:#113b27!important}
+.rg-main-app .rg-dashboard-greeting p{margin:0;font-size:13px;color:#637067;max-width:650px}
+.rg-main-app .rg-dashboard-chips{display:flex;align-items:center;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.rg-main-app .rg-dashboard-chips>span{display:inline-flex;padding:9px 12px;border:1px solid #e2e7dc;border-radius:999px;background:#fff;color:#34513b;font-size:11px;font-weight:750;white-space:nowrap}
+.rg-main-app #painel>.rg-focus{order:-1}
+.rg-main-app #painel>.rg-focus .rg-dashboard-date-note{margin-top:15px;padding:9px 12px;border-radius:10px;background:#ffffff18;border:1px solid #ffffff28;color:#edf5ec;font-size:11px}
+.rg-main-app #painel>.rg-dashboard-next-actions{grid-column:span 7;margin:0!important;border-radius:16px!important}
+.rg-main-app .rg-dashboard-next-actions-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px;font-size:15px;font-weight:850;color:#193c27}
+.rg-main-app .rg-dashboard-next-actions-head span{font-size:10px;color:#637067;background:#eff4e8;padding:6px 9px;border-radius:999px}
+.rg-main-app .rg-dashboard-task-row{display:grid;grid-template-columns:27px minmax(0,1fr) auto;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #edf0e9}
+.rg-main-app .rg-dashboard-task-row:last-of-type{border-bottom:0}
+.rg-main-app .rg-dashboard-task-number{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#e8f1dc;color:#16552a;font-size:11px;font-weight:900}
+.rg-main-app .rg-dashboard-task-content{display:flex;flex-direction:column;gap:3px;min-width:0}
+.rg-main-app .rg-dashboard-task-content b{font-size:12px;color:#2d4232;line-height:1.4}
+.rg-main-app .rg-dashboard-task-content small{font-size:10px;color:#829085}
+.rg-main-app .rg-dashboard-task-active,.rg-main-app .rg-dashboard-task-pending{font-size:9px;font-weight:850;padding:6px 8px;border-radius:999px;white-space:nowrap}
+.rg-main-app .rg-dashboard-task-active{background:#e2f1dc;color:#15552a}
+.rg-main-app .rg-dashboard-task-pending{background:#f1f2ee;color:#657168}
+@media(max-width:900px){.rg-main-app #painel>.rg-dashboard-next-actions{grid-column:1/-1}.rg-main-app .rg-dashboard-greeting{align-items:flex-start;flex-direction:column}.rg-main-app .rg-dashboard-chips{justify-content:flex-start}}
+@media(max-width:520px){.rg-main-app .rg-dashboard-chips{display:grid;grid-template-columns:1fr 1fr;width:100%}.rg-main-app .rg-dashboard-chips>span,.rg-main-app .rg-dashboard-chips>button{justify-content:center;text-align:center;font-size:10px;white-space:normal}}
