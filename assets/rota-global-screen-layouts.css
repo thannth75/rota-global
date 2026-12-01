@@ -1,0 +1,91 @@
+/* Rota Global — layouts de tela por módulo, alinhados às 18 referências */
+:root{--rg-forest:#063d25;--rg-deep:#052f20;--rg-leaf:#176b35;--rg-olive:#647f2f;--rg-lime:#dff2bd;--rg-paper:#f7f5ee;--rg-ink:#111a14;--rg-line:#e4e5dc}
+body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
+.rg-main-app .container{max-width:none!important;padding:18px 22px 36px!important}
+.rg-main-app .page-heading{margin:10px 0 14px!important;padding:0 2px;display:flex;flex-direction:column;gap:3px}
+.rg-main-app .page-heading h1{font-size:clamp(25px,2.1vw,34px)!important;letter-spacing:-.045em!important;color:#101a13!important;font-weight:850!important}
+.rg-main-app .page-heading p{font-size:15px!important;color:#49564d!important}
+.rg-screen-subnav{display:flex;gap:9px;overflow:auto;padding:3px 0 12px;margin:0 0 3px;scrollbar-width:none}
+.rg-screen-subnav::-webkit-scrollbar{display:none}
+.rg-screen-subnav button{white-space:nowrap;border:1px solid #e6e6df;background:#fff;color:#1b3927;border-radius:999px;padding:10px 17px;font-size:13px;font-weight:750;box-shadow:0 2px 4px #102b1710}
+.rg-screen-subnav button[aria-current=page]{background:#075a28;color:#fff;border-color:#075a28}
+.rg-main-app section.active-section{display:grid!important;grid-template-columns:repeat(12,minmax(0,1fr));gap:13px;align-items:stretch}
+.rg-main-app section.active-section>.card,.rg-main-app section.active-section>.grid,.rg-main-app section.active-section>.row,.rg-main-app section.active-section>.rg-work-hero,.rg-main-app section.active-section>.rg-work-grid{grid-column:span 12;min-width:0}
+.rg-main-app section.active-section>.card{margin:0!important;border:1px solid var(--rg-line)!important;border-radius:18px!important;background:linear-gradient(145deg,#fff 0%,#fdfcf8 100%)!important;box-shadow:0 2px 7px #2036280c,0 1px 2px #2036280b!important;padding:18px!important}
+.rg-main-app section.active-section .card .card{box-shadow:none!important;background:#fff!important}
+.rg-main-app section.active-section h2{font-size:18px!important;font-weight:820!important;letter-spacing:-.025em!important;color:#12271a!important}
+.rg-main-app section.active-section h3{font-size:15px!important;font-weight:780!important;color:#173a24!important}
+.rg-main-app section.active-section .muted{color:#667269!important}
+.rg-main-app section.active-section .kpi{color:#0d4826!important;font-size:clamp(24px,2vw,32px)!important}
+.rg-main-app section.active-section .notice{background:#f4f8ec!important;border-color:#e0ebd1!important;color:#203a28!important}
+.rg-main-app section.active-section .warn{background:#fff7e5!important;border-color:#f0dfb3!important}
+.rg-main-app section.active-section .progress{background:#e5e7e3!important;border-radius:999px!important;height:11px!important;overflow:hidden}
+.rg-main-app section.active-section .progress span{background:linear-gradient(90deg,#79a93a,#0b5a29)!important;border-radius:999px!important}
+.rg-main-app section.active-section input,.rg-main-app section.active-section select,.rg-main-app section.active-section textarea{border:1px solid #d9ded7!important;border-radius:10px!important;background:#fff!important;min-height:42px;padding:9px 12px}
+.rg-main-app section.active-section button,.rg-main-app section.active-section .btn{border-radius:999px!important}
+.rg-main-app section.active-section button.secondary{background:#fff!important;color:#174327!important;border:1px solid #8aa27f!important}
+.rg-main-app #painel>.rg-focus{grid-column:1/-1;order:-1;background:linear-gradient(110deg,#073b27 0%,#0b4b2b 44%,#477a2c 100%)!important;color:#fff!important;min-height:190px;display:flex;flex-direction:column;justify-content:center;padding:26px 30px!important}
+.rg-main-app #painel>.rg-focus h2,.rg-main-app #painel>.rg-focus p,.rg-main-app #painel>.rg-focus .rg-eyebrow{color:#fff!important}
+.rg-main-app #painel>.rg-focus .badge{background:#dff2bd!important;color:#173e21!important}
+.rg-main-app #painel>.grid.cards:first-of-type{grid-column:1/-1;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.rg-main-app #painel>.grid.cards:first-of-type>.card{margin:0!important;border-radius:16px!important}
+.rg-main-app #painel>.card:not(.rg-focus){grid-column:span 7}
+.rg-main-app #painel>.grid.cards:last-of-type{grid-column:span 5;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rg-main-app #painel>.grid.cards:last-of-type>.card{margin:0!important}
+.rg-main-app #paises>.card:first-child{grid-column:span 12}
+.rg-main-app #paises .rg-country-search{max-width:100%;display:grid;grid-template-columns:minmax(220px,1fr) auto;gap:8px 14px;align-items:end}
+.rg-main-app #paises #rgCountryDirectory{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin-top:14px}
+.rg-main-app #paises #rgCountryDirectory .country-card{border:1px solid #e4e7df!important;border-radius:16px!important;padding:17px!important;background:#fff!important}
+.rg-main-app #compararPaises>.card{grid-column:1/-1}
+.rg-main-app #compararPaises #rgCountryCompareResults{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.rg-main-app #cidades>.card{grid-column:1/-1}
+.rg-main-app #financas>.card:nth-child(1){grid-column:span 12}
+.rg-main-app #financas>.card:nth-child(n+2){grid-column:span 6}
+.rg-main-app #timeline>.card{grid-column:span 12}
+.rg-main-app #documentos>.card{grid-column:span 12}
+.rg-main-app #centraltrabalho>.rg-work-hero{grid-column:1/-1;background:linear-gradient(110deg,#073b27,#174d2b)!important;color:#fff!important}
+.rg-main-app #centraltrabalho>.rg-work-hero h2,.rg-main-app #centraltrabalho>.rg-work-hero p{color:#fff!important}
+.rg-main-app #centraltrabalho>.rg-work-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.rg-main-app #centraltrabalho>.rg-work-grid>.card{margin:0!important}
+.rg-main-app #familia>.card{grid-column:span 6}
+.rg-main-app #familia>.group-panel{grid-column:1/-1}
+.rg-main-app #ingles>.card{grid-column:span 6}
+.rg-main-app #atendimento>.card{grid-column:span 6}
+.rg-main-app #updates>.card{grid-column:span 12}
+.rg-main-app #updates #rgUpdateKpis{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rg-main-app #updates #rgSourceStatus{grid-template-columns:repeat(4,minmax(0,1fr))}
+.rg-main-app #backup>.card{grid-column:span 6}
+.rg-main-app #perfil>.card,.rg-main-app #perfil>.profilebar{grid-column:1/-1}
+.rg-main-app #seguranca>.card{grid-column:span 6}
+.rg-main-app section.active-section>.grid.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.rg-main-app section.active-section>.grid.cards>.card{margin:0!important;min-width:0}
+.rg-main-app section.active-section>.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px}
+.rg-main-app section.active-section>.row>[class*=c]{min-width:0}
+@media(max-width:1150px){
+ .rg-main-app #painel>.grid.cards:first-of-type{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .rg-main-app #paises #rgCountryDirectory{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rg-main-app #updates #rgSourceStatus{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:780px){
+ .rg-main-app .container{padding:12px 12px 90px!important}
+ .rg-main-app .page-heading{margin:8px 0 10px!important}
+ .rg-main-app .page-heading h1{font-size:24px!important}
+ .rg-main-app section.active-section{display:flex!important;flex-direction:column;gap:11px}
+ .rg-main-app section.active-section>.card,.rg-main-app section.active-section>.grid,.rg-main-app section.active-section>.row{width:100%;grid-column:auto}
+ .rg-main-app section.active-section>.grid.cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rg-main-app #painel>.grid.cards:first-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rg-main-app #painel>.card:not(.rg-focus){width:100%}
+ .rg-main-app #painel>.grid.cards:last-of-type{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .rg-main-app #paises #rgCountryDirectory{grid-template-columns:1fr}
+ .rg-main-app #compararPaises #rgCountryCompareResults{grid-template-columns:1fr!important}
+ .rg-main-app #centraltrabalho>.rg-work-grid{grid-template-columns:1fr}
+ .rg-main-app #familia>.card,.rg-main-app #ingles>.card,.rg-main-app #atendimento>.card,.rg-main-app #backup>.card,.rg-main-app #seguranca>.card{width:100%}
+ .rg-main-app #updates #rgUpdateKpis,.rg-main-app #updates #rgSourceStatus{grid-template-columns:1fr}
+ .rg-screen-subnav{margin-right:-12px;padding-right:12px}
+ .rg-main-app section.active-section>.row{display:flex;flex-direction:column}
+}
+@media(max-width:430px){
+ .rg-main-app section.active-section>.grid.cards,.rg-main-app #painel>.grid.cards:first-of-type,.rg-main-app #painel>.grid.cards:last-of-type{grid-template-columns:1fr}
+ .rg-main-app #painel>.rg-focus{padding:20px!important}
+ .rg-main-app section.active-section>.card{padding:14px!important}
+}
