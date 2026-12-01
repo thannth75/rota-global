@@ -199,3 +199,8 @@ a{color:#315c36}
 .rg-family-app .card{background:#fff!important;border:1px solid #E5E2D9!important;border-radius:16px!important;box-shadow:0 2px 12px rgba(36,53,45,.055)!important}
 .rg-family-app .top p{color:#E2E9DC!important}
 @media(max-width:650px){.rg-family-app nav.nav{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important}.rg-family-app nav.nav button{white-space:nowrap!important}}
+
+@media(max-width:980px){
+ .rg-main-app header:before{content:""!important;position:fixed!important;left:14px!important;top:11px!important;width:40px!important;height:40px!important;border-radius:50%!important;background:#24352D url("/assets/rota-global-icon.svg") center/contain no-repeat!important;box-shadow:none!important}
+}
+.rg-main-app .rg-notification-button i{display:none!important}
