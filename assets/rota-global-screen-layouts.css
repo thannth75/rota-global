@@ -176,3 +176,22 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
  .rg-main-app .rg-simulator-form{grid-template-columns:1fr}
  .rg-main-app #documentos #docs{grid-template-columns:1fr}
 }
+
+/* Due-date and expiry dashboards */
+.rg-main-app #updates>.rg-live-metrics,.rg-main-app #validades>.rg-live-metrics{grid-column:1/-1}
+.rg-main-app #updates>.rg-upcoming-deadlines{grid-column:1/-1}
+.rg-main-app .rg-upcoming-deadlines{padding:18px!important}
+.rg-main-app .rg-upcoming-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
+.rg-main-app .rg-upcoming-head h2{margin:0!important}
+.rg-main-app .rg-deadline-row{display:grid;grid-template-columns:112px minmax(0,1fr) auto;gap:14px;align-items:center;border-bottom:1px solid #edf0e9;padding:12px 3px}
+.rg-main-app .rg-deadline-row:last-child{border-bottom:0}
+.rg-main-app .rg-deadline-date{display:flex;flex-direction:column;gap:3px;border-radius:10px;background:#f4f8ec;padding:8px;text-align:center;color:#24402a}
+.rg-main-app .rg-deadline-date b{font-size:14px}
+.rg-main-app .rg-deadline-date small,.rg-main-app .rg-deadline-info small{font-size:10px;color:#788379}
+.rg-main-app .rg-deadline-info{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rg-main-app .rg-deadline-info strong{font-size:13px;overflow-wrap:anywhere}
+.rg-main-app .rg-deadline-critical,.rg-main-app .rg-deadline-warning,.rg-main-app .rg-deadline-ok{border-radius:999px;padding:7px 11px;font-size:11px;font-weight:800;white-space:nowrap}
+.rg-main-app .rg-deadline-critical{background:#fee7e5;color:#a52a22}
+.rg-main-app .rg-deadline-warning{background:#fff2d6;color:#875700}
+.rg-main-app .rg-deadline-ok{background:#e6f3dc;color:#20552a}
+@media(max-width:520px){.rg-main-app .rg-deadline-row{grid-template-columns:80px minmax(0,1fr);gap:9px}.rg-main-app .rg-deadline-row>span{grid-column:2;justify-self:start}.rg-main-app .rg-upcoming-head{align-items:flex-start;flex-direction:column}}
