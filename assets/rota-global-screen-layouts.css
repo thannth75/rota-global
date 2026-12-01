@@ -250,3 +250,97 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 .rg-main-app .rg-country-detail-link{margin-top:12px;width:100%;background:#edf5e0!important;color:#174d2b!important;border:1px solid #d5e5c4!important;font-size:12px!important}
 @media(max-width:900px){.rg-main-app .rg-country-overview-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:650px){.rg-main-app .rg-country-detail-hero-main{grid-template-columns:1fr}.rg-main-app .rg-country-overview-grid{grid-template-columns:1fr}.rg-main-app .rg-country-source-list{grid-template-columns:1fr}.rg-main-app .rg-country-detail-actions{justify-content:flex-start}}
+
+/* Onboarding — full-screen 12-step reference layout */
+.rg-main-app.rg-onboarding-active{background:#f7f4ed!important;overflow-x:hidden}
+.rg-main-app.rg-onboarding-active>header,.rg-main-app.rg-onboarding-active #nav,.rg-main-app.rg-onboarding-active .profilebar,.rg-main-app.rg-onboarding-active #groupPanel,.rg-main-app.rg-onboarding-active .page-heading,.rg-main-app.rg-onboarding-active #rgScreenSubnav,.rg-main-app.rg-onboarding-active .mobile-bottom-bar,.rg-main-app.rg-onboarding-active #mobileMenu,.rg-main-app.rg-onboarding-active #mobileOverlay{display:none!important}
+.rg-main-app.rg-onboarding-active .container{max-width:none!important;width:100%!important;padding:0!important;margin:0!important}
+.rg-main-app.rg-onboarding-active #onboarding{display:block!important;margin:0;padding:0;min-height:100vh}
+.rg-main-app.rg-onboarding-active .rg-onboarding-layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:100vh;background:#f7f4ed}
+.rg-main-app.rg-onboarding-active .rg-onboarding-sidebar{background:linear-gradient(180deg,#073b29,#052d20);color:#fff;padding:26px 18px;display:flex;flex-direction:column;min-height:100vh}
+.rg-main-app.rg-onboarding-active .rg-onboarding-brand{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;margin:0 0 42px;padding:0 7px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-brand img{width:52px;height:52px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-brand b{display:block;font-size:24px;letter-spacing:-.04em}
+.rg-main-app.rg-onboarding-active .rg-onboarding-brand small{display:block;font-size:11px;color:#d5e0d5;margin-top:3px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-progress-block{display:grid;gap:12px;padding:0 8px 20px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-progress-block>b{font-size:14px;color:#fff}
+.rg-main-app.rg-onboarding-active .rg-onboarding-track{height:9px;background:#ffffff35;border-radius:999px;overflow:hidden}
+.rg-main-app.rg-onboarding-active .rg-onboarding-track span{display:block;width:8%;height:100%;background:#bedc49;border-radius:999px;transition:width .18s ease}
+.rg-main-app.rg-onboarding-active #rgOnboardingProgressText{font-size:12px;color:#dce7d9}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-nav{display:grid;gap:5px;background:transparent!important;border:0!important;padding:0!important;overflow:visible!important}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-link{width:100%;display:flex;align-items:center;gap:12px;text-align:left;background:transparent!important;color:#ecf2e9!important;border:1px solid transparent!important;border-radius:11px!important;padding:9px 10px!important;font-size:13px!important;font-weight:650!important;transform:none!important;box-shadow:none!important}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-link:hover{background:#ffffff12!important;transform:none!important}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-link.active{background:#e1edb5!important;color:#193b24!important;border-color:#c9dc8e!important;box-shadow:none!important}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-index{width:27px;height:27px;display:grid;place-items:center;border:2px solid currentColor;border-radius:50%;font-size:12px;flex:0 0 27px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-link.complete .rg-onboarding-step-index{background:#6e9b35;border-color:#6e9b35;color:#fff}
+.rg-main-app.rg-onboarding-active .rg-onboarding-sidebar-foot{margin-top:auto;padding:15px 11px;border:1px solid #ffffff28;background:#ffffff0a;border-radius:12px;display:grid;gap:6px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-sidebar-foot b{font-size:12px;color:#dce9b7}
+.rg-main-app.rg-onboarding-active .rg-onboarding-sidebar-foot span{font-size:11px;line-height:1.5;color:#d7e1d8}
+.rg-main-app.rg-onboarding-active .rg-onboarding-main{min-width:0;padding:26px clamp(20px,4vw,64px) 30px;display:flex;flex-direction:column;gap:20px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-main>.rg-onboarding-header{position:static;display:flex;justify-content:space-between;align-items:flex-start;gap:18px;background:transparent!important;color:#15231b!important;padding:0!important;border:0!important;box-shadow:none!important;backdrop-filter:none}
+.rg-main-app.rg-onboarding-active .rg-onboarding-header h1{margin:4px 0 6px;font-size:clamp(24px,2vw,32px);font-weight:850;letter-spacing:-.04em;color:#14251a}
+.rg-main-app.rg-onboarding-active .rg-onboarding-header p{margin:0;color:#617065;font-size:13px;line-height:1.5;max-width:660px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-hero{min-height:210px;border-radius:20px;padding:28px 34px;color:#fff;background:linear-gradient(110deg,#06392a 0%,#0c523a 58%,#325b3e 100%);display:flex;align-items:center;overflow:hidden;position:relative;isolation:isolate}
+.rg-main-app.rg-onboarding-active .rg-onboarding-hero:after{content:"";position:absolute;inset:0 0 0 58%;z-index:-1;background:radial-gradient(ellipse at 65% 25%,#8ba9a1 0%,transparent 38%),linear-gradient(150deg,transparent 28%,#9aaf82 29%,#dae1cc 31%,transparent 48%),linear-gradient(25deg,#143a30 0%,#32654a 48%,#97b7ad 49%,#e4e7dc 60%,transparent 61%);opacity:.65}
+.rg-main-app.rg-onboarding-active .rg-onboarding-hero>div{max-width:650px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-hero h2{font-size:clamp(26px,2.7vw,40px)!important;line-height:1.05;color:#fff!important;margin:0 0 10px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-hero p{font-size:16px;color:#eef4ef;max-width:550px;line-height:1.5;margin:0}
+.rg-main-app.rg-onboarding-active .rg-onboarding-privacy{display:inline-flex;margin-top:16px;background:#ffffff22;border:1px solid #ffffff20;border-radius:11px;padding:10px 13px;color:#f2f6f0;font-size:12px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-heading{display:flex;align-items:center;gap:12px;padding:0 2px}
+.rg-main-app.rg-onboarding-active #rgOnboardingStepNumber{font-size:30px;font-weight:900;color:#0a4c30}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-heading h2{font-size:22px;margin:0 0 4px!important;color:#123c2a!important}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step-heading p{margin:0;color:#67766b;font-size:13px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-form-area{background:#fff;border:1px solid #e6e5dc;border-radius:18px;padding:18px 20px;box-shadow:0 4px 15px #1c30200a;min-height:240px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step[hidden]{display:none!important}
+.rg-main-app.rg-onboarding-active .rg-onboarding-step{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.rg-main-app.rg-onboarding-active .rg-onboarding-field-wide{grid-column:1/-1}
+.rg-main-app.rg-onboarding-active .rg-onboarding-field label{font-size:13px;font-weight:750;color:#17251b}
+.rg-main-app.rg-onboarding-active .rg-onboarding-field input,.rg-main-app.rg-onboarding-active .rg-onboarding-field select,.rg-main-app.rg-onboarding-active .rg-onboarding-field textarea{width:100%;border:1px solid #d9ddd5!important;background:#fff!important;border-radius:11px!important;padding:11px 13px!important;min-height:46px!important;font-size:14px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-info-card{grid-column:1/-1;display:flex;gap:15px;padding:16px;border-radius:13px;background:#f4f8ec;border:1px solid #e1e9d8}
+.rg-main-app.rg-onboarding-active .rg-onboarding-info-card>span{font-size:30px;color:#1c5b30}
+.rg-main-app.rg-onboarding-active .rg-onboarding-info-card p{font-size:13px;line-height:1.5;color:#58675b}
+.rg-main-app.rg-onboarding-active .rg-onboarding-info-card strong{display:block;font-size:13px;color:#1e4d2b;margin:8px 0}
+.rg-main-app.rg-onboarding-active .rg-onboarding-review{grid-column:1/-1}
+.rg-main-app.rg-onboarding-active .rg-onboarding-review h3{margin:0 0 6px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-review>p{font-size:12px;color:#657267}
+.rg-main-app.rg-onboarding-active #rgOnboardingReviewGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-review-item{border:1px solid #e4e8df;border-radius:11px;padding:11px;min-width:0}
+.rg-main-app.rg-onboarding-active .rg-onboarding-review-item small{display:block;color:#788478;font-size:10px;margin-bottom:6px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-review-item b{display:block;color:#24382a;font-size:12px;overflow-wrap:anywhere}
+.rg-main-app.rg-onboarding-active .rg-onboarding-final-note{grid-column:1/-1;background:#fff6e4;border:1px solid #f0e0b9;border-radius:12px;padding:12px 14px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-final-note p{font-size:12px;color:#665535;margin:6px 0 0}
+.rg-main-app.rg-onboarding-active .rg-onboarding-footer{margin-top:auto;padding-top:16px;border-top:1px solid #e4e4dc;display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:14px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-footer>button{min-height:46px;padding:10px 16px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-footer>button:disabled{opacity:.4;cursor:not-allowed}
+.rg-main-app.rg-onboarding-active .rg-onboarding-save{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:#315c32;font-size:12px}
+.rg-main-app.rg-onboarding-active .rg-onboarding-save small{color:#829086;font-size:10px}
+@media(max-width:950px){
+ .rg-main-app.rg-onboarding-active .rg-onboarding-layout{grid-template-columns:230px minmax(0,1fr)}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-sidebar{padding:19px 12px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-brand b{font-size:20px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-main{padding:22px 22px 25px}
+ .rg-main-app.rg-onboarding-active #rgOnboardingReviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:720px){
+ .rg-main-app.rg-onboarding-active .rg-onboarding-layout{grid-template-columns:1fr}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-sidebar{min-height:unset;padding:13px 14px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-brand{margin:0 0 12px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-brand img{width:39px;height:39px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-progress-block{gap:6px;padding:0 3px 10px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-step-nav{display:flex;overflow:auto!important;gap:6px;padding-bottom:5px!important}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-step-link{flex:0 0 190px;white-space:nowrap}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-sidebar-foot{display:none}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-main{padding:17px 14px 22px;gap:14px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-hero{min-height:170px;padding:20px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-hero:after{inset:0 0 0 55%}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-step{grid-template-columns:1fr}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-footer{grid-template-columns:1fr 1fr}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-save{grid-column:1/-1;grid-row:1}
+ .rg-main-app.rg-onboarding-active #rgOnboardingReviewGrid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:420px){
+ .rg-main-app.rg-onboarding-active #rgOnboardingReviewGrid{grid-template-columns:1fr}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-footer{gap:8px}
+ .rg-main-app.rg-onboarding-active .rg-onboarding-footer>button{font-size:12px}
+}
