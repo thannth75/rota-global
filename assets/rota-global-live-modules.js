@@ -187,7 +187,8 @@
   else $("#rgSimulatorPerPerson")?.remove();
  }
  function refreshAll(){renderDocuments();renderJourney();renderFinance();renderCities();renderFamily();renderLanguage();renderWork();renderRoadmap();renderAlerts();renderValiditiesMetrics();renderDiagnostic();renderSimulator();}
- document.addEventListener("input",e=>{if(e.target.matches("input,select,textarea"))refreshAll();});\n window.addEventListener("rgFamilyRosterUpdated",renderFamily);
+ document.addEventListener("input",e=>{if(e.target.matches("input,select,textarea"))refreshAll();});
+ window.addEventListener("rgFamilyRosterUpdated",renderFamily);
  document.addEventListener("change",e=>{if(e.target.matches("input,select,textarea,[data-doc],[data-step]"))refreshAll();});
  const originalLoad=window.loadProfile;
  if(typeof originalLoad==="function"&&!originalLoad.__rgMetricsWrapped){const wrapped=function(...args){const out=originalLoad.apply(this,args);refreshAll();return out;};wrapped.__rgMetricsWrapped=true;window.loadProfile=wrapped;}
