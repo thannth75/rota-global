@@ -3,6 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24352d">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/rota-global-icon.svg" type="image/svg+xml">
 <title>Rota Global 2028 — Espaço pessoal e familiar</title>
 <style>
 :root{
@@ -823,28 +826,59 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
 @media(max-width:620px){.rg-country-path-grid,.rg-weekly-flow,.rg-decision-grid{grid-template-columns:1fr}.rg-country-top h2{font-size:18px}}
 
 </style>
+  <link rel="stylesheet" href="./assets/rota-global-reference.css?v=3">
+<link rel="stylesheet" href="./assets/rota-global-screen-layouts.css?v=10">
 </head>
-<body>
-<div id="authGate" class="auth-gate">
- <div class="auth-card">
-  <div class="auth-brand"><span class="auth-brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none"><path d="M6 22.5 13.2 8l5.1 10.1L26 6" stroke="white" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6" cy="22.5" r="2.3" fill="white"/><circle cx="26" cy="6" r="2.3" fill="white"/><path d="M18.5 23.5h7" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg></span><span>ROTA <span>GLOBAL</span></span></div>
-  <p class="auth-kicker">PLANEJAMENTO INTERNACIONAL MULTIUSUÁRIO</p>
-  <h1 id="authTitle">Entre na sua conta</h1>
-  <p class="auth-copy">Cada adulto acessa com seu próprio e-mail. Seus dados pessoais e financeiros ficam separados dos outros usuários.</p>
-  <form id="authForm" onsubmit="submitAuth(event)">
-   <label for="authEmail">E-mail</label><input id="authEmail" type="email" autocomplete="email" required placeholder="voce@email.com">
-   <label for="authPassword">Senha</label><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Mínimo de 8 caracteres">
-   <button id="authSubmit" type="submit">Entrar</button>
-  </form>
-  <div class="auth-actions"><button class="link-button" type="button" onclick="setAuthMode('signup')">Criar minha conta</button><button class="link-button" type="button" onclick="setAuthMode('login')">Já tenho conta</button><button class="link-button" type="button" onclick="resetPassword()">Esqueci minha senha</button></div>
-  <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
-  <button id="resendConfirmation" class="link-button" type="button" style="display:none" onclick="resendConfirmation()">Reenviar e-mail de confirmação</button>
-  <small>Não compartilhe sua senha. Convide outros adultos pelo espaço familiar depois de entrar.</small>
- </div>
+<body class="rg-main-app">
+<div id="authGate" class="auth-gate rg-auth-reference">
+ <section class="rg-auth-visual" aria-label="Rota Global">
+  <div class="rg-auth-brand">
+   <svg viewBox="0 0 64 64" role="img" aria-label="Rota Global"><circle cx="32" cy="32" r="25" fill="none" stroke="#d5df4a" stroke-width="3"/><ellipse cx="32" cy="32" rx="11" ry="25" fill="none" stroke="#d5df4a" stroke-width="2"/><path d="M8 32h48M14 18c10 7 26 7 36 0M14 46c10-7 26-7 36 0" fill="none" stroke="#d5df4a" stroke-width="2"/><path d="m12 48 40-32" stroke="#d5df4a" stroke-width="3" stroke-linecap="round"/></svg>
+   <span><strong>Rota Global</strong><small>Oportunidades sem fronteiras</small></span>
+  </div>
+  <div class="rg-auth-landscape" aria-hidden="true">
+   <svg viewBox="0 0 900 760" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="rgSky" x2="0" y2="1"><stop stop-color="#1b5267"/><stop offset=".55" stop-color="#77a8b0"/><stop offset="1" stop-color="#d6e0d1"/></linearGradient><linearGradient id="rgLake" x2="0" y2="1"><stop stop-color="#3e9b9c"/><stop offset="1" stop-color="#0a3e43"/></linearGradient><linearGradient id="rgMountain" x2="0" y2="1"><stop stop-color="#e6ece4"/><stop offset=".3" stop-color="#597c75"/><stop offset="1" stop-color="#173c34"/></linearGradient></defs>
+    <rect width="900" height="760" fill="url(#rgSky)"/>
+    <circle cx="690" cy="130" r="70" fill="#f5dfaa" opacity=".6"/>
+    <path d="M0 420 170 180 270 315 410 90 580 320 710 170 900 400v360H0Z" fill="url(#rgMountain)"/>
+    <path d="m115 260 55-80 48 67-31-15-19 20-19-7Zm230-75 65-95 77 128-43-24-32 27-28-20Zm300 67 65-82 64 92-40-22-24 20-24-15Z" fill="#f4f4e9" opacity=".9"/>
+    <path d="M0 430q190-45 360 0t540-5v335H0Z" fill="url(#rgLake)"/>
+    <path d="M0 500q170-35 350 0t550 0M0 575q170-30 350 0t550 0M0 655q170-25 350 0t550 0" stroke="#9bd0c4" stroke-width="4" opacity=".4" fill="none"/>
+    <path d="M0 415q90-70 170 0l-50 345H0Zm900-25q-110-65-190 20l45 350h145Z" fill="#153f31"/>
+    <g fill="#0c342a"><path d="m65 420 35-140 35 140Zm-25 80 35-170 35 170Zm670-70 35-155 35 155Zm60 60 35-190 35 190Z"/></g>
+   </svg>
+  </div>
+  <div class="rg-auth-message">
+   <h2>Planeje, organize e conquiste sua mudança internacional</h2>
+   <p>A plataforma completa para você e sua família planejarem a imigração de forma segura, realista e personalizada.</p>
+   <ul><li><span>✈</span>Rotas migratórias</li><li><span>▥</span>Planejamento financeiro</li><li><span>♧</span>Família e dependentes</li><li><span>▣</span>Trabalho e oportunidades</li><li><span>▤</span>Idiomas e capacitação</li><li><span>✓</span>Cronograma passo a passo</li></ul>
+  </div>
+ </section>
+ <section class="rg-auth-panel">
+  <div class="rg-auth-language">◎ <span>Idioma</span>⌄</div>
+  <div class="auth-card rg-auth-card">
+   <h1 id="authTitle">Acesse sua conta</h1>
+   <p class="auth-copy">Continue seu planejamento global.</p>
+   <form id="authForm" onsubmit="submitAuth(event)">
+    <label class="sr-only" for="authEmail">E-mail</label><div class="rg-auth-input"><span aria-hidden="true">✉</span><input id="authEmail" type="email" autocomplete="email" required placeholder="E-mail"></div>
+    <label class="sr-only" for="authPassword">Senha</label><div class="rg-auth-input"><span aria-hidden="true">♙</span><input id="authPassword" type="password" autocomplete="current-password" minlength="8" required placeholder="Senha"><button type="button" class="rg-password-toggle" aria-label="Mostrar senha" onclick="const p=document.getElementById('authPassword');p.type=p.type==='password'?'text':'password';this.setAttribute('aria-label',p.type==='password'?'Mostrar senha':'Ocultar senha')">◉</button></div>
+    <div class="rg-auth-form-meta"><label><input type="checkbox" id="authRemember"> Lembrar de mim</label><button class="link-button" type="button" onclick="resetPassword()">Esqueci minha senha</button></div>
+    <button id="authSubmit" class="rg-auth-submit" type="submit">Entrar <span>→</span></button>
+   </form>
+   <div class="auth-actions"><span>Ainda não tem uma conta?</span><button class="link-button" type="button" onclick="setAuthMode('signup')">Cadastre-se gratuitamente</button></div>
+   <p id="authMessage" class="auth-message" role="status" aria-live="polite"></p>
+   <button id="resendConfirmation" class="link-button" type="button" style="display:none" onclick="resendConfirmation()">Reenviar e-mail de confirmação</button>
+   <small>Não compartilhe sua senha. Convide outros adultos pelo espaço familiar depois de entrar.</small>
+  </div>
+  <div class="rg-auth-trust"><div><b>♢</b><span>Seus dados<br>protegidos (LGPD)</span></div><div><b>☁</b><span>Acesso em qualquer<br>dispositivo</span></div><div><b>♧</b><span>Planejamento<br>individual ou familiar</span></div></div>
+ </section>
 </div>
 <header>
  <div class="wrap">
-  <div><h1>Rota Global</h1><div class="sub">Seu plano organizado para construir uma nova vida no exterior</div></div>
+  <div class="rg-header-brand"><h1>Rota Global</h1><div class="sub">Oportunidades sem fronteiras</div></div>
+  <div class="rg-global-search"><label class="sr-only" for="rgGlobalSearch">Buscar no Rota Global</label><input id="rgGlobalSearch" type="search" placeholder="Buscar países, vistos, custos, oportunidades..." autocomplete="off"><div id="rgSearchResults" class="rg-search-results" hidden></div></div>
+  <button type="button" class="rg-notification-button" aria-label="Abrir atualizações e alertas" onclick="openTab('updates')"><svg aria-hidden="true" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9"/><path d="M10 21h4"/></svg><i id="rgNotificationDot"></i></button>
   <div class="account-actions"><span id="accountEmail"></span><button class="secondary" type="button" onclick="logoutUser()">Sair</button></div><div id="headerProfile" style="font-weight:800">Meu espaço</div>
  </div>
 </header>
@@ -874,9 +908,13 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
 </div>
 
   <nav id="nav" class="no-print"></nav>
- <div class="page-heading"><h1 id="pageTitle">Visão geral</h1><p id="pageSubtitle">Acompanhe sua preparação, finanças e próximos passos em um só lugar.</p></div>
+ <div class="page-heading"><h1 id="pageTitle">Dashboard</h1><p id="pageSubtitle">Seu planejamento internacional, financeiro e familiar em um só lugar.</p></div>
 
  <section id="painel" class="active-section">
+  <div class="rg-dashboard-greeting">
+   <div><span class="rg-eyebrow">SEU PLANEJAMENTO INTERNACIONAL</span><h2 id="rgDashboardGreeting">Olá!</h2><p>Organize sua preparação, acompanhe as etapas e transforme seu objetivo em um plano familiar verificável.</p></div>
+   <div class="rg-dashboard-chips"><span id="rgDashboardFamilyChip">Família ainda não cadastrada</span><span id="rgDashboardCountryChip">Destino a definir</span><button type="button" class="secondary" onclick="openTab('perfil')">✎ Editar perfil</button></div>
+  </div>
   <div class="grid cards">
    <div class="card"><div class="muted">Meta financeira</div><div class="kpi" id="kMeta">R$ 0</div></div>
    <div class="card"><div class="muted">Já guardado</div><div class="kpi" id="kGuardado">R$ 0</div></div>
@@ -895,17 +933,17 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
   </div>
   <div class="card rg-focus">
    <div class="rg-focus-top">
-    <div><span class="rg-eyebrow">PLANO FAMILIAR · EUA</span><h2>Meta de mudança definida no perfil</h2>
-    <p class="muted">Objetivo: embarcar somente com situação migratória regular, trabalho autorizado/garantido e reserva de instalação.</p></div>
-    <span class="badge green">Plano ativo</span>
+    <div><span class="rg-eyebrow">PLANO INTERNACIONAL · PERFIL ATUAL</span><h2 id="rgDashboardHeroTitle">Sua jornada internacional em planejamento.</h2>
+    <p class="muted">Este painel resume os dados cadastrados neste perfil. Requisitos, oportunidades e prazos precisam ser confirmados nas fontes oficiais da rota escolhida.</p></div>
+    <span class="badge green" id="rgDashboardState">Perfil em construção</span>
    </div>
    <div class="rg-mini-grid">
-    <div><span>Família</span><b>composição familiar cadastrada</b></div>
-    <div><span>Trabalho inicial</span><b>US$ 18–20/h</b></div>
-    <div><span>Foco</span><b>Logística · motorista · operações</b></div>
-    <div><span>Destino</span><b>Destino a definir por perfil</b></div>
+    <div><span>Família</span><b id="heroFamily">A preencher</b></div>
+    <div><span>Objetivo</span><b id="heroGoal">A definir</b></div>
+    <div><span>Profissão</span><b id="heroProfession">A definir</b></div>
+    <div><span>Destino</span><b id="heroCountry">A definir</b></div>
    </div>
-   <div class="warn"><b>Regra do projeto:</b> a data de 2028 é uma meta. Não vender os itens essenciais da casa nem comprar passagens até a autorização migratória e o emprego estarem documentalmente confirmados.</div>
+   <div class="rg-dashboard-date-note" id="rgDashboardTargetDate">Data-alvo ainda não informada.</div>
   </div>
   <div class="grid cards">
    <div class="card"><h3>Regularização atual</h3><div class="kpi" id="fund1">R$ 0</div><div class="muted">Dívidas, documentos locais e pendências.</div></div>
@@ -915,7 +953,135 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
   </div>
  </section>
 
- <section id="manual">
+ <section id="onboarding">
+ <div class="rg-onboarding-layout">
+  <aside class="rg-onboarding-sidebar">
+   <a class="rg-onboarding-brand" href="#" onclick="openTab('painel');return false" aria-label="Voltar ao Rota Global">
+    <img src="/assets/rota-global-icon.svg" alt=""><span><b>Rota Global</b><small>Oportunidades sem fronteiras</small></span>
+   </a>
+   <div class="rg-onboarding-progress-block">
+    <b>Seu progresso no onboarding</b>
+    <div class="rg-onboarding-track"><span id="rgOnboardingProgress"></span></div>
+    <span id="rgOnboardingProgressText">Etapa 1 de 12</span>
+   </div>
+   <nav id="rgOnboardingSteps" class="rg-onboarding-step-nav" aria-label="Etapas do onboarding"></nav>
+   <div class="rg-onboarding-sidebar-foot"><b>Seus dados são privados.</b><span>Preencha no seu ritmo. O progresso é salvo no perfil desta conta.</span></div>
+  </aside>
+  <div class="rg-onboarding-main">
+   <header class="rg-onboarding-header">
+    <div><span class="rg-eyebrow">CONFIGURAÇÃO INICIAL</span><h1>Onboarding e diagnóstico inicial</h1><p>Vamos conhecer seu perfil, sua realidade e seus objetivos para organizar seu plano de imigração.</p></div>
+    <button type="button" class="secondary" onclick="openTab('atendimento')">? Ajuda</button>
+   </header>
+   <div class="rg-onboarding-hero">
+    <div><h2>Vamos começar!</h2><p>Responda ao questionário no seu ritmo. Você pode salvar o progresso e continuar depois.</p><div class="rg-onboarding-privacy">ⓘ Suas informações são privadas e usadas para organizar seu plano personalizado.</div></div>
+    <div class="rg-onboarding-hero-art" aria-hidden="true"></div>
+   </div>
+   <div class="rg-onboarding-step-heading"><span id="rgOnboardingStepNumber">1.</span><div><h2 id="rgOnboardingStepTitle">Perfil pessoal</h2><p id="rgOnboardingStepDescription">Conte um pouco sobre você.</p></div></div>
+   <div class="rg-onboarding-form-area">
+    <div class="rg-onboarding-step" data-onboarding-step="0">
+     <div class="rg-onboarding-field"><label for="rgOnFullName">Nome completo *</label><input id="rgOnFullName" autocomplete="name" placeholder="Seu nome completo"></div>
+     <div class="rg-onboarding-field"><label for="rgOnBirthDate">Data de nascimento</label><input id="rgOnBirthDate" type="date"></div>
+     <div class="rg-onboarding-field"><label for="rgOnMaritalStatus">Estado civil</label><select id="rgOnMaritalStatus"><option value="">Selecione</option><option>Solteiro(a)</option><option>Casado(a)</option><option>União estável</option><option>Divorciado(a)</option><option>Viúvo(a)</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnCurrentCity">Cidade e estado onde mora</label><input id="rgOnCurrentCity" placeholder="Ex.: São Carlos, SP"></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="1" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnNationality">Qual é a sua nacionalidade? *</label><select id="rgOnNationality"><option value="">Selecione o país</option><option>Brasil</option><option>Portugal</option><option>Angola</option><option>Estados Unidos</option><option>Outro país</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnResidence">Em qual país reside atualmente? *</label><select id="rgOnResidence"><option value="">Selecione o país</option><option>Brasil</option><option>Portugal</option><option>Estados Unidos</option><option>Outro país</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnResidenceDuration">Há quanto tempo reside no país atual?</label><select id="rgOnResidenceDuration"><option value="">Selecione</option><option>Toda a minha vida</option><option>Menos de 1 ano</option><option>1 a 3 anos</option><option>4 a 10 anos</option><option>Mais de 10 anos</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnOtherNationality">Possui outra nacionalidade?</label><select id="rgOnOtherNationality"><option value="">Selecione</option><option>Não</option><option>Sim</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnOtherResidency">Possui visto ou residência em outro país?</label><select id="rgOnOtherResidency"><option value="">Selecione</option><option>Não</option><option>Sim</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnLivedAbroad">Já morou no exterior?</label><select id="rgOnLivedAbroad"><option value="">Selecione</option><option>Não</option><option>Sim</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="2" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnAdults">Quantos adultos fazem parte do plano? *</label><input id="rgOnAdults" type="number" min="1" step="1" placeholder="Número de adultos"></div>
+     <div class="rg-onboarding-field"><label for="rgOnChildren">Quantas crianças/dependentes?</label><input id="rgOnChildren" type="number" min="0" step="1" placeholder="Número de crianças"></div>
+     <div class="rg-onboarding-field rg-onboarding-field-wide"><label for="rgOnFamilyNotes">Composição e necessidades familiares</label><textarea id="rgOnFamilyNotes" rows="4" placeholder="Relação entre integrantes, idades, guarda/consentimento, escola, saúde e necessidades relevantes."></textarea></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="3" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnEducationLevel">Maior nível de escolaridade</label><select id="rgOnEducationLevel"><option value="">Selecione</option><option>Ensino fundamental</option><option>Ensino médio</option><option>Curso técnico</option><option>Graduação</option><option>Pós-graduação</option><option>Mestrado</option><option>Doutorado</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnEducationArea">Área de formação</label><input id="rgOnEducationArea" placeholder="Curso, área ou especialidade"></div>
+     <div class="rg-onboarding-field"><label for="rgOnDiploma">Possui diploma ou certificado?</label><select id="rgOnDiploma"><option value="">Selecione</option><option>Sim</option><option>Não</option><option>Em andamento</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnDiplomaRecognition">Já realizou equivalência/reconhecimento?</label><select id="rgOnDiplomaRecognition"><option value="">Selecione</option><option>Não</option><option>Sim</option><option>Não sei se será necessário</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="4" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnProfession">Profissão ou área de atuação *</label><input id="rgOnProfession" placeholder="Sua ocupação atual ou principal"></div>
+     <div class="rg-onboarding-field"><label for="rgOnExperience">Tempo de experiência</label><select id="rgOnExperience"><option value="">Selecione</option><option>Sem experiência formal</option><option>Menos de 1 ano</option><option>1 a 2 anos</option><option>3 a 5 anos</option><option>6 a 10 anos</option><option>Mais de 10 anos</option></select></div>
+     <div class="rg-onboarding-field rg-onboarding-field-wide"><label for="rgOnDuties">Principais atividades e responsabilidades</label><textarea id="rgOnDuties" rows="4" placeholder="Descreva tarefas realizadas, ferramentas, processos e responsabilidades comprováveis."></textarea></div>
+     <div class="rg-onboarding-field"><label for="rgOnLicense">Possui licença ou registro profissional?</label><select id="rgOnLicense"><option value="">Selecione</option><option>Não</option><option>Sim</option><option>Não se aplica</option><option>Não sei</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="5" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnLanguage">Nível atual de inglês</label><select id="rgOnLanguage"><option value="">Selecione</option><option>Zero / iniciante</option><option>Básico</option><option>Intermediário</option><option>Avançado</option><option>Fluente</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnOtherLanguages">Outros idiomas e níveis</label><input id="rgOnOtherLanguages" placeholder="Ex.: Francês A2, Espanhol B1"></div>
+     <div class="rg-onboarding-field"><label for="rgOnLanguageTest">Já realizou prova oficial de idioma?</label><select id="rgOnLanguageTest"><option value="">Selecione</option><option>Não</option><option>IELTS</option><option>CELPIP</option><option>TEF / TCF</option><option>Outra</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnLanguageScore">Resultado e data (se houver)</label><input id="rgOnLanguageScore" placeholder="Informe apenas se tiver resultado oficial"></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="6" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnIncome">Renda líquida mensal (moeda de origem)</label><input id="rgOnIncome" type="number" min="0" step="0.01" placeholder="Valor informado por você"></div>
+     <div class="rg-onboarding-field"><label for="rgOnPartnerIncome">Renda mensal do cônjuge/parceiro</label><input id="rgOnPartnerIncome" type="number" min="0" step="0.01" placeholder="Se aplicável"></div>
+     <div class="rg-onboarding-field"><label for="rgOnSavings">Reserva financeira atual</label><input id="rgOnSavings" type="number" min="0" step="0.01" placeholder="Valor disponível"></div>
+     <div class="rg-onboarding-field"><label for="rgOnBudget">Meta financeira do projeto</label><input id="rgOnBudget" type="number" min="0" step="0.01" placeholder="Meta planejada"></div>
+     <div class="rg-onboarding-field"><label for="rgOnFinanceCurrency">Moeda dos valores</label><select id="rgOnFinanceCurrency"><option>BRL</option><option>USD</option><option>CAD</option><option>EUR</option><option>AUD</option><option>NZD</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnFinancialNotes">Observações financeiras</label><input id="rgOnFinancialNotes" placeholder="Dívidas, reservas, custos conhecidos ou observações"></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="7" hidden>
+     <div class="rg-onboarding-info-card"><span>▧</span><div><b>Checklist documental</b><p>Os documentos não precisam estar todos prontos agora. Use o módulo próprio para marcar apenas o que já foi obtido e cadastrar datas reais de validade.</p><strong id="rgOnboardingDocsSummary">Carregando checklist…</strong><div><button type="button" class="secondary" onclick="openTab('documentos')">Abrir documentos e validade →</button></div></div></div>
+     <div class="rg-onboarding-field"><label for="rgOnDocumentsNotes">Documentos que já possui ou precisa providenciar</label><textarea id="rgOnDocumentsNotes" rows="4" placeholder="Passaportes, certidões, diplomas, histórico escolar, provas de experiência, traduções etc."></textarea></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="8" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnDestination">País de destino principal *</label><select id="rgOnDestination"><option value="">Selecione o país</option><option>Canadá</option><option>Estados Unidos</option><option>Portugal</option><option>Espanha</option><option>Austrália</option><option>Nova Zelândia</option><option>Irlanda</option><option>Alemanha</option><option>Outro</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnAlternativeCountries">Destinos alternativos</label><input id="rgOnAlternativeCountries" placeholder="Liste países que deseja estudar"></div>
+     <div class="rg-onboarding-field"><label for="rgOnDestinationPriority">O que mais importa na escolha?</label><select id="rgOnDestinationPriority"><option value="">Selecione</option><option>Residência permanente por trabalho</option><option>Menor custo total</option><option>Saída dentro da lei no menor prazo possível</option><option>Qualidade de vida familiar</option><option>Carreira e oportunidades</option><option>Estudo e capacitação</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="9" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnTargetDate">Data-alvo desejada</label><input id="rgOnTargetDate" type="date"></div>
+     <div class="rg-onboarding-field"><label for="rgOnTargetFlex">Flexibilidade de prazo</label><select id="rgOnTargetFlex"><option value="">Selecione</option><option>Flexível, depende da autorização</option><option>Até 6 meses</option><option>6 a 12 meses</option><option>1 a 2 anos</option><option>Mais de 2 anos</option></select></div>
+     <div class="rg-onboarding-field rg-onboarding-field-wide"><label for="rgOnObjectives">Objetivos principais da mudança</label><textarea id="rgOnObjectives" rows="4" placeholder="Trabalho, residência, segurança, estudo, renda, reunificação ou outros objetivos."></textarea></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="10" hidden>
+     <div class="rg-onboarding-field"><label for="rgOnMainGoal">Modalidade de imigração desejada *</label><select id="rgOnMainGoal"><option value="">Selecione</option><option>Residência permanente por trabalho</option><option>Trabalho com caminho à residência</option><option>Estudo com planejamento migratório</option><option>Reunificação familiar</option><option>Empreender / atividade independente</option><option>Ainda não sei — comparar opções</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnRouteKnowledge">Já conhece uma rota migratória específica?</label><select id="rgOnRouteKnowledge"><option value="">Selecione</option><option>Não</option><option>Sim, quero validar</option><option>Estou pesquisando</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnJobOffer">Possui oferta de emprego formal no destino?</label><select id="rgOnJobOffer"><option value="">Selecione</option><option>Não</option><option>Sim, oferta recebida</option><option>Em processo de entrevista</option></select></div>
+     <div class="rg-onboarding-field"><label for="rgOnStudyOffer">Possui admissão/oferta de estudo?</label><select id="rgOnStudyOffer"><option value="">Selecione</option><option>Não</option><option>Sim</option><option>Em candidatura</option></select></div>
+    </div>
+    <div class="rg-onboarding-step" data-onboarding-step="11" hidden>
+     <div class="rg-onboarding-review" id="rgOnboardingReview">
+      <h3>Revise suas informações</h3>
+      <p>O resumo é gerado a partir dos campos preenchidos no onboarding e no perfil existente.</p>
+      <div id="rgOnboardingReviewGrid"></div>
+     </div>
+     <div class="rg-onboarding-final-note"><b>Antes de concluir</b><p>A completude do cadastro não representa elegibilidade legal, aprovação ou garantia de visto. As rotas devem ser verificadas nas fontes oficiais para sua situação e para cada dependente.</p></div>
+    </div>
+   </div>
+   <footer class="rg-onboarding-footer">
+    <button id="rgOnboardingPrevious" type="button" class="secondary">← Etapa anterior</button>
+    <div class="rg-onboarding-save"><b>✓ Progresso salvo automaticamente</b><small id="rgOnboardingSaveTime">As alterações são salvas no perfil desta conta.</small></div>
+    <button id="rgOnboardingNext" type="button">Próxima etapa →</button>
+   </footer>
+  </div>
+ </div>
+</section>
+
+<section id="diagnostico">
+ <div class="card rg-diagnostic-hero">
+  <span class="rg-eyebrow">AVALIAÇÃO TRANSPARENTE · SEM NOTA MIGRATÓRIA INVENTADA</span>
+  <h2>Seu diagnóstico e preparação</h2>
+  <p>Veja quais informações já foram registradas no seu perfil e o que ainda falta preencher. Este painel mede a completude dos seus dados, não sua elegibilidade legal para um visto.</p>
+  <div class="rg-diagnostic-actions">
+   <button type="button" onclick="openTab('perfil')">Completar meu perfil →</button>
+   <button class="secondary" type="button" onclick="openTab('documentos')">Organizar documentos</button>
+  </div>
+ </div>
+ <div class="rg-diagnostic-grid" id="rgDiagnosticMetrics"></div>
+ <div class="card">
+  <h2>Itens que precisam de informação</h2>
+  <div id="rgDiagnosticChecklist" class="rg-diagnostic-checklist"></div>
+ </div>
+ <div class="card rg-diagnostic-footnote">
+  <b>Importante:</b> a completude do cadastro não representa aprovação, pontuação oficial, chance de visto ou parecer jurídico. Requisitos migratórios só podem ser avaliados depois de identificar uma rota e conferir suas regras oficiais atuais.
+ </div>
+</section>
+
+<section id="manual">
 <div class="card journey-hero"><span class="rg-eyebrow">LEIA PRIMEIRO</span><h2>Como usar o Rota Global</h2><p>Você não precisa navegar por tudo. O sistema tem uma ordem. Use esta página sempre que esquecer o que fazer.</p></div>
 <div class="card"><h2>Regra de uso em 5 passos</h2><div class="use-flow">
 <div><b>1</b><span><strong>Abra “Hoje”.</strong> Veja a etapa atual e a próxima ação.</span></div>
@@ -1297,6 +1463,36 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
  </section>
 
 
+<section id="simulador">
+ <div class="card rg-simulator-hero">
+  <span class="rg-eyebrow">PLANEJAMENTO FINANCEIRO · VALORES INFORMADOS POR VOCÊ</span>
+  <h2>Simulador de custos da imigração</h2>
+  <p>Registre estimativas para sua rota e composição familiar. Os campos começam vazios; o Rota Global não inventa taxas, passagens, aluguel ou cotações.</p>
+ </div>
+ <div class="card">
+  <div class="rg-simulator-form">
+   <div><label for="simCurrency">Moeda dos valores</label><select id="simCurrency"><option value="BRL">BRL · Real</option><option value="CAD">CAD · Dólar canadense</option><option value="USD">USD · Dólar americano</option><option value="EUR">EUR · Euro</option><option value="AUD">AUD · Dólar australiano</option><option value="NZD">NZD · Dólar neozelandês</option></select></div>
+   <div><label for="simRoute">Rota / categoria</label><input id="simRoute" placeholder="Ex.: Express Entry, estudo, trabalho"></div>
+   <div><label for="simPeople">Pessoas incluídas</label><input id="simPeople" type="number" min="1" step="1" placeholder="Quantidade"></div>
+   <div><label for="simFees">Taxas governamentais e de processo</label><input id="simFees" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simExams">Exames médicos e biometria</label><input id="simExams" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simTranslations">Traduções, avaliações e certificações</label><input id="simTranslations" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simTravel">Passagens e deslocamentos</label><input id="simTravel" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simHousing">Moradia inicial e caução</label><input id="simHousing" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simSetup">Instalação, móveis e itens essenciais</label><input id="simSetup" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simMonthly">Custo mensal estimado no destino</label><input id="simMonthly" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+   <div><label for="simReserveMonths">Meses de reserva de adaptação</label><input id="simReserveMonths" type="number" min="0" step="1" placeholder="Ex.: 3"></div>
+   <div><label for="simOther">Outros custos identificados</label><input id="simOther" type="number" min="0" step="0.01" placeholder="Valor informado"></div>
+  </div>
+ </div>
+ <div class="rg-simulator-results">
+  <article class="card rg-simulator-total"><span class="rg-eyebrow">TOTAL ESTIMADO COM SUA ENTRADA</span><strong id="rgSimulatorTotal">Aguardando valores</strong><p id="rgSimulatorCoverage">Preencha os custos conhecidos para calcular o cenário.</p></article>
+  <article class="card"><h2>Detalhamento</h2><div id="rgSimulatorBreakdown" class="rg-simulator-breakdown"></div></article>
+  <article class="card"><h2>Reserva de adaptação</h2><strong id="rgSimulatorReserve">—</strong><p id="rgSimulatorReserveNote" class="muted">Informe o custo mensal e os meses de reserva.</p></article>
+ </div>
+ <div class="card rg-simulator-warning"><b>Não é uma cotação oficial.</b> Taxas e exigências variam por país, rota, idade e dependentes. Confirme os valores nos portais oficiais e registre a data da fonte antes de tomar decisões financeiras. Não há conversão automática entre moedas nesta versão.</div>
+</section>
+
 <section id="timeline">
  <div class="card">
   <h2>Linha do Tempo — do zero à vida regularizada</h2>
@@ -1486,7 +1682,8 @@ th,td{padding:11px 10px!important;border-bottom:1px solid var(--app-line)!import
   <div class="card">
    <h2>Países e rotas para investigar</h2>
    <div class="warn">Não existe “melhor país” universal. A plataforma organiza rotas e fontes oficiais; a escolha depende de idade, profissão, idioma, renda, família, elegibilidade e objetivo.</div>
-   <div class="grid cards">
+   <div class="rg-country-search"><label for="rgCountrySearch">Buscar país ou rota</label><input id="rgCountrySearch" type="search" placeholder="Digite Canadá, trabalho, estudo..." oninput="filterCountryDirectory()"><span id="rgCountryCount" class="muted">7 destinos cadastrados nesta seção</span></div>
+   <div class="grid cards" id="rgCountryDirectory">
     <div class="country-card"><h3>🇨🇦 Canadá</h3><div class="facts">Rotas econômicas incluem AIP, Express Entry, programas provinciais e pilotos comunitários. Empregadores podem apoiar residência em programas específicos. Pesquise vagas no Job Bank e sempre valide o programa aplicável.</div><p><a href="https://www.canada.ca/en/immigration-refugees-citizenship/services/immigrate-canada.html" target="_blank">Imigração oficial</a> · <a href="https://www.jobbank.gc.ca/findajob/foreign-candidates" target="_blank">Job Bank internacional</a></p></div>
     <div class="country-card"><h3>🇺🇸 Estados Unidos</h3><div class="facts">Residência por emprego inclui categorias como EB-3. O empregador normalmente tem papel central na petição e, em muitos casos, certificação trabalhista. Vaga comum não significa sponsorship.</div><p><a href="https://www.uscis.gov/working-in-the-united-states/permanent-workers" target="_blank">USCIS</a> · <a href="https://flag.dol.gov/programs/perm" target="_blank">PERM</a></p></div>
     <div class="country-card"><h3>🇵🇹 Portugal</h3><div class="facts">Trabalho de nacionais de fora do EEE normalmente exige título/visto adequado; visto de residência para trabalho subordinado pode depender de contrato ou promessa de contrato. Há também rotas para trabalho independente/negócios.</div><p><a href="https://www.gov.pt/guias/migrantes-trabalhar-e-criar-um-negocio-em-portugal" target="_blank">Guia oficial</a> · <a href="https://iefponline.iefp.pt/" target="_blank">IEFP</a></p></div>
@@ -1584,7 +1781,39 @@ Kind regards,
 <article class="card" data-code="GB"><h2>🇬🇧 Reino Unido</h2><p>Skilled Worker exige cargo elegível, empregador aprovado pelo Home Office, Certificate of Sponsorship e salário que cumpra o limite geral ou o going rate da ocupação, o que for maior, salvo exceções.</p><ol><li>Identifique o código ocupacional e confirme elegibilidade atual.</li><li>Confira a empresa na lista de sponsors licenciados.</li><li>Confirme salário, horas, going rate e emissão do CoS.</li><li>Solicite o visto com CoS e documentos exigidos; oferta isolada não autoriza trabalho.</li><li>Confira separadamente as regras de parceiro e filhos; não presuma direito automático de dependentes.</li></ol><p>O limite geral de salário e as regras de dependentes podem mudar. Não use números antigos de sites de terceiros.</p><div class="rg-source-links"><a href="https://www.gov.uk/skilled-worker-visa/your-job" target="_blank" rel="noopener">GOV.UK · ocupação e salário ↗</a><a href="https://www.gov.uk/government/publications/register-of-licensed-sponsors-workers" target="_blank" rel="noopener">Home Office · sponsors licenciados ↗</a><a href="https://www.gov.uk/skilled-worker-visa/your-partner-and-children" target="_blank" rel="noopener">GOV.UK · parceiro e filhos ↗</a></div></article>
 </div>
 </section>
-<section id="atlasglobal">
+<section id="compararPaises">
+ <div class="card">
+  <span class="rg-eyebrow">COMPARAÇÃO BASEADA NO CONTEÚDO CADASTRADO</span>
+  <h2>Comparar países</h2>
+  <p class="muted">Selecione três destinos para comparar os dossiês já existentes no Rota Global. A comparação mostra somente informações registradas e links originais; não cria notas, salários ou prazos que não estejam documentados.</p>
+  <div class="row">
+   <div class="c4"><label for="rgCompareCountryA">Primeiro país</label><select id="rgCompareCountryA"></select></div>
+   <div class="c4"><label for="rgCompareCountryB">Segundo país</label><select id="rgCompareCountryB"></select></div>
+   <div class="c4"><label for="rgCompareCountryC">Terceiro país</label><select id="rgCompareCountryC"></select></div>
+  </div>
+  <div id="rgCountryCompareResults" class="grid cards" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-top:16px"></div>
+  <div class="notice">Os dossiês podem ter níveis diferentes de profundidade. Ausência de informação não significa que o país não ofereça aquela rota; significa que o dado ainda não foi validado e cadastrado nesta versão.</div>
+ </div>
+</section>
+
+<section id="paisDetalhe">
+ <div class="card rg-country-detail-hero">
+  <div class="rg-country-detail-breadcrumb"><button type="button" class="secondary" onclick="openTab('paises')">← Explorar países</button><span>Atlas global · fichas por destino</span></div>
+  <div class="rg-country-detail-hero-main"><div><span class="rg-eyebrow">DOSSIÊ DE DESTINO · FONTES OFICIAIS</span><h2 id="rgCountryDetailName">Selecione um país</h2><p id="rgCountryDetailSummary">Escolha um destino para ver os requisitos e informações já cadastrados no Atlas global.</p><div id="rgCountryDetailState" class="rg-country-detail-state">Aguardando seleção</div></div><div class="rg-country-detail-picker"><label for="rgCountryDetailSelect">País ou jurisdição</label><select id="rgCountryDetailSelect"></select></div></div>
+ </div>
+ <div class="rg-country-detail-toolbar">
+  <div class="rg-country-detail-tabs" id="rgCountryDetailTabs" role="tablist" aria-label="Seções do dossiê"></div>
+  <div class="rg-country-detail-actions">
+   <button type="button" class="secondary" onclick="openTab('compararPaises')">Comparar países</button>
+   <button type="button" class="secondary" onclick="openTab('cidades')">Comparar cidades</button>
+   <button type="button" onclick="openTab('financas')">Planejar finanças →</button>
+  </div>
+ </div>
+ <div id="rgCountryDetailBody" class="rg-country-detail-body">
+  <article class="card"><h2>Como usar a ficha</h2><p>Os dossiês são compostos a partir das informações e dos links oficiais presentes no Atlas. O status da fonte indica quando o conteúdo foi consultado, não uma garantia de que cada regra continue vigente hoje.</p><button type="button" onclick="openTab('atlasglobal')">Abrir Atlas global →</button></article>
+ </div>
+</section>
+\n<section id="atlasglobal">
  <div class="card atlas-hero">
   <span class="atlas-eyebrow">COBERTURA INTERNACIONAL · 249 JURISDIÇÕES INDEXADAS</span>
   <h2>Atlas global de imigração, trabalho e vida familiar</h2>
@@ -2588,22 +2817,46 @@ Kind regards,
    </div>
    <div class="notice">Ao comparar cidades, use sempre o custo completo: moradia + alimentação + transporte + childcare + saúde + impostos + salário líquido, e não apenas o salário bruto.</div>
   </div>
- </section>
+ 
+ <div class="card rg-family-roster-card">
+  <div class="rg-family-roster-head"><div><span class="rg-eyebrow">COMPOSIÇÃO DO NÚCLEO</span><h2>Integrantes da família</h2><p class="muted">Cadastre apenas as pessoas que fazem parte deste plano. A elegibilidade e os direitos de cada integrante dependem da rota e serão verificados individualmente.</p></div><div id="rgFamilyRosterMetrics" class="rg-family-roster-metrics"></div></div>
+  <div class="rg-family-add-form">
+   <div><label for="rgFamilyMemberName">Nome ou identificação</label><input id="rgFamilyMemberName" placeholder="Nome do integrante"></div>
+   <div><label for="rgFamilyMemberRelation">Vínculo familiar</label><select id="rgFamilyMemberRelation"><option value="">Selecione</option><option>Titular</option><option>Cônjuge / parceiro(a)</option><option>Filho(a)</option><option>Enteado(a)</option><option>Outro dependente</option></select></div>
+   <div><label for="rgFamilyMemberAge">Idade</label><input id="rgFamilyMemberAge" type="number" min="0" max="120" step="1" placeholder="Idade"></div>
+   <div><label for="rgFamilyMemberNotes">Observação não sensível</label><input id="rgFamilyMemberNotes" placeholder="Ex.: estudante, acompanhante"></div>
+   <button id="rgFamilyMemberAdd" type="button">+ Adicionar integrante</button>
+  </div>
+  <input type="hidden" id="rgFamilyMembersJson" value="[]">
+  <div id="rgFamilyRoster" class="rg-family-roster-list"></div>
+  <div class="rg-family-roster-note"><b>Validação individual necessária:</b> relação jurídica, dependência, guarda/consentimento, autorização de trabalho do parceiro, idade-limite dos filhos, saúde, escola e documentos variam por país e por rota. A tela não presume elegibilidade.</div>
+ </div>
+</section>
 
  <section id="atendimento">
-  <div class="card">
-   <h2>Modo atendimento / uso com outras pessoas</h2>
-   <div class="warn"><b>Limite profissional importante:</b> esta ferramenta pode organizar dados, orçamento, checklist e fontes públicas. Antes de cobrar por aconselhamento migratório individualizado, representação ou preenchimento em nome de terceiros, verifique a regulamentação do país. No Canadá, representantes pagos precisam ser autorizados; nos EUA, aconselhamento jurídico migratório é restrito a advogados e representantes credenciados por organização reconhecida pelo DOJ.</div>
-   <h3>Serviços organizacionais que o sistema ajuda a estruturar</h3>
-   <ul>
-    <li>Levantamento de documentos e pendências.</li><li>Orçamento e meta financeira.</li><li>Pesquisa de links e fontes oficiais.</li>
-    <li>Organização de currículo e histórico profissional.</li><li>Checklist de perguntas para empregadores.</li><li>Comparação factual de países e cidades.</li>
-   </ul>
-   <h3>Não prometer</h3>
-   <ul><li>Visto, residência ou emprego garantido.</li><li>Prazo garantido de aprovação.</li><li>“Vaga comprada” ou sponsorship garantido.</li><li>Resultado jurídico que depende do governo.</li></ul>
-   <button onclick="window.print()">Imprimir / salvar relatório do perfil</button>
+ <div id="rgBenefitsApp" class="rg-benefits-app">
+  <div class="rg-benefits-hero">
+   <div><span class="rg-eyebrow">PROGRAMAS E SERVIÇOS · FONTES PRIMÁRIAS</span><h2>Apoio, bolsas e benefícios</h2><p>Consulte recursos de estudo, integração, instalação, saúde e benefícios sociais. Cada item informa a elegibilidade e o estado atual da chamada.</p></div>
+   <div class="rg-benefits-country"><label for="rgBenefitsCountry">País de destino</label><select id="rgBenefitsCountry"><option value="CA">🇨🇦 Canadá</option><option value="US">🇺🇸 Estados Unidos</option><option value="PT">🇵🇹 Portugal</option><option value="AU">🇦🇺 Austrália</option><option value="IE">🇮🇪 Irlanda</option><option value="NZ">🇳🇿 Nova Zelândia</option><option value="DE">🇩🇪 Alemanha</option><option value="ES">🇪🇸 Espanha</option></select></div>
   </div>
- </section>
+  <div id="rgBenefitsMetrics" class="rg-benefits-metrics"></div>
+  <div class="rg-benefits-toolbar">
+   <div id="rgBenefitsCategories" class="rg-benefits-categories" aria-label="Categorias de apoio"></div>
+   <label class="rg-benefits-search"><span>Pesquisar no conteúdo</span><input id="rgBenefitsSearch" type="search" placeholder="Ex.: bolsa, saúde, instalação…"></label>
+  </div>
+  <div id="rgBenefitsStatus" class="rg-benefits-source-note"></div>
+  <div id="rgBenefitsCards" class="rg-benefits-grid" aria-live="polite"></div>
+  <div class="rg-benefits-methodology"><b>Como interpretar:</b> “chamada encerrada” não significa que o programa foi cancelado; indica que o prazo daquela competição já terminou. “Elegibilidade específica” exige análise de status migratório, residência fiscal, idade, curso, província ou instituição. A ficha não promete concessão de benefício, bolsa ou subsídio.</div>
+ </div>
+ <div class="card" style="margin-top:14px">
+  <h2>Modo atendimento / uso com outras pessoas</h2>
+  <p class="muted">O Rota Global ajuda a organizar serviços, documentos, oportunidades e referências oficiais. Não substitui a análise de elegibilidade feita pelo órgão responsável.</p>
+  <h3>Serviços organizacionais que o sistema ajuda a estruturar</h3>
+  <ul><li>Comparar fontes oficiais e datas de verificação.</li><li>Registrar documentos, prazos e ações da família.</li><li>Separar recursos confirmados de itens ainda não pesquisados.</li></ul>
+  <p class="warn"><b>Não prometer:</b> aprovação de visto, vaga de emprego, bolsa, benefício em dinheiro ou acesso automático a serviços públicos.</p>
+  <button type="button" class="secondary" onclick="window.print()">Imprimir / salvar relatório do perfil</button>
+ </div>
+</section>
 
  <section id="sites">
 <div class="card"><h2>Fontes que mandam no processo</h2><p>Para imigração, a hierarquia do Rota Global é: <b>USCIS / Department of State / Department of Labor / SSA / instrução do consulado</b>. Para Brasil: <b>Polícia Federal / Receita Federal / cartórios e órgãos oficiais</b>. Redes sociais e consultorias nunca substituem essas fontes.</p></div>
@@ -2624,7 +2877,84 @@ Kind regards,
   </div>
  </section>
 
- <section id="backup">
+
+ <section id="updates">
+  <div class="card">
+   <div class="rg-focus-top"><div><span class="rg-eyebrow">FONTES GOVERNAMENTAIS · SEM INFORMAÇÃO INVENTADA</span><h2>Central de atualizações migratórias</h2><p class="muted">Publicações e comunicados originais de órgãos oficiais. Cada item mantém o link para a fonte primária. A coleta automática ocorre a cada seis horas; indisponibilidade de uma fonte fica sinalizada e não apaga os últimos dados válidos.</p></div><button type="button" onclick="loadOfficialImmigrationUpdates(true)">Atualizar painel</button></div>
+   <div class="grid cards" id="rgUpdateKpis"><div class="card"><div class="muted">Publicações disponíveis</div><div class="kpi" id="rgUpdateCount">—</div></div><div class="card"><div class="muted">Fontes operacionais</div><div class="kpi" id="rgSourceCount">—</div></div><div class="card"><div class="muted">Última coleta</div><div class="kpi" style="font-size:14px" id="rgCollectedAt">Aguardando</div></div></div>
+   <div class="row"><div class="c4"><label for="rgUpdateCountry">País</label><select id="rgUpdateCountry" onchange="renderOfficialImmigrationUpdates()"><option value="">Todos os países</option></select></div><div class="c4"><label for="rgUpdateSearch">Pesquisar publicação</label><input id="rgUpdateSearch" oninput="renderOfficialImmigrationUpdates()" placeholder="Ex.: visto, trabalho, residência"></div><div class="c4"><label>Atualização automática</label><div class="notice" style="margin:0">A cada 6 horas via GitHub Actions</div></div></div>
+   <div id="rgSourceStatus" class="grid cards" style="margin-top:14px"></div>
+  </div>
+  <div class="card"><h2>Publicações oficiais recentes</h2><p class="muted">A data só é exibida quando a fonte a fornece. Quando o órgão não publica uma data estruturada, o Rota Global não inventa uma.</p><div id="rgOfficialUpdateList"><div class="notice">Carregando fontes oficiais...</div></div></div>
+  <div class="warn"><b>Importante:</b> esta primeira entrega coleta notícias, comunicados e boletins oficiais de Estados Unidos, Canadá, Portugal e Reino Unido. Uma publicação não é automaticamente uma mudança de lei, regra vigente ou orientação aplicável ao seu caso. A classificação jurídica e a expansão para os demais países exigem validação específica antes de serem exibidas como regra.</div>
+ </section>
+ <section id="configuracoes">
+ <div class="rg-settings-grid">
+  <article class="card rg-settings-profile">
+   <div class="rg-settings-title"><span>♙</span><h2>Minha conta</h2></div>
+   <p class="muted">Dados da sessão autenticada neste navegador.</p>
+   <dl><dt>E-mail da conta</dt><dd id="rgSettingsEmail">Verificando sessão…</dd><dt>Perfil de planejamento</dt><dd id="rgSettingsProfile">—</dd></dl>
+   <button type="button" onclick="openTab('perfil')">Gerenciar perfil →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>♢</span><h2>Segurança da conta</h2></div>
+   <p>Consulte os recursos de autenticação e segurança disponíveis na conta.</p>
+   <button type="button" class="secondary" onclick="openTab('seguranca')">Abrir segurança →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>▣</span><h2>Privacidade e dados</h2></div>
+   <p>Os dados de planejamento são mantidos no armazenamento do navegador. Exporte uma cópia antes de trocar de dispositivo.</p>
+   <button type="button" onclick="exportCurrent()">Exportar perfil atual</button>
+   <button type="button" class="secondary" onclick="openTab('backup')">Ver opções de backup →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>♧</span><h2>Notificações e atualizações</h2></div>
+   <p>Consulte publicações de órgãos oficiais e o estado das fontes monitoradas. O painel não cria alertas de prazo sem dados cadastrados.</p>
+   <button type="button" onclick="openTab('updates')">Abrir atualizações oficiais →</button>
+  </article>
+  <article class="card rg-settings-notification-preferences">
+   <div class="rg-settings-title"><span>♧</span><h2>Preferências de alertas</h2></div>
+   <p>Escolha os temas que deseja destacar na central do aplicativo. Estas opções são locais ao perfil; envio push, SMS e e-mail ainda não está conectado.</p>
+   <input type="hidden" id="rgNotificationPreferencesJson" value="{}">
+   <div class="rg-settings-toggles">
+    <label><span><b>Prazos e validade de documentos</b><small>Datas de passaporte, permissões e certificados que você cadastrou</small></span><input type="checkbox" data-rg-notify-pref="documents"><i></i></label>
+    <label><span><b>Etapas da minha rota</b><small>Datas planejadas e etapas pendentes no cronograma</small></span><input type="checkbox" data-rg-notify-pref="route"><i></i></label>
+    <label><span><b>Oportunidades de trabalho</b><small>Registros e acompanhamentos que você salvou</small></span><input type="checkbox" data-rg-notify-pref="work"><i></i></label>
+    <label><span><b>Bolsas e programas de apoio</b><small>Programas listados no catálogo por país</small></span><input type="checkbox" data-rg-notify-pref="benefits"><i></i></label>
+    <label><span><b>Atualizações de regras oficiais</b><small>Publicações recebidas de órgãos governamentais</small></span><input type="checkbox" data-rg-notify-pref="official"><i></i></label>
+   </div>
+   <div class="rg-settings-pref-saved" id="rgNotificationPreferencesStatus" role="status">Preferências salvas neste perfil quando alteradas.</div>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>↗</span><h2>Integrações</h2></div>
+   <p>Integrações com Google Agenda, Outlook, Drive e LinkedIn não estão conectadas nesta versão.</p>
+   <button type="button" class="secondary" onclick="openTab('sites')">Consultar portais oficiais →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>▤</span><h2>Plano e assinatura</h2></div>
+   <p>Gestão de planos pagos, cobrança e assinatura não está habilitada neste ambiente.</p>
+   <span class="rg-settings-state">Sem cobrança configurada no aplicativo</span>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>☁</span><h2>Dados e backup</h2></div>
+   <p>Faça uma cópia local do seu planejamento. O arquivo pode conter informações pessoais e financeiras.</p>
+   <button type="button" onclick="exportAll()">Exportar todos os perfis</button>
+   <button type="button" class="secondary" onclick="openTab('backup')">Importar ou restaurar →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>♡</span><h2>Ajuda e suporte</h2></div>
+   <p>Encontre os canais e materiais de apoio já cadastrados no projeto.</p>
+   <button type="button" class="secondary" onclick="openTab('atendimento')">Abrir central de ajuda →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>ⓘ</span><h2>Sobre o Rota Global</h2></div>
+   <p>Plataforma de planejamento migratório, financeiro e familiar. Consulte metodologia, escopo e fontes antes de tomar decisões.</p>
+   <button type="button" class="secondary" onclick="openTab('manual')">Ver metodologia e orientações →</button>
+  </article>
+ </div>
+</section>
+
+<section id="backup">
 <div class="card">
  <h2>Diagnóstico do aplicativo</h2>
  <div id="appHealth" class="notice">Verificando módulos...</div>
@@ -2644,7 +2974,75 @@ Kind regards,
  <div class="footer">Ferramenta de planejamento e organização. Regras migratórias, taxas, elegibilidade, listas de ocupações, emprego público e requisitos militares mudam. Antes de agir ou pagar, confirme a versão vigente no portal oficial do país. Não armazene senhas, números completos de documentos ou dados bancários sensíveis neste arquivo.</div>
 </div>
 
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2">
+/* Official immigration updates: source-first, no generated legal claims. */
+let rgOfficialUpdateData=null;
+function rgSafeText(value){return String(value??"").replace(/[&<>"]/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[ch]))}
+function rgFormatDate(value){if(!value)return "Data não informada pela fonte";const d=new Date(value);return Number.isNaN(d.getTime())?"Data não informada pela fonte":new Intl.DateTimeFormat("pt-BR",{dateStyle:"medium",timeStyle:"short",timeZone:"UTC"}).format(d)+" UTC"}
+async function loadOfficialImmigrationUpdates(force=false){
+ const list=document.getElementById("rgOfficialUpdateList");if(!list)return;
+ if(force)list.innerHTML='<div class="notice">Consultando o arquivo atualizado de fontes oficiais...</div>';
+ try{
+  const response=await fetch("./data/immigration-updates.json"+(force?"?refresh="+Date.now():""),{cache:"no-store"});
+  if(!response.ok)throw new Error("Arquivo de atualizações indisponível (HTTP "+response.status+").");
+  const data=await response.json();
+  if(!data||data.schema_version!==1||!Array.isArray(data.items)||!Array.isArray(data.sources))throw new Error("Formato do arquivo de atualizações inválido.");
+  rgOfficialUpdateData=data;
+  const select=document.getElementById("rgUpdateCountry"),selected=select.value;
+  const countries=[...new Set(data.sources.map(s=>s.country).filter(Boolean))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+  select.innerHTML='<option value="">Todos os países</option>'+countries.map(c=>'<option value="'+rgSafeText(c)+'">'+rgSafeText(c)+'</option>').join("");
+  select.value=selected;
+  document.getElementById("rgUpdateCount").textContent=data.items.length;
+  const good=data.sources.filter(s=>s.status==="ok").length;
+  document.getElementById("rgSourceCount").textContent=good+"/"+data.sources.length;
+  document.getElementById("rgCollectedAt").textContent=rgFormatDate(data.generated_at);
+  document.getElementById("rgSourceStatus").innerHTML=data.sources.map(s=>'<div class="resource"><b>'+rgSafeText(s.country)+' · '+rgSafeText(s.agency)+'</b><p><span class="badge '+(s.status==="ok"?"green":"amber")+'">'+(s.status==="ok"?"Operacional":"Falha na coleta")+'</span> · '+Number(s.items_count||0)+' itens</p><p>Verificado: '+rgFormatDate(s.checked_at)+'</p>'+'<p>'+(s.status==="ok"?"Itens atuais: "+Number(s.items_count||0):"Últimos itens preservados: "+Number(s.items_count||0))+" · Último sucesso: "+rgFormatDate(s.last_success_at)+'</p>'+(s.error?'<p class="warn">'+rgSafeText(s.error)+'</p>':'')+'<a href="'+rgSafeText(s.official_url)+'" target="_blank" rel="noopener noreferrer">Abrir portal oficial ↗</a></div>').join("");
+  renderOfficialImmigrationUpdates();
+ }catch(error){
+  list.innerHTML='<div class="warn">'+rgSafeText(error.message||"Falha ao carregar as atualizações.")+'</div>';
+ }
+}
+function renderOfficialImmigrationUpdates(){
+ const root=document.getElementById("rgOfficialUpdateList");if(!root||!rgOfficialUpdateData)return;
+ const country=document.getElementById("rgUpdateCountry").value;
+ const term=(document.getElementById("rgUpdateSearch").value||"").trim().toLocaleLowerCase("pt-BR");
+ const rows=rgOfficialUpdateData.items.filter(x=>(!country||x.country===country)&&(!term||(x.title+" "+x.summary+" "+x.agency).toLocaleLowerCase("pt-BR").includes(term)));
+ if(!rows.length){root.innerHTML='<div class="notice">Nenhuma publicação encontrada para este filtro. Isso não significa ausência de alterações nas regras migratórias.</div>';return}
+ root.innerHTML=rows.map(x=>'<article class="resource" style="margin:10px 0"><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span class="badge green">'+rgSafeText(x.country)+'</span><span class="tag official">Fonte governamental</span>'+(x.is_stale?'<span class="badge amber">Último dado preservado · fonte indisponível</span>':'<span class="badge green">Registro recebido</span>')+'</div><h3 style="margin:10px 0 6px">'+rgSafeText(x.title)+'</h3><p class="muted">'+rgSafeText(x.agency)+' · Publicação: '+rgFormatDate(x.published_at)+'</p>'+(x.summary?'<p>'+rgSafeText(x.summary)+'</p>':'')+'<a href="'+rgSafeText(x.url)+'" target="_blank" rel="noopener noreferrer">Ler publicação original ↗</a></article>').join("");
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",()=>loadOfficialImmigrationUpdates());else loadOfficialImmigrationUpdates();
+
+
+function filterCountryDirectory(){
+ const input=document.getElementById("rgCountrySearch"),root=document.getElementById("rgCountryDirectory");
+ if(!input||!root)return;
+ const term=(input.value||"").trim().toLocaleLowerCase("pt-BR");
+ let visible=0;
+ root.querySelectorAll(":scope > .country-card").forEach(card=>{
+  const show=card.textContent.toLocaleLowerCase("pt-BR").includes(term);
+  card.hidden=!show;if(show)visible++;
+ });
+ const count=document.getElementById("rgCountryCount");
+ if(count)count.textContent=visible+" de 7 destinos cadastrados";
+}
+function initCountryComparator(){
+ const source=[...document.querySelectorAll("#paises .country-card")];
+ const a=document.getElementById("rgCompareCountryA"),b=document.getElementById("rgCompareCountryB"),c=document.getElementById("rgCompareCountryC"),out=document.getElementById("rgCountryCompareResults");
+ if(!a||!b||!c||!out)return;
+ const entries=source.map((card,index)=>({index,name:card.querySelector("h3")?.textContent.trim()||"País "+(index+1),card}));
+ [a,b,c].forEach(select=>{select.replaceChildren();entries.forEach(entry=>{const option=document.createElement("option");option.value=String(entry.index);option.textContent=entry.name;select.appendChild(option);});});
+ if(entries.length>1)b.value="1";if(entries.length>2)c.value="2";
+ function render(){
+  out.replaceChildren();
+  if(entries.length<3){const msg=document.createElement("p");msg.className="notice";msg.textContent="Ainda não há três dossiês de países cadastrados para uma comparação tripla.";out.appendChild(msg);return;}
+  const selected=[a.value,b.value,c.value];
+  if(new Set(selected).size!==3){const msg=document.createElement("p");msg.className="warn";msg.textContent="Escolha três países diferentes para comparar.";out.appendChild(msg);return;}
+  selected.forEach(value=>{const entry=entries.find(x=>String(x.index)===value);if(entry)out.appendChild(entry.card.cloneNode(true));});
+ }
+ [a,b,c].forEach(select=>select.addEventListener("change",render));render();
+}
+
+</script>
 <script>
 const SUPABASE_URL="https://jgxbxihxelxigngkdfdb.supabase.co";
 const SUPABASE_PUBLISHABLE_KEY="sb_publishable_iIAwlqz8hfFgSk9M0ex6PQ_7B4lBCK9";
@@ -2656,14 +3054,50 @@ const userStorage={
  removeItem(k){if(authUser)localStorage.removeItem("rg-user-"+authUser.id+":"+k)}
 };
 const tabs=[
- ["painel","Hoje"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Finanças"],["dividas","Dívidas"],["timeline","Roteiro"],["jornada","Progresso"],
- ["documentos","Documentos"],["paises","Países"],["atlasglobal","Atlas global"],["cidades","Cidades & vida familiar"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Inglês"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Central de trabalho global"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
- ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família"],["atendimento","Atendimento"],["sites","Links oficiais"],["backup","Backup"]
+ ["painel","Dashboard"],["onboarding","Onboarding"],["diagnostico","Meu diagnóstico"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Planejamento financeiro"],["simulador","Simulador de custos"],["dividas","Dívidas"],["timeline","Minha rota e cronograma"],["jornada","Progresso"],
+ ["documentos","Documentos e validade"],["paises","Explorar países"],["compararPaises","Comparar países"],["paisDetalhe","Detalhes do país"],["atlasglobal","Atlas global"],["cidades","Comparar cidades"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Idiomas e capacitação"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Trabalho e oportunidades"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
+ ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família e dependentes"],["atendimento","Apoio, bolsas e benefícios"],["sites","Links oficiais"],["updates","Notificações e alertas"],["configuracoes","Configurações e privacidade"],["backup","Backup"]
 ];
+const dashboardHero=document.querySelector("#painel .rg-focus");
+initCountryComparator();
+if(dashboardHero)document.getElementById("painel").prepend(dashboardHero);
+const profileControls=document.querySelector(".profilebar");
+const profileSection=document.getElementById("perfil");
+if(profileControls&&profileSection)profileSection.prepend(profileControls);
+const familyAccessPanel=document.getElementById("groupPanel");
+const familySection=document.getElementById("familia");
+if(familyAccessPanel&&familySection)familySection.prepend(familyAccessPanel);
 const nav=document.getElementById("nav");
-const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",backup:"Sistema"};
-const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Compare rotas e requisitos antes de tomar decisões.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento."};
-let lastGroup="";tabs.forEach((t,i)=>{let g=navGroups[t[0]]||"Outros";if(g!==lastGroup){let h=document.createElement("div");h.className="nav-group";h.textContent=g;nav.appendChild(h);lastGroup=g}let b=document.createElement("button");b.textContent=t[1];b.dataset.tab=t[0];b.className=i===0?"active":"";b.onclick=()=>openTab(t[0],b);nav.appendChild(b)});
+const navBrand=document.createElement("div");
+navBrand.className="rg-nav-brand";
+navBrand.innerHTML='<img src="/assets/rota-global-icon.svg" alt=""><span><b>Rota Global</b><small>Oportunidades sem fronteiras</small></span>';
+nav.appendChild(navBrand);
+const navGroups={painel:"Principal",onboarding:"Principal",diagnostico:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",simulador:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",compararPaises:"Explorar",paisDetalhe:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",configuracoes:"Sistema",backup:"Sistema"};
+const subtitles={onboarding:"Conheça os passos iniciais e salve suas informações no perfil atual.",cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",diagnostico:"Confira a completude das informações do perfil e identifique os próximos dados a preencher.",simulador:"Organize custos conhecidos da rota, da viagem e da instalação usando valores informados por você.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Descubra destinos e consulte os dossiês migratórios disponíveis.",compararPaises:"Compare os dossiês existentes sem inventar dados ausentes.",paisDetalhe:"Consulte rotas, família, pontos de atenção e fontes do destino selecionado.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",configuracoes:"Gerencie conta, segurança, privacidade, dados, preferências e suporte.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
+const navIcons={painel:"⌂",onboarding:"☷",diagnostico:"▥",simulador:"▦",perfil:"◉",paises:"◎",compararPaises:"⇄",paisDetalhe:"◎",atlasglobal:"◎",cidades:"▦",financas:"▤",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"A",atendimento:"✚",updates:"♢",configuracoes:"⚙",backup:"☁",jornada:"✓",empregos:"↗",radar:"⌕"};
+let lastGroup="";tabs.forEach((t,i)=>{let g=navGroups[t[0]]||"Outros";if(g!==lastGroup){let h=document.createElement("div");h.className="nav-group";h.textContent=g;nav.appendChild(h);lastGroup=g}let b=document.createElement("button");b.innerHTML='<span class="rg-nav-icon" aria-hidden="true">'+(navIcons[t[0]]||"•")+'</span><span class="rg-nav-label">'+t[1]+'</span>';b.dataset.tab=t[0];b.className=i===0?"active":"";b.onclick=()=>openTab(t[0],b);nav.appendChild(b)});
+const navFooter=document.createElement("div");
+navFooter.className="rg-nav-promo";
+navFooter.innerHTML='<div class="rg-nav-promo-art" aria-hidden="true">✈</div><b>Seu futuro começa aqui.</b><span>Organize cada etapa da sua jornada internacional.</span><button type="button" id="rgNavRoute">Ver minha rota →</button>';
+nav.appendChild(navFooter);
+const mobileMore=document.createElement("button");
+mobileMore.type="button";mobileMore.id="rgMobileMore";mobileMore.textContent="Mais";mobileMore.setAttribute("aria-expanded","false");mobileMore.setAttribute("aria-label","Abrir todos os módulos");
+nav.appendChild(mobileMore);
+mobileMore.addEventListener("click",()=>{const expanded=document.body.classList.toggle("rg-mobile-nav-expanded");mobileMore.setAttribute("aria-expanded",String(expanded));mobileMore.textContent=expanded?"Fechar":"Mais";});
+document.getElementById("rgNavRoute").addEventListener("click",()=>openTab("timeline"));
+const rgSearch=document.getElementById("rgGlobalSearch"),rgSearchResults=document.getElementById("rgSearchResults");
+function rgRunGlobalSearch(){
+ const term=(rgSearch.value||"").trim().toLocaleLowerCase("pt-BR");
+ rgSearchResults.replaceChildren();
+ if(term.length<2){rgSearchResults.hidden=true;return;}
+ const matches=tabs.map(t=>({id:t[0],label:t[1],section:document.getElementById(t[0])})).filter(x=>x.section&&(x.label+" "+x.section.textContent).toLocaleLowerCase("pt-BR").includes(term)).slice(0,7);
+ if(!matches.length){const empty=document.createElement("div");empty.className="rg-search-empty";empty.textContent="Nenhum módulo ou conteúdo encontrado.";rgSearchResults.appendChild(empty);}
+ matches.forEach(x=>{const button=document.createElement("button");button.type="button";button.textContent=x.label;button.addEventListener("click",()=>{openTab(x.id);rgSearch.value="";rgSearchResults.hidden=true;});rgSearchResults.appendChild(button);});
+ rgSearchResults.hidden=false;
+}
+rgSearch.addEventListener("input",rgRunGlobalSearch);
+rgSearch.addEventListener("keydown",event=>{if(event.key==="Escape")rgSearchResults.hidden=true;if(event.key==="Enter"){const first=rgSearchResults.querySelector("button");if(first)first.click();}});
+document.addEventListener("click",event=>{if(!event.target.closest(".rg-global-search"))rgSearchResults.hidden=true;});
 function openTab(id,b){
  const section=document.getElementById(id); if(!section)return;
  document.querySelectorAll("section").forEach(s=>s.classList.remove("active-section"));
@@ -2674,6 +3108,8 @@ function openTab(id,b){
  document.getElementById("pageTitle").textContent=t?t[1]:"Rota Global";
  document.getElementById("pageSubtitle").textContent=subtitles[id]||"Informações organizadas para apoiar as próximas decisões do seu projeto.";
  closeMobileMenu();
+ document.body.classList.remove("rg-mobile-nav-expanded");
+ if(mobileMore){mobileMore.setAttribute("aria-expanded","false");mobileMore.textContent="Mais";}
  window.scrollTo({top:0,behavior:"smooth"});
 }
 
@@ -3259,4 +3695,13 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
   <button type="button" onclick="openMobileMenu()"><span class="mi">☰</span><small>Menu</small></button>
 </div>
 
-</body></html>
+<script>if("serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("/service-worker.js").catch(error=>console.warn("Rota Global PWA indisponível:",error)));}</script>
+<script src="./assets/rota-global-screen-layouts.js?v=4"></script>
+<script src="./assets/rota-global-live-modules.js?v=8"></script>
+<script src="./assets/rota-global-country-dossier.js?v=2"></script>
+<script src="./assets/rota-global-onboarding.js?v=2"></script>
+<script src="./assets/rota-global-benefits.js?v=1"></script>
+<script src="./assets/rota-global-job-tracker.js?v=1"></script>
+<script src="./assets/rota-global-family-roster.js?v=2"></script>
+<script src="./assets/rota-global-notification-preferences.js?v=1"></script>
+<script src="./assets/rota-global-dashboard-diagnostic.js?v=1"></script>\n</body></html>
