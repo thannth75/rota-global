@@ -2683,7 +2683,59 @@ Kind regards,
   <div class="card"><h2>Publicações oficiais recentes</h2><p class="muted">A data só é exibida quando a fonte a fornece. Quando o órgão não publica uma data estruturada, o Rota Global não inventa uma.</p><div id="rgOfficialUpdateList"><div class="notice">Carregando fontes oficiais...</div></div></div>
   <div class="warn"><b>Importante:</b> esta primeira entrega coleta notícias, comunicados e boletins oficiais de Estados Unidos, Canadá, Portugal e Reino Unido. Uma publicação não é automaticamente uma mudança de lei, regra vigente ou orientação aplicável ao seu caso. A classificação jurídica e a expansão para os demais países exigem validação específica antes de serem exibidas como regra.</div>
  </section>
- <section id="backup">
+ <section id="configuracoes">
+ <div class="rg-settings-grid">
+  <article class="card rg-settings-profile">
+   <div class="rg-settings-title"><span>♙</span><h2>Minha conta</h2></div>
+   <p class="muted">Dados da sessão autenticada neste navegador.</p>
+   <dl><dt>E-mail da conta</dt><dd id="rgSettingsEmail">Verificando sessão…</dd><dt>Perfil de planejamento</dt><dd id="rgSettingsProfile">—</dd></dl>
+   <button type="button" onclick="openTab('perfil')">Gerenciar perfil →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>♢</span><h2>Segurança da conta</h2></div>
+   <p>Consulte os recursos de autenticação e segurança disponíveis na conta.</p>
+   <button type="button" class="secondary" onclick="openTab('seguranca')">Abrir segurança →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>▣</span><h2>Privacidade e dados</h2></div>
+   <p>Os dados de planejamento são mantidos no armazenamento do navegador. Exporte uma cópia antes de trocar de dispositivo.</p>
+   <button type="button" onclick="exportCurrent()">Exportar perfil atual</button>
+   <button type="button" class="secondary" onclick="openTab('backup')">Ver opções de backup →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>♧</span><h2>Notificações e atualizações</h2></div>
+   <p>Consulte publicações de órgãos oficiais e o estado das fontes monitoradas. O painel não cria alertas de prazo sem dados cadastrados.</p>
+   <button type="button" onclick="openTab('updates')">Abrir atualizações oficiais →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>↗</span><h2>Integrações</h2></div>
+   <p>Integrações com Google Agenda, Outlook, Drive e LinkedIn não estão conectadas nesta versão.</p>
+   <button type="button" class="secondary" onclick="openTab('sites')">Consultar portais oficiais →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>▤</span><h2>Plano e assinatura</h2></div>
+   <p>Gestão de planos pagos, cobrança e assinatura não está habilitada neste ambiente.</p>
+   <span class="rg-settings-state">Sem cobrança configurada no aplicativo</span>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>☁</span><h2>Dados e backup</h2></div>
+   <p>Faça uma cópia local do seu planejamento. O arquivo pode conter informações pessoais e financeiras.</p>
+   <button type="button" onclick="exportAll()">Exportar todos os perfis</button>
+   <button type="button" class="secondary" onclick="openTab('backup')">Importar ou restaurar →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>♡</span><h2>Ajuda e suporte</h2></div>
+   <p>Encontre os canais e materiais de apoio já cadastrados no projeto.</p>
+   <button type="button" class="secondary" onclick="openTab('atendimento')">Abrir central de ajuda →</button>
+  </article>
+  <article class="card">
+   <div class="rg-settings-title"><span>ⓘ</span><h2>Sobre o Rota Global</h2></div>
+   <p>Plataforma de planejamento migratório, financeiro e familiar. Consulte metodologia, escopo e fontes antes de tomar decisões.</p>
+   <button type="button" class="secondary" onclick="openTab('manual')">Ver metodologia e orientações →</button>
+  </article>
+ </div>
+</section>
+\n<section id="backup">
 <div class="card">
  <h2>Diagnóstico do aplicativo</h2>
  <div id="appHealth" class="notice">Verificando módulos...</div>
@@ -2785,7 +2837,7 @@ const userStorage={
 const tabs=[
  ["painel","Dashboard"],["manual","Como usar"],["jornadaguia","Jornada guiada"],["saudefamilia","Saúde da família"],["instalacao","Instalação da família"],["auditoria","Tudo do projeto"],["planoacao","Plano de ação"],["perfil","Meu plano"],["financas","Planejamento financeiro"],["dividas","Dívidas"],["timeline","Minha rota e cronograma"],["jornada","Progresso"],
  ["documentos","Documentos e validade"],["paises","Explorar países"],["compararPaises","Comparar países"],["atlasglobal","Atlas global"],["cidades","Comparar cidades"],["adaptacao","Adaptação"],["entrevista","Entrevista"],["ingles","Idiomas e capacitação"],["eb3claro","EB-3"],["metodoEUA","Método EUA"],["radar","Verificador"],["centraltrabalho","Trabalho e oportunidades"],["rotasprioritarias","Rotas prioritárias"],["empregos","Empregos"],["publico","Carreiras públicas"],
- ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família e dependentes"],["atendimento","Apoio, bolsas e benefícios"],["sites","Links oficiais"],["updates","Notificações e alertas"],["backup","Backup"]
+ ["moradia","Moradia"],["carro","Carro"],["vidapratica","Primeiros dias"],["essenciais","Essenciais"],["mudanca2028","Mudança 2028"],["saidaBrasil","Saída do Brasil"],["validades","Validades"],["seguranca","Segurança"],["goNoGo","Checklist final"],["familia","Família e dependentes"],["atendimento","Apoio, bolsas e benefícios"],["sites","Links oficiais"],["updates","Notificações e alertas"],["configuracoes","Configurações e privacidade"],["backup","Backup"]
 ];
 const dashboardHero=document.querySelector("#painel .rg-focus");
 initCountryComparator();
@@ -2801,8 +2853,8 @@ const navBrand=document.createElement("div");
 navBrand.className="rg-nav-brand";
 navBrand.innerHTML='<img src="/assets/rota-global-icon.svg" alt=""><span><b>Rota Global</b><small>Oportunidades sem fronteiras</small></span>';
 nav.appendChild(navBrand);
-const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",compararPaises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",backup:"Sistema"};
-const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Descubra destinos e consulte os dossiês migratórios disponíveis.",compararPaises:"Compare os dossiês existentes sem inventar dados ausentes.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
+const navGroups={painel:"Principal",manual:"Principal",jornadaguia:"Planejamento",saudefamilia:"Família",instalacao:"Família",auditoria:"Sistema",planoacao:"Planejamento",perfil:"Planejamento",timeline:"Planejamento",jornada:"Planejamento",financas:"Organização",dividas:"Organização",documentos:"Organização",validades:"Organização",paises:"Explorar",compararPaises:"Explorar",atlasglobal:"Explorar",cidades:"Explorar",empregos:"Carreira",centraltrabalho:"Carreira",rotasprioritarias:"Carreira",moradia:"Chegada",carro:"Chegada",vidapratica:"Chegada",essenciais:"Chegada",familia:"Família",adaptacao:"Família",ingles:"Família",entrevista:"Carreira",eb3claro:"Carreira",metodoEUA:"Carreira",radar:"Verificação",publico:"Verificação",mudanca2028:"Mudança",saidaBrasil:"Mudança",seguranca:"Mudança",goNoGo:"Mudança",atendimento:"Recursos",sites:"Recursos",updates:"Verificação",configuracoes:"Sistema",backup:"Sistema"};
+const subtitles={cidades:"Comparação de cidades para morar com a família: aluguel, segurança, saúde, escola, trabalho e orçamento líquido, com fontes e limites explícitos.",centraltrabalho:"Busca internacional de emprego a partir do Brasil, validação de empregadores e controle de candidaturas.",rotasprioritarias:"Dossiês práticos para Canadá, Irlanda, Austrália e Estados Unidos, com fontes oficiais e etapas de candidatura.",painel:"Acompanhe sua preparação, finanças e próximos passos em um só lugar.",perfil:"Defina o objetivo familiar e mantenha as informações centrais do projeto.",financas:"Planeje sua reserva e acompanhe a capacidade mensal de poupança.",timeline:"Siga uma sequência clara, do Brasil até a instalação no país de destino.",jornada:"Marque o avanço real de cada etapa do projeto.",documentos:"Centralize o checklist documental necessário para a família.",paises:"Descubra destinos e consulte os dossiês migratórios disponíveis.",compararPaises:"Compare os dossiês existentes sem inventar dados ausentes.",atlasglobal:"Índice internacional e perfis migratórios por país, com fontes e status de validação.",cidades:"Compare custo de vida e orçamento de chegada.",empregos:"Organize sua busca de trabalho internacional e sponsorship.",metodoEUA:"Transforme informações externas em um plano prático, mantendo regras migratórias validadas em fontes oficiais.",mudanca2028:"Organize o que vender, o que manter e a ordem segura para o embarque.",backup:"Proteja os dados locais e mantenha cópias do seu planejamento.",configuracoes:"Gerencie conta, segurança, privacidade, dados, preferências e suporte.",updates:"Acompanhe publicações coletadas diretamente de órgãos oficiais, com origem, data e estado da coleta."};
 const navIcons={painel:"⌂",perfil:"◉",paises:"◎",compararPaises:"⇄",atlasglobal:"◎",cidades:"▦",financas:"▤",centraltrabalho:"▣",timeline:"◷",familia:"♧",documentos:"▧",ingles:"A",atendimento:"✚",updates:"♢",backup:"⚙",jornada:"✓",empregos:"↗",radar:"⌕"};
 let lastGroup="";tabs.forEach((t,i)=>{let g=navGroups[t[0]]||"Outros";if(g!==lastGroup){let h=document.createElement("div");h.className="nav-group";h.textContent=g;nav.appendChild(h);lastGroup=g}let b=document.createElement("button");b.innerHTML='<span class="rg-nav-icon" aria-hidden="true">'+(navIcons[t[0]]||"•")+'</span><span class="rg-nav-label">'+t[1]+'</span>';b.dataset.tab=t[0];b.className=i===0?"active":"";b.onclick=()=>openTab(t[0],b);nav.appendChild(b)});
 const navFooter=document.createElement("div");
