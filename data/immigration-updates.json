@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_at": "2026-12-01T16:57:54Z",
+  "generated_at": "2026-12-01T16:58:36Z",
   "collector": "Rota Global official-source collector",
   "policy": "Original government links and metadata only. No AI-generated legal interpretation.",
   "items": [
@@ -13,7 +13,8 @@
       "published_at": "2026-12-01T16:21:57Z",
       "summary": "Explains the pre-departure screening programme for applicants to the UK and provides guidance for those who conduct tuberculosis (TB) screening.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:e83890f2a0e1391d",
@@ -24,7 +25,8 @@
       "published_at": "2026-12-01T10:51:51Z",
       "summary": "A list of employing or hosting institutions approved by UK Research and Innovation (UKRI) for Global Talent.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:11ae5dad7f03fff0",
@@ -35,7 +37,8 @@
       "published_at": "2026-12-01T10:43:27Z",
       "summary": "A list of endorsed funders approved by UK Research and Innovation (UKRI) for Global Talent.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:3223c80e17d3462d",
@@ -46,7 +49,8 @@
       "published_at": "2026-12-01T10:32:23Z",
       "summary": "List of organisations licensed to sponsor workers on the Worker and Temporary Worker immigration routes.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:373ba4da89230b16",
@@ -57,7 +61,8 @@
       "published_at": "2026-12-01T10:32:11Z",
       "summary": "List of institutions licensed to sponsor migrant students under the Student and Child Student routes.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:f4935c97c738c837",
@@ -68,7 +73,8 @@
       "published_at": "2026-12-01T08:43:26Z",
       "summary": "For visa or citizenship applications, you may need to prove your knowledge of English by passing a secure English language test (SELT).",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:df8535833f0429cb",
@@ -79,7 +85,8 @@
       "published_at": "2026-11-30T11:34:38Z",
       "summary": "A quarterly report listing the fines (civil penalties) for illegal working given to employers in the UK.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:cb42fc63b40fbed0",
@@ -90,7 +97,8 @@
       "published_at": "2026-11-30T11:34:33Z",
       "summary": "This report shows the number of illegal working civil penalties from 1 April to 30 June 2026.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:558f3e1bb85c1f19",
@@ -101,7 +109,8 @@
       "published_at": "2026-11-26T15:53:53Z",
       "summary": "Where to get tested for tuberculosis (TB) in India for your UK visa application.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:498afff969bd233e",
@@ -112,7 +121,8 @@
       "published_at": "2026-11-26T12:38:45Z",
       "summary": "Where to get tested for tuberculosis (TB) in Nigeria for your UK visa application.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:0d7664bf6030b742",
@@ -123,7 +133,8 @@
       "published_at": "2026-11-26T09:30:22Z",
       "summary": "This page contains information on the Migration transparency data’s voluntary compliance with the Code of Practice for Statistics.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:66610e6d69f5cd3c",
@@ -134,7 +145,8 @@
       "published_at": "2026-11-26T09:30:19Z",
       "summary": "Data on Border Force, UK Visas and Immigration, Immigration Enforcement and Passports, Citizenship and Civil Registration performance.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:bbd996974e397a4a",
@@ -145,7 +157,8 @@
       "published_at": "2026-11-25T17:11:00Z",
       "summary": "Immigration staff guidance on processing applications for a fee waiver.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:e2182aa0caf376f0",
@@ -156,7 +169,8 @@
       "published_at": "2026-11-25T10:55:40Z",
       "summary": "Immigration staff guidance on dealing with family applications.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:ef09f2da92ec7782",
@@ -167,7 +181,8 @@
       "published_at": "2026-11-25T10:37:58Z",
       "summary": "Immigration staff guidance on how decisions are made about applications from Innovator Founders.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:26d364d723443815",
@@ -178,7 +193,8 @@
       "published_at": "2026-11-25T10:33:17Z",
       "summary": "Guidance on how to assess applications to become lead sponsors from charities and community interest companies (CICs) for the community sponsorship and refugee study routes.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:c8196ebbb1c4d1bd",
@@ -189,7 +205,8 @@
       "published_at": "2026-11-25T10:05:24Z",
       "summary": "Information on using the app when applying to work, study or live in the UK.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:aacd5dba85f5f54b",
@@ -200,7 +217,8 @@
       "published_at": "2026-11-24T09:09:29Z",
       "summary": "Guidance used by UK Visas and Immigration to make decisions in asylum and human rights applications.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:7300cb6da41ea81e",
@@ -211,7 +229,8 @@
       "published_at": "2026-11-20T16:33:29Z",
       "summary": "Guidance on returning immigration offenders to their country of origin.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ukvi-news:e05bc783d99e0035",
@@ -222,7 +241,8 @@
       "published_at": "2026-11-20T15:36:47Z",
       "summary": "Immigration staff guidance on considering applications for entry or leave as an adopted child or a child coming to the UK for adoption.",
       "source_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:95a21b9827c62134",
@@ -233,7 +253,8 @@
       "published_at": "2026-11-05T21:30:00Z",
       "summary": "An immigration system that is well-managed, efficient and focused on our economic needs is key to building Canada strong. Every year, Canada tables an immigration levels plan outlining the targets for temporary and permanent resident admissions for the next three years. Last year and through Budget 2025, we committed to taking back control over the immigration system and putting Canada on a trajectory to bring immigration back to sustainable levels.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:2513f28eaa914cf0",
@@ -244,7 +265,8 @@
       "published_at": "2026-10-28T20:17:00Z",
       "summary": "The Government of Canada is committed to upholding the integrity of its immigration and citizenship systems and protecting applicants from fraud and exploitation. To help safeguard applicants from those who would take advantage of them, new penalties of up to $1.5 million are now in force for those who break the law when providing paid immigration or citizenship advice or representation.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:b2f7d6ac5340eb34",
@@ -255,7 +277,8 @@
       "published_at": "2026-10-16T15:02:27Z",
       "summary": "October 16, 2026—Kitchener, Ontario—Building a stronger Canada means restoring confidence in a well-managed immigration system that meets our economic needs. This includes attracting and retaining skilled talent to complement the Canadian workforce and drive economic growth.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:62e94565ba2dc037",
@@ -266,7 +289,8 @@
       "published_at": "2026-10-16T15:02:13Z",
       "summary": "On November 3, 2026, changes to Express Entry willintroduce points for eligible Canadian work experience or qualifying job offers in high­wage occupations, and remove labour market impact assessment (LMIA) requirements for qualifying job offers used to establish program eligibility and obtain Comprehensive Ranking System (CRS) points",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:442ecf8543835f63",
@@ -277,7 +301,8 @@
       "published_at": "2026-10-15T19:29:49Z",
       "summary": "Minister Metlege Diab to make an announcement in Kitchener",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:378198044e47fe05",
@@ -288,7 +313,8 @@
       "published_at": "2026-10-09T16:15:00Z",
       "summary": "Canada has what the world wants: abundant energy and critical minerals, the most educated workforce in the world, access to 1.5 billion consumers through our free trade agreements and the strongest fiscal position in the G7. We are building on these advantages to make Canada the best place in the world to invest, build and grow.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:ca44551adb6b4fc0",
@@ -299,7 +325,8 @@
       "published_at": "2026-10-08T15:07:00Z",
       "summary": "The Honourable Lena Metlege Diab, Minister of Immigration, Refugees and Citizenship, will highlight recent government changes to Canada’s business tax system, boosting Canada’s advantage as the most competitive G7 country for new business investment. A media availability will follow.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:67310defb6a1b25f",
@@ -310,7 +337,8 @@
       "published_at": "2026-09-29T12:33:00Z",
       "summary": "Collaboration is essential to addressing Canada’s workforce needs and responding to the realities facing Francophone communities. Given the challenges posed by labour shortages and the ongoing need to attract and retain talent, Canada is joining forces with its partners and reinforcing its commitment to Francophone immigration.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:7ab4fff9e7fa5444",
@@ -321,7 +349,8 @@
       "published_at": "2026-09-29T12:33:00Z",
       "summary": "The Centre for Innovation in Francophone Immigration (CIFI) aims to integrate Francophone perspectives into immigration programs in Canada. It promotes immigration to French-speaking employers, facilitates access to programs and supports the growth of Francophone minority communities (FMCs). The CIFI supports innovative projects to reduce obstacles to immigration and offers funding to improve the promotion of FMCs internationally, the recruitment and the selection of French-speaking candidates and their support towards permanent residence. In addition, the CIFI supports projects that facilitat",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:8e615fe64595d12b",
@@ -332,7 +361,8 @@
       "published_at": "2026-09-25T17:06:00Z",
       "summary": "The Honourable Lena Metlege Diab, Minister of Immigration, Refugees and Citizenship, will hold a press conference in St. John’s to unveil innovative projects to strengthen Francophone immigration in Newfoundland and Labrador and other Francophone minority communities outside Quebec. Minister Metlege Diab will be joined by the Honourable Lin Paddock, Minister of Jobs, Growth and Rural Development for Newfoundland and Labrador. A media availability will follow.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:d9bc62bd3cbb72a8",
@@ -343,7 +373,8 @@
       "published_at": "2026-09-08T16:04:12Z",
       "summary": "The world is changing rapidly. The United States is imposing new tariffs on Canada, designed to hurt and divide us. At the same time, conflicts in Europe and the Middle East are driving up prices around the world. In response, Canada’s government is focused on what we can control: building a stronger, more independent and more affordable country.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:29114a3ded26027c",
@@ -354,7 +385,8 @@
       "published_at": "2026-09-08T14:15:00Z",
       "summary": "The world is changing rapidly. The United States is imposing new tariffs on Canada, designed to hurt and divide us. At the same time, conflicts in Europe and the Middle East are driving up prices around the world. In response, Canada’s government is focused on what we can control: building a stronger, more independent and more affordable country.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:08731d024a21a75f",
@@ -365,7 +397,8 @@
       "published_at": "2026-09-04T20:57:00Z",
       "summary": "Minister Metlege Diab to highlight the extension of federal fuel excise tax relief on gasoline, diesel and aviation fuels for Canadians",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:5f4e9e91bf1fd789",
@@ -376,7 +409,8 @@
       "published_at": "2026-07-29T17:20:00Z",
       "summary": "The Government of Canada is committed to making life simpler and more convenient for Canadians. This includes a modern passport program that delivers secure user‑friendly digital services that save time, reduce in‑person visits and make passport renewal easier.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:51b04ebb41676796",
@@ -387,7 +421,8 @@
       "published_at": "2026-07-28T17:18:00Z",
       "summary": "The Government of Canada is committed to making life simpler and more convenient for Canadians. This includes a modern passport program that delivers secure, user‑friendly digital services that save time, reduce in‑person visits and make passport renewal easier.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:ff2dae1f7a126969",
@@ -398,7 +433,8 @@
       "published_at": "2026-07-28T13:00:00Z",
       "summary": "Peter Fragiskatos, Parliamentary Secretary to the Minister of Immigration, Refugees and Citizenship, will be in Toronto to highlight an announcement regarding online passport renewals. The announcement is being made on behalf of the Honourable Lena Metlege Diab, Minister of Immigration, Refugees and Citizenship. A media availability will follow.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:f30b3bbe0b956ecd",
@@ -409,7 +445,8 @@
       "published_at": "2026-07-27T16:06:03Z",
       "summary": "The Honourable Lena Metlege Diab, Minister of Immigration, Refugees and Citizenship, alongside Annie Koutrakis, Parliamentary Secretary to the Minister of Jobs and Families, will make an announcement regarding online passport renewals. A media availability will follow.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:6d7ffa2fed1c71b5",
@@ -420,7 +457,8 @@
       "published_at": "2026-07-20T14:12:00Z",
       "summary": "The Government of Canada is lowering costs for families by strengthening the Canada Child Benefit (CCB). The CCB is a monthly tax-free payment to help them with the costs of raising children.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:c0629430ba01a709",
@@ -431,7 +469,8 @@
       "published_at": "2026-07-17T19:05:07Z",
       "summary": "Minister Metlege Diab to highlight the Canada Child Benefit’s more generous support for families",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:a6555ef4fff1014f",
@@ -442,7 +481,8 @@
       "published_at": "2026-07-08T14:00:00Z",
       "summary": "The Centre for Innovation in Francophone Immigration (CIFI) aims to integrate Francophone perspectives into immigration programs in Canada. It promotes immigration to French-speaking employers, facilitates access to programs and supports the growth of Francophone minority communities (FMCs). The CIFI supports innovative projects to reduce obstacles to immigration and offers funding to improve the promotion of FMCs internationally, the recruitment and the selection of French-speaking candidates and their support towards permanent residence. In addition, the CIFI supports projects that facilitat",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:27f5a53d7eb309cb",
@@ -453,7 +493,8 @@
       "published_at": "2026-07-08T14:00:00Z",
       "summary": "Canada is making Francophone immigration a force that unites communities and recognizes the contribution of Francophone and bilingual newcomers to the growth of the Francophonie. With this in mind, to promote the demographic and economic development of communities in the Northwest Territories, the governments of Canada and the Northwest Territories are working together to ensure the retention of qualified Francophone and bilingual talent.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:b2dc62da8d47387e",
@@ -464,7 +505,8 @@
       "published_at": "2026-07-06T17:43:00Z",
       "summary": "The Government of Canada is focused on building a stronger economy and making life more affordable for Canadians. Today, Peter Fragiskatos, Parliamentary Secretary to the Minister of Immigration, Refugees and Citizenship, on behalf of the Honourable Heath MacDonald, Minister of Agriculture and Agri-Food, highlighted the launch of the National Food Security Strategy.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:c2ad7d71b9462003",
@@ -475,7 +517,8 @@
       "published_at": "2026-07-06T15:48:00Z",
       "summary": "The Centre for Innovation in Francophone Immigration (CIFI) aims to integrate Francophone perspectives into immigration programs in Canada. It promotes immigration to French-speaking employers, facilitates access to programs and supports the growth of Francophone minority communities (FMCs). The CIFI supports innovative projects to reduce obstacles to immigration and offers funding to improve the promotion of FMCs internationally, the recruitment and the selection of French-speaking candidates and their support towards permanent residence. In addition, the CIFI supports projects that facilitat",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:0de2db664e577ea9",
@@ -486,7 +529,8 @@
       "published_at": "2026-07-06T15:43:00Z",
       "summary": "Canada is committed to supporting Francophone immigration and is focused on attracting and retaining the world’s best talent. As Francophone minority communities face significant demographic and economic challenges, the governments of Canada and Manitoba are joining forces to strengthen official language minority communities by addressing their labour needs and fostering their economic and linguistic vitality.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:fcb06207fb9d8c5f",
@@ -497,7 +541,8 @@
       "published_at": "2026-07-03T19:43:13Z",
       "summary": "Peter Fragiskatos, Parliamentary Secretary to the Minister of Immigration, Refugees and Citizenship, on behalf of the Honourable Heath MacDonald, Minister of Agriculture and Agri-Food, will highlight the launch of the National Food Security Strategy to strengthen food systems in Windsor.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:bb2cf6751b452f47",
@@ -508,7 +553,8 @@
       "published_at": "2026-07-03T16:56:00Z",
       "summary": "The Honourable Lena Metlege Diab, Minister of Immigration, Refugees and Citizenship, will hold a press conference in Winnipeg to unveil an innovative project to strengthen Francophone immigration in Manitoba. A media availability will follow.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:8ea210feff3b5b32",
@@ -519,7 +565,8 @@
       "published_at": "2026-07-01T13:08:05Z",
       "summary": "“Each year on Canada Day, I reflect on how fortunate we are to call this country home—a place where diversity is celebrated, our values unite us, and our collective identity comes to life through our official languages and the experiences we share. The occasion is a time to celebrate what brings us together, take pride in our communities and look to the future with confidence as we build an even better Canada for the generations that will follow us.\"",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:d86d0dd91f601871",
@@ -530,7 +577,8 @@
       "published_at": "2026-06-30T18:26:00Z",
       "summary": "The Honourable Lena Metlege Diab, Minister of Immigration, Refugees and Citizenship, will welcome 50 of Canada’s newest citizens from 21 different countries at a special Canada Day citizenship ceremony. Citizenship Judge Rania Sfeir will preside over the ceremony.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:79a1e2bdf04576e0",
@@ -541,7 +589,8 @@
       "published_at": "2026-06-30T18:26:00Z",
       "summary": "The Honourable Lena Metlege Diab, Minister of Immigration, Refugees and Citizenship, will welcome 50 of Canada’s newest citizens from 26 different countries at a special Canada Day citizenship ceremony. Citizenship Judge Rania Sfeir will preside over the ceremony.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     },
     {
       "id": "ircc-news:5033b5a06b4ed656",
@@ -552,7 +601,8 @@
       "published_at": "2026-06-23T22:55:56Z",
       "summary": "The Forum of Ministers Responsible for Immigration (FMRI) met today to advance collaboration on the 2027–2029 Immigration Levels Plan and discuss federal–provincial–territorial (FPT) priorities. They discussed returning immigration to sustainable levels while considering regional, rural and northern contexts, addressing labour shortages, reinforcing key economic sectors, and supporting communities across the country. Ministers also discussed the role of Provincial Nominee Programs (PNPs) in advancing these considerations and the need for stable and adequate PNP allocations.",
       "source_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
-      "source_type": "official_government"
+      "source_type": "official_government",
+      "is_stale": false
     }
   ],
   "sources": [
@@ -562,9 +612,11 @@
       "agency": "Immigration, Refugees and Citizenship Canada (IRCC)",
       "official_url": "https://www.canada.ca/en/immigration-refugees-citizenship/news/rss.html",
       "feed_url": "https://api.io.canada.ca/io-server/gc/news/en/v2?dept=departmentofcitizenshipandimmigration&sort=publishedDate&orderBy=desc&pick=50&format=atom&atomtitle=Immigration%2C%20Refugees%20and%20Citizenship%20Canada",
-      "checked_at": "2026-12-01T16:57:54Z",
+      "checked_at": "2026-12-01T16:58:36Z",
       "status": "ok",
       "items_count": 30,
+      "last_success_at": "2026-12-01T16:58:36Z",
+      "last_success_items_count": 30,
       "error": null
     },
     {
@@ -573,9 +625,11 @@
       "agency": "UK Visas and Immigration (UKVI)",
       "official_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration",
       "feed_url": "https://www.gov.uk/government/organisations/uk-visas-and-immigration.atom",
-      "checked_at": "2026-12-01T16:57:54Z",
+      "checked_at": "2026-12-01T16:58:36Z",
       "status": "ok",
       "items_count": 20,
+      "last_success_at": "2026-12-01T16:58:36Z",
+      "last_success_items_count": 20,
       "error": null
     },
     {
@@ -584,21 +638,12 @@
       "agency": "Agência para a Integração, Migrações e Asilo (AIMA)",
       "official_url": "https://aima.gov.pt/pt/noticias/",
       "feed_url": "https://aima.gov.pt/pt/noticias/",
-      "checked_at": "2026-12-01T16:57:54Z",
+      "checked_at": "2026-12-01T16:58:36Z",
       "status": "error",
       "items_count": 0,
+      "last_success_at": null,
+      "last_success_items_count": 0,
       "error": "<urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1147)>"
-    },
-    {
-      "id": "portugal-gov-migration",
-      "country": "Portugal",
-      "agency": "Governo de Portugal — notícias oficiais sobre migrações",
-      "official_url": "https://portugal.gov.pt/pt/gc25/comunicacao/noticias",
-      "feed_url": "https://portugal.gov.pt/pt/gc25/comunicacao/noticias",
-      "checked_at": "2026-12-01T16:57:54Z",
-      "status": "error",
-      "items_count": 0,
-      "error": "A fonte respondeu, mas nenhum item reconhecido foi encontrado; dados anteriores preservados."
     },
     {
       "id": "dos-visa-bulletin",
@@ -606,9 +651,11 @@
       "agency": "U.S. Department of State — Visa Office",
       "official_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
       "feed_url": "https://travel.state.gov/content/travel/en/legal/visa-law0/visa-bulletin.html",
-      "checked_at": "2026-12-01T16:57:54Z",
+      "checked_at": "2026-12-01T16:58:36Z",
       "status": "error",
       "items_count": 0,
+      "last_success_at": null,
+      "last_success_items_count": 0,
       "error": "HTTP Error 403: Forbidden"
     }
   ]
