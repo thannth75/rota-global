@@ -21,7 +21,7 @@
 - [~] Simulador de custos: formulário editável, detalhamento e reserva, sem valores pré-carregados ou câmbio inventado.
 - [~] Documentos e prazos: indicadores derivados do checklist e das validades cadastradas.
 - [~] Jornada e cronograma: datas por etapa salvas no perfil, prazos atrasados e próximos derivados dos valores inseridos.\n- [~] Finanças, comparador de cidades, família, idiomas, trabalho e alertas: indicadores calculados com dados do perfil e estados reais.
-- [ ] Telas 2–18: concluir a reprodução dos componentes visuais específicos e validação visual pixel a pixel; não declarar a aplicação idêntica.
+- [~] Tela de detalhes de país: ficha por destino alimentada pelos dossiês existentes, com abas de rotas, trabalho, custo, saúde, educação, moradia, segurança, família, impostos, pontos de atenção e fontes. Campos sem conteúdo ficam identificados como pendentes. O índice permite abrir também jurisdições ainda não pesquisadas.\n- [ ] Telas 2–18: concluir a reprodução dos componentes visuais específicos e validação visual pixel a pixel; não declarar a aplicação idêntica.
 - [x] Adicionar ícone vetorial, manifesto PWA e registro do service worker.
 - [x] Implementar cache offline do shell e estratégia network-first para o feed migratório.
 - [x] Criar a seção **Atualizações oficiais** com filtros por país e pesquisa.
