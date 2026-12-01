@@ -122,7 +122,7 @@ main_html = (ROOT / "index.html").read_text(encoding="utf-8")
 for token in (
     'id="rgCountrySearch"', 'id="rgCountryDirectory"',
     'id="compararPaises"', 'id="rgCompareCountryA"',
-    'id="rgCompareCountryB"', 'function filterCountryDirectory()',
+    'id="rgCompareCountryB"', 'id="rgCompareCountryC"', 'function filterCountryDirectory()',
     'function initCountryComparator()', 'id="rgGlobalSearch"',
     'id="rgMobileMore"', 'function rgRunGlobalSearch()'
 ):
