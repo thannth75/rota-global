@@ -68,6 +68,23 @@ try:
 except Exception as exc:
     errors.append(f"Invalid PWA manifest: {exc}")
 
+# Check standalone JavaScript and Python collector syntax.
+for script in ("service-worker.js",):
+    result = subprocess.run(["node", "--check", str(ROOT / script)], capture_output=True, text=True)
+    if result.returncode:
+        errors.append(f"{script}: syntax error: {result.stderr.strip()}")
+result = subprocess.run([sys.executable, "-m", "py_compile", str(ROOT / "tools/collect-immigration-updates.py")], capture_output=True, text=True)
+if result.returncode:
+    errors.append(f"collector Python syntax error: {result.stderr.strip()}")
+
+data_path = ROOT / "data" / "immigration-updates.json"
+try:
+    payload = json.loads(data_path.read_text(encoding="utf-8"))
+    if payload.get("schema_version") != 1 or not isinstance(payload.get("items"), list) or not isinstance(payload.get("sources"), list):
+        errors.append("Official immigration updates JSON has an invalid schema")
+except Exception as exc:
+    errors.append(f"Invalid official immigration updates JSON: {exc}")
+
 for required in ("assets/rota-global-reference.css", "assets/rota-global-icon.svg", "service-worker.js"):
     if not (ROOT / required).exists():
         errors.append(f"Missing required PWA/theme asset: {required}")
