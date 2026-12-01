@@ -95,7 +95,9 @@ def html_items(raw: bytes, source: dict) -> list[dict]:
     for a in parser.links:
         title=" ".join(a["text"].split())
         url=absolute_url(source["url"],a["href"])
-        allowed_host = "portugal.gov.pt" if "portugal.gov.pt" in source["url"] else "aima.gov.pt"\n        keywords = source.get("keywords", [])\n        if len(title)<12 or allowed_host not in url or (keywords and not any(k in title.casefold() for k in keywords)) or url.rstrip("/") in ("https://aima.gov.pt/pt/noticias","https://portugal.gov.pt/pt/gc25/comunicacao/noticias"):
+        allowed_host = "portugal.gov.pt" if "portugal.gov.pt" in source["url"] else "aima.gov.pt"
+        keywords = source.get("keywords", [])
+        if len(title)<12 or allowed_host not in url or (keywords and not any(k in title.casefold() for k in keywords)) or url.rstrip("/") in ("https://aima.gov.pt/pt/noticias","https://portugal.gov.pt/pt/gc25/comunicacao/noticias"):
             continue
         if url in seen: continue
         seen.add(url)
