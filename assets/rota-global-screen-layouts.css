@@ -438,3 +438,31 @@ body.rg-main-app{background:#f6f4ed!important;color:var(--rg-ink)!important}
 .rg-main-app .rg-job-tracker-empty{border:1px dashed #dce3d8;border-radius:12px;background:#fafbf8;padding:18px;color:#647067;font-size:12px}
 @media(max-width:1100px){.rg-main-app .rg-job-tracker-metrics{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:700px){.rg-main-app .rg-job-tracker-heading{flex-direction:column}.rg-main-app .rg-job-tracker-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-main-app .rg-job-tracker-filters{display:grid;grid-template-columns:1fr}.rg-main-app .rg-job-tracker-filters select{width:100%}}
+
+/* Editable family roster */
+.rg-main-app #familia>.rg-family-roster-card{grid-column:1/-1}
+.rg-main-app .rg-family-roster-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.rg-main-app .rg-family-roster-head h2{margin:4px 0!important}
+.rg-main-app .rg-family-roster-head p{max-width:760px}
+.rg-main-app .rg-family-roster-metrics{display:flex;gap:9px}
+.rg-main-app .rg-family-roster-metrics>div{min-width:92px;padding:9px 12px;background:#f4f8ed;border:1px solid #e4ebda;border-radius:11px;text-align:center}
+.rg-main-app .rg-family-roster-metrics b{display:block;color:#16572c;font-size:20px}
+.rg-main-app .rg-family-roster-metrics small{display:block;color:#67756a;font-size:9px;line-height:1.35}
+.rg-main-app .rg-family-add-form{display:grid;grid-template-columns:1.2fr 1fr .6fr 1.2fr auto;gap:9px;align-items:end;margin:15px 0}
+.rg-main-app .rg-family-add-form>div{display:flex;flex-direction:column;gap:5px;min-width:0}
+.rg-main-app .rg-family-add-form label{font-size:10px;font-weight:800;color:#57675b}
+.rg-main-app .rg-family-add-form input,.rg-main-app .rg-family-add-form select{min-height:39px!important;font-size:11px!important;padding:7px 9px!important}
+.rg-main-app .rg-family-add-form button{white-space:nowrap;padding:10px 13px!important;font-size:10px!important}
+.rg-main-app .rg-family-roster-list{display:grid;gap:7px}
+.rg-main-app .rg-family-member-row{display:grid;grid-template-columns:35px minmax(0,1fr) auto auto;gap:11px;align-items:center;padding:10px 12px;border:1px solid #e7ebe4;border-radius:12px;background:#fff}
+.rg-main-app .rg-family-member-avatar{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#eaf3df;color:#0f5b2b;font-size:16px}
+.rg-main-app .rg-family-member-details{min-width:0}
+.rg-main-app .rg-family-member-details b{display:block;font-size:12px;color:#243b2a}
+.rg-main-app .rg-family-member-details small{display:block;margin-top:3px;font-size:10px;color:#748075}
+.rg-main-app .rg-family-member-details p{margin:4px 0 0;font-size:10px;color:#59675c;overflow-wrap:anywhere}
+.rg-main-app .rg-family-member-review{display:inline-flex;padding:6px 9px;border-radius:999px;background:#fff2d6;color:#815900;font-size:9px;font-weight:850;white-space:nowrap}
+.rg-main-app .rg-family-member-row button{padding:6px 10px!important;font-size:10px!important}
+.rg-main-app .rg-family-roster-empty{padding:16px;border:1px dashed #dbe3d7;border-radius:12px;background:#fafbf8;color:#667368;font-size:12px}
+.rg-main-app .rg-family-roster-note{margin-top:12px;padding:11px 13px;border-radius:11px;background:#f5f7f1;color:#667265;font-size:10px;line-height:1.5}
+@media(max-width:1050px){.rg-main-app .rg-family-add-form{grid-template-columns:repeat(2,minmax(0,1fr))}.rg-main-app .rg-family-add-form button{grid-column:1/-1}}
+@media(max-width:650px){.rg-main-app .rg-family-roster-head{flex-direction:column}.rg-main-app .rg-family-roster-metrics{width:100%}.rg-main-app .rg-family-roster-metrics>div{flex:1;min-width:0}.rg-main-app .rg-family-add-form{grid-template-columns:1fr}.rg-main-app .rg-family-add-form button{grid-column:auto}.rg-main-app .rg-family-member-row{grid-template-columns:34px minmax(0,1fr) auto}.rg-main-app .rg-family-member-review{grid-column:2;justify-self:start}.rg-main-app .rg-family-member-row button{grid-column:3;grid-row:1/3}}
