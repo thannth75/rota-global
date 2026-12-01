@@ -5,7 +5,7 @@ This collector stores source metadata and original links. It does not infer lega
 meaning, eligibility, effective dates, or summarize policy changes.
 """
 from __future__ import annotations
-import json, re, sys, time
+import json, re, sys, time, hashlib
 from datetime import datetime, timezone
 from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
@@ -86,7 +86,7 @@ def item(source,title,url,published="",summary=""):
                 date_value=dt.astimezone(timezone.utc).isoformat(timespec="seconds").replace("+00:00","Z")
             except Exception:
                 date_value=None
-    return {"id":source["id"]+":"+str(abs(hash(url))),"country":source["country"],"agency":source["agency"],"title":re.sub(r"\\s+"," ",title).strip(),"url":url,"published_at":date_value,"summary":re.sub(r"\\s+"," ",summary).strip()[:600],"source_url":source["official"],"source_type":"official_government"}
+    return {"id":source["id"]+":"+hashlib.sha256(url.encode("utf-8")).hexdigest()[:16],"country":source["country"],"agency":source["agency"],"title":re.sub(r"\\s+"," ",title).strip(),"url":url,"published_at":date_value,"summary":re.sub(r"\\s+"," ",summary).strip()[:600],"source_url":source["official"],"source_type":"official_government"}
 
 def html_items(raw: bytes, source: dict) -> list[dict]:
     parser=AnchorParser(); parser.feed(raw.decode("utf-8","replace"))
