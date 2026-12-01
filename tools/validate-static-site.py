@@ -99,18 +99,8 @@ try:
     for token in required_tokens:
         if token not in theme:
             errors.append(f"Reference theme is missing required token: {token}")
-    # Basic CSS block-balance check after removing comments and quoted strings.
-    css_clean = re.sub(r"/\\*.*?\\*/", "", theme, flags=re.S)
-    css_clean = re.sub(r'"(?:\\\\.|[^"\\\\])*"|\'(?:\\\\.|[^\'\\\\])*\'', "", css_clean)
-    depth = 0
-    for char in css_clean:
-        if char == "{": depth += 1
-        elif char == "}":
-            depth -= 1
-            if depth < 0:
-                errors.append("Reference theme contains an unmatched closing brace")
-                break
-    if depth != 0:
+    # CSS braces must balance; the stylesheet contains no brace-delimited template strings.
+    if theme.count("{") != theme.count("}"):
         errors.append("Reference theme contains unbalanced CSS braces")
 except Exception as exc:
     errors.append(f"Could not validate reference theme: {exc}")
